@@ -135,16 +135,26 @@ def rouge_l(prediction: str, reference: str) -> float:
 # Colour words a catalogue description may use. A reference's colour is the one of these it contains.
 COLOURS = frozenset("""red blue green yellow orange purple violet pink brown black white grey gray silver gold golden beige cream ivory navy
 maroon teal turquoise amber olive khaki tan coral mustard lavender magenta cyan charcoal burgundy peach mint rust""".split())
-# A size is a number, optionally "x number" more, then a unit. Units are matched whole so "cm" is not found inside another word.
-_SIZE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?(?:\s*x\s*\d+(?:\.\d+)?)*)\s*(cm|mm|m|ml|l|litres?|liters?|kg|g|inch(?:es)?|in)(?![\w])", re.I)
+# A size is a number, optionally "x number" more, then a unit, written together, spaced or hyphenated ("24cm", "24 cm", "24-cm").
+# Bare "in" is not a unit: it would read "3 in 1" as three inches. Spelled units are mapped to one short form.
+_UNITS = {"cm": "cm", "centimetre": "cm", "centimeter": "cm", "mm": "mm", "millimetre": "mm", "millimeter": "mm", "m": "m", "metre": "m",
+          "meter": "m", "ml": "ml", "millilitre": "ml", "milliliter": "ml", "l": "l", "litre": "l", "liter": "l", "kg": "kg",
+          "kilogram": "kg", "g": "g", "gram": "g", "inch": "inch", "inche": "inch"}
+_SIZE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?(?:\s*x\s*\d+(?:\.\d+)?)*)[\s-]*"
+                   r"((?:centi|milli)(?:metre|meter)s?|(?:metre|meter)s?|millilit(?:re|er)s?|lit(?:re|er)s?|kilograms?|grams?|inch(?:es)?|cm|mm|ml|kg|m|l|g)(?![\w])", re.I)
+# A named size: "size M", "size A4", "size king", and the usual English order "king size", "medium size".
+_NAMED = "xxs|xs|s|m|l|xl|xxl|xxxl|a[0-9]|b[0-9]|small|medium|large|single|double|king|queen|mini"
+_LETTER_SIZE = re.compile(rf"\bsize[\s-]+({_NAMED})\b|\b(small|medium|large|single|double|king|queen|mini|xs|xl|xxl|xxxl)[\s-]+size[d]?\b", re.I)
 
 
-_LETTER_SIZE = re.compile(r"\bsize\s+(xxs|xs|s|m|l|xl|xxl|xxxl|a[0-9]|b[0-9]|small|medium|large|single|double|king|queen|mini)\b", re.I)
+def _unit(word: str) -> str:
+    word = word.lower()
+    return _UNITS.get(word) or _UNITS.get(word.rstrip("s"), word)
 
 
 def _sizes(text: str) -> set[str]:
-    return {"size" + s.lower() for s in _LETTER_SIZE.findall(text)} | {re.sub(r"\s+", "", f"{n}{u}").lower().replace("liters", "litres").replace("liter", "litre").replace("litres", "l").replace("litre", "l")
-            for n, u in _SIZE.findall(text)}
+    named = {"size" + (a or b).lower() for a, b in _LETTER_SIZE.findall(text)}
+    return named | {re.sub(r"\s+", "", n).lower() + _unit(u) for n, u in _SIZE.findall(text)}
 
 
 def _colours(text: str) -> set[str]:
@@ -197,13 +207,14 @@ def scoring_for_policy(recipe_id: str, eval_version_hash: str) -> int:
 
 
 def facts_agree(prediction: str, reference: str) -> bool:
-    """For a catalogue description: does it state the same colour and size as the reference, and no other?
+    """For a catalogue description: where the reference states a colour or a size, does the answer state the same, and no other?
 
-    Every colour word and every size in the reference must be in the prediction, and the prediction must not name a colour or a
-    size the reference does not. Covers only colours in COLOURS and sizes written as number and unit or as \"size M\"; other facts (material, features,
-    an unlisted colour) are not checked. A reference with no colour and no size gives nothing to check, so it passes."""
+    Each kind is checked only when the reference states it: if the reference names a colour, the answer must name exactly those colours;
+    if it states a size, exactly those sizes. A kind the reference does not state is not checked, so a customer's own data that never
+    mentions a size does not reject an answer for adding one. Covers only colours in COLOURS and sizes written as a number and a unit or
+    as a named size; material, features and unlisted colours are not checked."""
     want_colours, want_sizes = _colours(reference), _sizes(reference)
-    return _colours(prediction) == want_colours and _sizes(prediction) == want_sizes
+    return (not want_colours or _colours(prediction) == want_colours) and (not want_sizes or _sizes(prediction) == want_sizes)
 
 
 def score_one(recipe_id: str, prediction: str, reference: str, scoring: int | None = None) -> float:

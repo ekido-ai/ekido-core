@@ -170,6 +170,27 @@ class ProductFacts(unittest.TestCase):
                 self.assertTrue(facts_agree(same, ref))
                 self.assertFalse(facts_agree(other, ref))
 
+    def test_ordinary_ways_of_writing_the_same_fact_are_not_rejected(self):  # the six from the review of core#153
+        for answer, ref in (("A king size amber linen sheet.", "Amber linen sheet, size king."),
+                            ("An amber 24-cm desk lamp.", "An amber desk lamp, size 24 cm."),
+                            ("An amber desk lamp of 24 centimetres.", "An amber desk lamp, size 24 cm."),
+                            ("A navy kurti, medium size.", "A navy kurti in size medium."),
+                            ("A red 3 in 1 charger, 2 m.", "A red charger, 2 m."),
+                            ("A soft white cotton towel.", "A soft cotton towel."),
+                            ("A red rope, 2 metres, 500 grams.", "A red rope, 2 m, 500 g."),
+                            ("An ivory 15-millimeter ribbon.", "An ivory ribbon, 15 mm.")):
+            with self.subTest(answer=answer):
+                self.assertTrue(facts_agree(answer, ref))
+
+    def test_the_wider_forms_still_catch_a_different_fact(self):
+        for answer, ref in (("A queen size amber linen sheet.", "Amber linen sheet, size king."),
+                            ("An amber 25-cm desk lamp.", "An amber desk lamp, size 24 cm."),
+                            ("An amber desk lamp of 24 metres.", "An amber desk lamp, size 24 cm."),
+                            ("A navy kurti, large size.", "A navy kurti in size medium."),
+                            ("A soft white cotton towel.", "A soft blue cotton towel.")):
+            with self.subTest(answer=answer):
+                self.assertFalse(facts_agree(answer, ref))
+
     def test_other_recipes_are_not_affected(self):
         faq = "We close at 6 pm; the fee is Rs 500."
         self.assertEqual(score_one("faq-bot-hinglish", faq.replace("6 pm", "9 pm"), faq), rouge_l(faq.replace("6 pm", "9 pm"), faq))
