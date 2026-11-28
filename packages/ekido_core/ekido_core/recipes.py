@@ -41,12 +41,12 @@ class Recipe:
         source, target = self.columns
         return {"prompt": self.prompt(row[source]), "completion": " " + row[target].strip()}
 
-    def plain_words(self, test_rows: int) -> str:
+    def plain_words(self, test_rows: int, scoring: int | None = None) -> str:
         if self.metric == "accuracy":
             return f"At least {self.floor:.0%} of your {test_rows} test examples answered correctly"
         if self.metric == "field_f1":
             return f"At least {self.floor:.0%} of your {test_rows} test documents read with every field correct"
-        if self.check_facts:
+        if facts_on(self, scoring):
             return (f"At least {self.floor:.0%} of the answers close to your {test_rows} reference answers, with the colour and size "
                     "the reference gives (an answer that names a different colour or size does not count)")
         return f"At least {self.floor:.0%} of the answers close to your {test_rows} reference answers"
@@ -151,6 +151,51 @@ def _colours(text: str) -> set[str]:
     return {w.replace("grey", "gray") for w in re.findall(r"[a-z]+", text.lower()) if w in COLOURS}
 
 
+SCORING_FIRST = 1  # how every recipe was scored before the fact check existed
+SCORING_FACTS = 2  # the colour and size fact check (recipes with check_facts)
+
+
+def scoring_version(r: "Recipe") -> int:
+    """The newest scoring rule this recipe has: what a quote made today promises."""
+    return SCORING_FACTS if r.check_facts else SCORING_FIRST
+
+
+def facts_on(r: "Recipe", scoring: int | None = None) -> bool:
+    """Whether the fact check applies. `scoring` is the version a quote promised; None means the newest. A quote made before the
+    check existed carries no version and must be judged as it was sold, so callers pass `quote_scoring(quote)`."""
+    return r.check_facts and (scoring is None or scoring >= SCORING_FACTS)
+
+
+def quote_scoring(quote: dict) -> int:
+    """The scoring version a quote promised. A quote without one is from before versions existed."""
+    value = (quote.get("quality_terms") or {}).get("scoring", SCORING_FIRST)
+    return value if type(value) is int and value >= SCORING_FIRST else SCORING_FIRST
+
+
+def eval_version_document(recipe_id: str, scoring: int | None = None) -> dict:
+    """What the policy's `eval_version_hash` is a hash of: the recipe's own scoring definition. The scoring version is included only when
+    it is past the first, so every hash made before versions existed stays the same."""
+    r = recipe(recipe_id)
+    document = {"recipe_id": r.recipe_id, "metric": r.metric, "floor": r.floor, "pass_score": r.pass_score,
+                "labels": list(r.labels), "instruction": r.instruction}
+    version = scoring_version(r) if scoring is None else min(scoring, scoring_version(r))
+    if version > SCORING_FIRST:
+        document["scoring"] = version
+    return document
+
+
+def scoring_for_policy(recipe_id: str, eval_version_hash: str) -> int:
+    """The scoring version a job's policy was made with, found from its `eval_version_hash`, so a device or verifier judges exactly as
+    the policy says without a new policy field. Raises ValueError if this core does not know that hash (an older core, or a different
+    recipe definition): it must refuse the job rather than score it by another rule."""
+    from .canonical import document_hash
+
+    for version in range(SCORING_FIRST, scoring_version(recipe(recipe_id)) + 1):
+        if document_hash(eval_version_document(recipe_id, version)) == eval_version_hash:
+            return version
+    raise ValueError(f"this core does not know the scoring rule {eval_version_hash[:12]} for {recipe_id}")
+
+
 def facts_agree(prediction: str, reference: str) -> bool:
     """For a catalogue description: does it state the same colour and size as the reference, and no other?
 
@@ -161,7 +206,7 @@ def facts_agree(prediction: str, reference: str) -> bool:
     return _colours(prediction) == want_colours and _sizes(prediction) == want_sizes
 
 
-def score_one(recipe_id: str, prediction: str, reference: str) -> float:
+def score_one(recipe_id: str, prediction: str, reference: str, scoring: int | None = None) -> float:
     """One example's score in [0, 1], under the recipe's metric."""
     r = recipe(recipe_id)
     if r.metric == "accuracy":
@@ -170,21 +215,21 @@ def score_one(recipe_id: str, prediction: str, reference: str) -> float:
         got, want = _fields(prediction), _fields(reference)
         hits = sum(1 for f in INVOICE_FIELDS if f in want and _norm(got.get(f, "")) == _norm(want[f]))
         return hits / max(1, sum(1 for f in INVOICE_FIELDS if f in want))
-    if r.check_facts and not facts_agree(prediction, reference):
+    if facts_on(r, scoring) and not facts_agree(prediction, reference):
         return 0.0
     return rouge_l(prediction, reference)
 
 
-def passes(recipe_id: str, prediction: str, reference: str) -> bool:
+def passes(recipe_id: str, prediction: str, reference: str, scoring: int | None = None) -> bool:
     """Whether one example counts as correct: its score reaches the recipe's pass mark."""
-    return score_one(recipe_id, prediction, reference) >= recipe(recipe_id).pass_score
+    return score_one(recipe_id, prediction, reference, scoring) >= recipe(recipe_id).pass_score
 
 
-def score(recipe_id: str, predictions: list[str], references: list[str]) -> float:
+def score(recipe_id: str, predictions: list[str], references: list[str], scoring: int | None = None) -> float:
     """The mean score over a test set. Reported next to the pass rate, which is what the floor is compared with."""
     if len(predictions) != len(references) or not references:
         raise ValueError("need one prediction per reference, and at least one reference")
-    return sum(score_one(recipe_id, p, r) for p, r in zip(predictions, references)) / len(references)
+    return sum(score_one(recipe_id, p, r, scoring) for p, r in zip(predictions, references)) / len(references)
 
 
 def eval_set_hash(recipe_id: str, test_rows: list[dict]) -> str:

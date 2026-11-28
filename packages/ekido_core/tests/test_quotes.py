@@ -83,5 +83,24 @@ class Quotes(unittest.TestCase):
         self.assertEqual(rupees(-9_900), "-₹99.00")
 
 
+class QuoteScoringVersion(unittest.TestCase):
+    def test_a_product_description_quote_promises_the_fact_check_and_the_other_recipes_carry_no_version(self):
+        from ekido_core.recipes import quote_scoring
+
+        new = quote(recipe_id="product-descriptions")
+        self.assertEqual((new["quality_terms"]["scoring"], quote_scoring(new)), (2, 2))
+        self.assertIn("colour and size", new["quality_terms"]["plain_words"])
+        verify_quote(new, NOW)
+        for recipe_id in ("ticket-sorter-hinglish", "faq-bot-hinglish", "invoice-fields", "review-sentiment"):
+            terms = quote(recipe_id=recipe_id)["quality_terms"]
+            self.assertNotIn("scoring", terms, recipe_id)  # their quotes, and so their hashes, are exactly as before
+
+    def test_the_version_is_inside_the_hash_so_it_cannot_be_dropped(self):
+        new = quote(recipe_id="product-descriptions")
+        stripped = {**new, "quality_terms": {k: v for k, v in new["quality_terms"].items() if k != "scoring"}}
+        with self.assertRaises(QuoteError):
+            verify_quote(stripped, NOW)
+
+
 if __name__ == "__main__":
     unittest.main()
