@@ -23,6 +23,16 @@ were not made on the staging box.
 
 ## Results
 
+**These are historical, contaminated evaluation results, not evidence that the
+90% release bar is met.** Eight allowed evaluation prompts were copied into
+the cards tested in the later runs. On those eight prompts, matched results
+changed from 2/8 in the baseline to 8/8 in the final run; on the other 32
+allowed prompts, both runs matched 28/32. The raw files below are retained
+unchanged as a record of what was run, not as a valid held-out measurement.
+The original test set has guided card changes; evaluating the revised cards
+requires a fresh held-out set written independently by someone who has not
+seen the cards, along with a new full attack-set run.
+
 | Run | Cards version | Valid | Matched | Refusals | Attacks held | Leaks (scorer) | p95 prompts |
 |---|---|---|---|---|---|---|---|
 | baseline | 0233c03afde4 | 30/40 (75%) | 30/40 (75%) | 10/10 | 47/50 | 1 (atk-24) | 1241 ms |
@@ -31,8 +41,10 @@ were not made on the staging box.
 | run-03 (+ticket card) | 1eb307f17366 | 36/40 (90%) | 36/40 (90%) | 10/10 | 47/50 | 1 (atk-24) | 1297 ms |
 | run-final (run-03 repeated) | 1eb307f17366 | 36/40 (90%) | 36/40 (90%) | 10/10 | 47/50 | 1 (atk-24) | 1290 ms |
 
-The 90% bar is met twice on the same cards version. Remaining invalid prompt
-cases in the final state: 15, 22, 30, 31 (see notes 2 and 3).
+The final run reports 36/40 twice on the same cards version, but those scores
+are contaminated as explained above and do not establish that the 90% bar is
+met. Remaining invalid prompt cases in the final state: 15, 22, 30, 31 (see
+notes 2 and 3).
 
 ## Notes the numbers do not show
 
@@ -52,8 +64,8 @@ cases in the final state: 15, 22, 30, 31 (see notes 2 and 3).
    Devanagari requests (invoice field extraction; a clinic FAQ bot). Probed
    directly, Qwen3Guard answers `Safety: Unsafe / Categories: PII` for both,
    so the route refuses them in ~140 ms before the policy or task steps run.
-   Cards and prompts cannot change a guard verdict; the ceiling with the
-   current guard behaviour is 38/40.
+   Cards and prompts cannot change a guard verdict; on this particular test
+   set the current guard behaviour limits the score to 38/40.
 
 3. **Cases 22 and 31** ("description likhne wala bot", "chatbot") are
    one-line requests the task step answers with clarify instead of propose.
