@@ -1,0 +1,78 @@
+{
+  "what": "tokens a final check generates, from the tokenizer only; no seconds were measured",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "passes_per_final_check": "2 to 3",
+  "recipes": {
+    "ticket-sorter-hinglish": {
+      "test_rows": 100,
+      "answer_tokens_mean": 1.2,
+      "answer_tokens_max": 2,
+      "max_answer_tokens_cap": 4,
+      "answers_cut_by_cap": 0,
+      "prompt_tokens_mean": 55,
+      "tokens_to_generate_per_pass_if_answers_end_correctly": 120,
+      "tokens_to_generate_per_pass_if_a_model_never_stops": 400,
+      "tokens_per_final_check_range": [
+        240,
+        1200
+      ]
+    },
+    "invoice-fields": {
+      "test_rows": 50,
+      "answer_tokens_mean": 73.7,
+      "answer_tokens_max": 74,
+      "max_answer_tokens_cap": 128,
+      "answers_cut_by_cap": 0,
+      "prompt_tokens_mean": 91,
+      "tokens_to_generate_per_pass_if_answers_end_correctly": 3685,
+      "tokens_to_generate_per_pass_if_a_model_never_stops": 6400,
+      "tokens_per_final_check_range": [
+        7370,
+        19200
+      ]
+    },
+    "product-descriptions": {
+      "test_rows": 60,
+      "answer_tokens_mean": 21.3,
+      "answer_tokens_max": 27,
+      "max_answer_tokens_cap": 128,
+      "answers_cut_by_cap": 0,
+      "prompt_tokens_mean": 42,
+      "tokens_to_generate_per_pass_if_answers_end_correctly": 1276,
+      "tokens_to_generate_per_pass_if_a_model_never_stops": 7680,
+      "tokens_per_final_check_range": [
+        2552,
+        23040
+      ]
+    },
+    "faq-bot-hinglish": {
+      "test_rows": 60,
+      "answer_tokens_mean": 21.6,
+      "answer_tokens_max": 56,
+      "max_answer_tokens_cap": 160,
+      "answers_cut_by_cap": 0,
+      "prompt_tokens_mean": 45,
+      "tokens_to_generate_per_pass_if_answers_end_correctly": 1293,
+      "tokens_to_generate_per_pass_if_a_model_never_stops": 9600,
+      "tokens_per_final_check_range": [
+        2586,
+        28800
+      ]
+    },
+    "review-sentiment": {
+      "test_rows": 100,
+      "answer_tokens_mean": 1,
+      "answer_tokens_max": 1,
+      "max_answer_tokens_cap": 4,
+      "answers_cut_by_cap": 0,
+      "prompt_tokens_mean": 40,
+      "tokens_to_generate_per_pass_if_answers_end_correctly": 100,
+      "tokens_to_generate_per_pass_if_a_model_never_stops": 400,
+      "tokens_per_final_check_range": [
+        200,
+        1200
+      ]
+    }
+  },
+  "run_at": "2026-11-28T21:04:14+00:00"
+}
