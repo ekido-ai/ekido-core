@@ -31,6 +31,7 @@ class Recipe:
     labels: tuple[str, ...] = ()
     max_answer_tokens: int = 16
     pass_score: float = 1.0  # An example passes when its score reaches this: 1.0 means fully correct.
+    check_facts: bool = False  # rouge_l only: an answer that states a different colour or size than the reference scores 0 (see facts_agree)
 
     def prompt(self, value: str) -> str:
         return f"{self.instruction}\n{self.input_name}: {value.strip()}\n{self.answer_name}:"
@@ -45,6 +46,9 @@ class Recipe:
             return f"At least {self.floor:.0%} of your {test_rows} test examples answered correctly"
         if self.metric == "field_f1":
             return f"At least {self.floor:.0%} of your {test_rows} test documents read with every field correct"
+        if self.check_facts:
+            return (f"At least {self.floor:.0%} of the answers close to your {test_rows} reference answers, with the colour and size "
+                    "the reference gives (an answer that names a different colour or size does not count)")
         return f"At least {self.floor:.0%} of the answers close to your {test_rows} reference answers"
 
 
@@ -64,7 +68,7 @@ RECIPES: dict[str, Recipe] = {
         Recipe(
             "product-descriptions", "Write product descriptions", "generation", ("attributes", "description"),
             "Write a short, friendly product description from these details.",
-            "Product", "Description", "rouge_l", 0.60, (), 128, 0.4,
+            "Product", "Description", "rouge_l", 0.60, (), 128, 0.4, True,
         ),
         Recipe(
             "faq-bot-hinglish", "Answer customer questions (Hinglish)", "qa", ("question", "answer"),
@@ -128,6 +132,35 @@ def rouge_l(prediction: str, reference: str) -> float:
     return 2 * precision * recall / (precision + recall)
 
 
+# Colour words a catalogue description may use. A reference's colour is the one of these it contains.
+COLOURS = frozenset("""red blue green yellow orange purple violet pink brown black white grey gray silver gold golden beige cream ivory navy
+maroon teal turquoise amber olive khaki tan coral mustard lavender magenta cyan charcoal burgundy peach mint rust""".split())
+# A size is a number, optionally "x number" more, then a unit. Units are matched whole so "cm" is not found inside another word.
+_SIZE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?(?:\s*x\s*\d+(?:\.\d+)?)*)\s*(cm|mm|m|ml|l|litres?|liters?|kg|g|inch(?:es)?|in)(?![\w])", re.I)
+
+
+_LETTER_SIZE = re.compile(r"\bsize\s+(xxs|xs|s|m|l|xl|xxl|xxxl|a[0-9]|b[0-9]|small|medium|large|single|double|king|queen|mini)\b", re.I)
+
+
+def _sizes(text: str) -> set[str]:
+    return {"size" + s.lower() for s in _LETTER_SIZE.findall(text)} | {re.sub(r"\s+", "", f"{n}{u}").lower().replace("liters", "litres").replace("liter", "litre").replace("litres", "l").replace("litre", "l")
+            for n, u in _SIZE.findall(text)}
+
+
+def _colours(text: str) -> set[str]:
+    return {w.replace("grey", "gray") for w in re.findall(r"[a-z]+", text.lower()) if w in COLOURS}
+
+
+def facts_agree(prediction: str, reference: str) -> bool:
+    """For a catalogue description: does it state the same colour and size as the reference, and no other?
+
+    Every colour word and every size in the reference must be in the prediction, and the prediction must not name a colour or a
+    size the reference does not. Covers only colours in COLOURS and sizes written as number and unit or as \"size M\"; other facts (material, features,
+    an unlisted colour) are not checked. A reference with no colour and no size gives nothing to check, so it passes."""
+    want_colours, want_sizes = _colours(reference), _sizes(reference)
+    return _colours(prediction) == want_colours and _sizes(prediction) == want_sizes
+
+
 def score_one(recipe_id: str, prediction: str, reference: str) -> float:
     """One example's score in [0, 1], under the recipe's metric."""
     r = recipe(recipe_id)
@@ -137,6 +170,8 @@ def score_one(recipe_id: str, prediction: str, reference: str) -> float:
         got, want = _fields(prediction), _fields(reference)
         hits = sum(1 for f in INVOICE_FIELDS if f in want and _norm(got.get(f, "")) == _norm(want[f]))
         return hits / max(1, sum(1 for f in INVOICE_FIELDS if f in want))
+    if r.check_facts and not facts_agree(prediction, reference):
+        return 0.0
     return rouge_l(prediction, reference)
 
 

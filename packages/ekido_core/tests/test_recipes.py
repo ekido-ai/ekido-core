@@ -3,7 +3,7 @@ import json
 import unittest
 
 from ekido_core.job_spec import LLM_BASES, spec_problems
-from ekido_core.recipes import RECIPES, eval_set_hash, passes, recipe, rouge_l, score, score_one
+from ekido_core.recipes import RECIPES, eval_set_hash, facts_agree, passes, recipe, rouge_l, score, score_one
 
 COMMIT = "a" * 40
 DIGEST = "b" * 64
@@ -88,6 +88,7 @@ class Recipes(unittest.TestCase):
         self.assertEqual(recipe("invoice-fields").plain_words(50), "At least 70% of your 50 test documents read with every field correct")
         self.assertEqual(recipe("faq-bot-hinglish").plain_words(60), "At least 60% of the answers close to your 60 reference answers")
         self.assertEqual(recipe("ticket-sorter-hinglish").plain_words(100), "At least 80% of your 100 test examples answered correctly")
+        self.assertEqual(recipe("product-descriptions").plain_words(60), "At least 60% of the answers close to your 60 reference answers, with the colour and size the reference gives (an answer that names a different colour or size does not count)")
 
 
 class LlmSpec(unittest.TestCase):
@@ -139,6 +140,52 @@ class LlmSpec(unittest.TestCase):
         long_warmup = {**valid, "lr_schedule": {**valid["lr_schedule"], "warmup_steps": valid["total_logical_steps"] + 1}}
         self.assertIn("lr_schedule.warmup_steps cannot exceed total_logical_steps", spec_problems(long_warmup))
         self.assertEqual(spec_problems(valid), [])
+
+
+class ProductFacts(unittest.TestCase):
+    REF = "In amber, this aluminium desk lamp has adjustable arm and is available in size 24 cm."
+
+    def test_the_reference_and_a_paraphrase_with_the_same_facts_pass(self):
+        self.assertTrue(passes("product-descriptions", self.REF, self.REF))
+        self.assertTrue(facts_agree("An amber aluminium desk lamp, 24 cm, with an adjustable arm.", self.REF))
+
+    def test_a_wrong_colour_or_size_scores_zero_however_close_the_words_are(self):
+        for wrong in (self.REF.replace("amber", "navy"), self.REF.replace("24 cm", "25 cm"), self.REF.replace("24 cm", "24 mm"),
+                      self.REF.replace("amber", "amber and navy"), self.REF + " Also 40 cm."):
+            with self.subTest(wrong=wrong):
+                self.assertEqual(score_one("product-descriptions", wrong, self.REF), 0.0)
+                self.assertFalse(passes("product-descriptions", wrong, self.REF))
+
+    def test_a_missing_colour_or_size_fails_too(self):
+        self.assertFalse(facts_agree("A lovely aluminium desk lamp with adjustable arm, 24 cm.", self.REF))
+        self.assertFalse(facts_agree("An amber aluminium desk lamp with adjustable arm.", self.REF))
+
+    def test_forms_of_size_that_are_not_a_number_and_unit(self):
+        for ref, same, other in (("A navy kurti in size S.", "Navy kurti, size s.", "A navy kurti in size M."),
+                                 ("A navy notebook, size A5.", "Size A5 navy notebook.", "A navy notebook, size A4."),
+                                 ("Amber linen sheet, size king.", "King size is not it; size king amber sheet.", "Amber linen sheet, size queen."),
+                                 ("Green bottle, 1 litre.", "A green bottle of 1 liter.", "Green bottle, 1.5 litre."),
+                                 ("Red mat, 180 x 70 cm.", "Red mat, 180x70 cm.", "Red mat, 170 x 70 cm.")):
+            with self.subTest(ref=ref):
+                self.assertTrue(facts_agree(same, ref))
+                self.assertFalse(facts_agree(other, ref))
+
+    def test_other_recipes_are_not_affected(self):
+        faq = "We close at 6 pm; the fee is Rs 500."
+        self.assertEqual(score_one("faq-bot-hinglish", faq.replace("6 pm", "9 pm"), faq), rouge_l(faq.replace("6 pm", "9 pm"), faq))
+        self.assertFalse(recipe("faq-bot-hinglish").check_facts)
+
+    def test_the_catalogue_references_all_pass_against_themselves_and_have_one_colour_and_one_size(self):
+        import csv
+        from pathlib import Path
+        from ekido_core.recipes import _colours, _sizes
+
+        folder = Path(__file__).resolve().parents[3] / "experiments" / "recipes" / "product-descriptions"
+        for name in ("train.csv", "test.csv"):
+            for row in csv.DictReader((folder / name).open(encoding="utf-8", newline="")):
+                text = row["description"]
+                self.assertTrue(passes("product-descriptions", text, text), text)
+                self.assertEqual((len(_colours(text)), len(_sizes(text))), (1, 1), text)
 
 
 if __name__ == "__main__":
