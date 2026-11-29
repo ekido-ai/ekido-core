@@ -144,7 +144,7 @@ _SIZE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?(?:\s*x\s*\d+(?:\.\d+)?)*)[\s-]*"
                    r"((?:centi|milli)(?:metre|meter)s?|(?:metre|meter)s?|millilit(?:re|er)s?|lit(?:re|er)s?|kilograms?|grams?|inch(?:es)?|cm|mm|ml|kg|m|l|g)(?![\w])", re.I)
 # A named size: "size M", "size A4", "size king", and the usual English order "king size", "medium size".
 _NAMED = "xxs|xs|s|m|l|xl|xxl|xxxl|a[0-9]|b[0-9]|small|medium|large|single|double|king|queen|mini"
-_LETTER_SIZE = re.compile(rf"\bsize[\s-]+({_NAMED})\b|\b(small|medium|large|single|double|king|queen|mini|xs|xl|xxl|xxxl)[\s-]+size[d]?\b", re.I)
+_LETTER_SIZE = re.compile(rf"\bsize(?:[\s-]+|\s+of\s+|\s+is\s+)({_NAMED})\b|\b(small|medium|large|single|double|king|queen|mini|xs|xl|xxl|xxxl)[\s-]+size[d]?\b", re.I)
 
 
 def _unit(word: str) -> str:

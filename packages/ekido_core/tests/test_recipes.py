@@ -182,6 +182,12 @@ class ProductFacts(unittest.TestCase):
             with self.subTest(answer=answer):
                 self.assertTrue(facts_agree(answer, ref))
 
+    def test_a_named_size_after_of_or_is_counts(self):  # wording a trained model used, rejected before
+        for answer in ("This red tote bag has a size of large.", "A red tote bag whose size is large."):
+            with self.subTest(answer=answer):
+                self.assertTrue(facts_agree(answer, "A red tote bag, size large."))
+                self.assertFalse(facts_agree(answer, "A red tote bag, size medium."))
+
     def test_the_wider_forms_still_catch_a_different_fact(self):
         for answer, ref in (("A queen size amber linen sheet.", "Amber linen sheet, size king."),
                             ("An amber 25-cm desk lamp.", "An amber desk lamp, size 24 cm."),
