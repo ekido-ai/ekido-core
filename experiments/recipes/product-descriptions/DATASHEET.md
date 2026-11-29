@@ -19,6 +19,14 @@ counterfactuals, not model outputs or a real-world error rate. This audit detect
 the scoring weakness; it does not change the quality gate or establish that any
 replacement metric has been validated.
 
+## The fact check (ekido-core #150)
+
+A description now passes only if it states the same colour and the same size as the reference, and no other, **and** reaches the ROUGE-L pass mark. Colours are matched against a fixed list of colour words (`COLOURS` in `recipes.py`); a size is a number with a unit (`24 cm`, `180 x 70 cm`, `1 litre`) or `size` followed by a letter size, a paper size or a word such as `king`. With this rule the audit above reports 0 of 120 altered references passing, and all 360 references pass against themselves.
+
+A size may be written spaced or hyphenated (`24-cm`), with spelled units (`centimetres`), or as `king size` as well as `size king`; a bare `in` is not read as inches. Colour is checked only when the reference states a colour, and size only when it states a size.
+
+What it does not cover: material, features, the product name, a colour that is not in the list, a size written another way, or a description that leaves the colour or size out (that fails, which is intended). It works from the reference answer, not from the input row, so it is only as right as the reference. It has **not** been measured on a trained model's outputs: the saved real predictions are untrained base-model answers that already failed, so the rate of wrongly rejected correct descriptions is unknown.
+
 ## Licence
 
 Created for the Ekido project and contributed under the repository's licence.

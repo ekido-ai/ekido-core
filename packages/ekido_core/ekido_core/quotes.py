@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 
 from .canonical import document_hash
 from .job_spec import LLM_BASES
-from .recipes import recipe
+from .recipes import SCORING_FIRST, recipe, scoring_version
 
 GST_BPS = 1800  # 18% GST on software services.
 QUOTE_VALID_FOR = timedelta(minutes=30)
@@ -113,7 +113,8 @@ def make_quote(*, recipe_id: str, base_model: str, train_rows: int, test_rows: i
         "hosting_requests_per_month": hosting_requests_per_month,
         "eta_minutes": max(5, math.ceil(tokens / prices.tokens_per_second[base_model] / 60) + 5),
         "quality_terms": {"metric": r.metric, "floor": r.floor,
-                          "plain_words": r.plain_words(test_rows) + "; the model must also perform better than the untrained base on the same examples"},
+                          "plain_words": r.plain_words(test_rows) + "; the model must also perform better than the untrained base on the same examples",
+                          **({"scoring": scoring_version(r)} if scoring_version(r) > SCORING_FIRST else {})},  # absent = the first rule, as before
         "refund_policy": "Full refund if the model misses the quality floor or does not beat the untrained base on your test examples.",
         "prices_provisional": True,
         "created_at": now.isoformat(timespec="seconds"),

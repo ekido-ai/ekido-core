@@ -1,0 +1,30 @@
+{
+  "what": "Field-level fact check for product-descriptions (ekido-core #150): audit on synthetic counterfactuals and a look at the saved real predictions.",
+  "audit_factual_scoring": {
+    "before": {
+      "colour": "60/60 incorrect descriptions pass",
+      "size": "60/60 incorrect descriptions pass"
+    },
+    "after": {
+      "colour": "0/60",
+      "size": "0/60"
+    },
+    "note": "synthetic counterfactuals, not model outputs"
+  },
+  "references": {
+    "rows": 360,
+    "pass_against_themselves": 360,
+    "exactly_one_colour_and_one_size": 360
+  },
+  "real_predictions": {
+    "files": [
+      "experiments/results/baselines/product-descriptions-qwen2.5-0.5b-instruct.json",
+      "experiments/results/baselines/product-descriptions-qwen2.5-1.5b-instruct.json"
+    ],
+    "answers": 20,
+    "passed_before": 0,
+    "passed_after": 0,
+    "finding": "All 20 are untrained base-model answers and already fail the ROUGE threshold (0.08 to 0.16), so no correct description exists in this sample and the false-rejection rate CANNOT be measured from it. A trained model's outputs and a hand-checked sample are still needed."
+  },
+  "code": "f53a84bf09ad20a96fcbdcd7a9fec5a77f46e3c6+ working tree"
+}
