@@ -1,0 +1,329 @@
+{
+  "recipe_id": "product-descriptions",
+  "metric": "rouge_l",
+  "pass_rate": 0.6666666666666666,
+  "score": 0.440789301285808,
+  "examples": 60,
+  "eval_set_hash": "c13045b3f20bd67c6ba92f176bf843f00b4f1988159a7eda1d2a06dcc8b7dadb",
+  "samples": [
+    {
+      "reference": "In amber, this aluminium desk lamp has adjustable arm and is available in size 24 cm.",
+      "answer": " This desk lamp has an aluminium finish, amber finish, size 24 cm, and adjustable arm.",
+      "passed": false
+    },
+    {
+      "reference": "Size 31 cm: a amber desk lamp made from aluminium, with touch dimmer.",
+      "answer": " The desk lamp has an aluminium finish, amber finish, size 31 cm, and touch dimmer.",
+      "passed": false
+    },
+    {
+      "reference": "Made from aluminium, the amber desk lamp is size 38 cm and includes adjustable arm.",
+      "answer": " This desk lamp has an aluminium finish, amber finish, size 38 cm, and adjustable arm.",
+      "passed": true
+    },
+    {
+      "reference": "In ivory, this aluminium desk lamp has touch dimmer and is available in size 24 cm.",
+      "answer": " The desk lamp has an aluminium finish, ivory finish, size 24 cm, and touch dimmer.",
+      "passed": false
+    },
+    {
+      "reference": "Size 31 cm: a ivory desk lamp made from aluminium, with adjustable arm.",
+      "answer": " The desk lamp has an aluminium finish, ivory finish, size 31 cm, and adjustable arm.",
+      "passed": false
+    },
+    {
+      "reference": "Made from aluminium, the ivory desk lamp is size 38 cm and includes touch dimmer.",
+      "answer": " The desk lamp has an aluminium finish, ivory finish, size 38 cm, and touch dimmer.",
+      "passed": true
+    },
+    {
+      "reference": "In amber, this natural rubber yoga mat has textured surface and is available in size 170 cm.",
+      "answer": " This amber-coloured yoga mat is made of natural rubber and comes in size 170 cm with textured surface.",
+      "passed": false
+    },
+    {
+      "reference": "Size 180 cm: a amber yoga mat made from natural rubber, with carrying strap.",
+      "answer": " This amber-coloured yoga mat is made of natural rubber and comes in size 180 cm with carrying strap.",
+      "passed": true
+    },
+    {
+      "reference": "Made from natural rubber, the amber yoga mat is size 190 cm and includes textured surface.",
+      "answer": " This amber-coloured yoga mat is made of natural rubber and comes in size 190 cm with textured surface.",
+      "passed": true
+    },
+    {
+      "reference": "In ivory, this natural rubber yoga mat has carrying strap and is available in size 170 cm.",
+      "answer": " This yoga mat is made of natural rubber, is ivory, and comes in size 170 cm with carrying strap.",
+      "passed": false
+    },
+    {
+      "reference": "Size 180 cm: a ivory yoga mat made from natural rubber, with textured surface.",
+      "answer": " This natural rubber yoga mat comes in ivory, size 180 cm and features textured surface.",
+      "passed": false
+    },
+    {
+      "reference": "Made from natural rubber, the ivory yoga mat is size 190 cm and includes carrying strap.",
+      "answer": " The yoga mat is made of natural rubber, is ivory, and comes in size 190 cm with carrying strap.",
+      "passed": true
+    },
+    {
+      "reference": "In amber, this bamboo storage basket has woven sides and is available in size 20 cm.",
+      "answer": " This storage basket is made of bamboo, is amber, and comes in size 20 cm with woven sides.",
+      "passed": true
+    },
+    {
+      "reference": "Size 28 cm: a amber storage basket made from bamboo, with folding handles.",
+      "answer": " This storage basket is made of bamboo, is amber, and comes in size 28 cm with folding handles.",
+      "passed": true
+    },
+    {
+      "reference": "Made from bamboo, the amber storage basket is size 36 cm and includes woven sides.",
+      "answer": " This storage basket is made of bamboo, is amber, and comes in size 36 cm with woven sides.",
+      "passed": true
+    },
+    {
+      "reference": "In ivory, this bamboo storage basket has folding handles and is available in size 20 cm.",
+      "answer": " This storage basket is made of bamboo, is ivory, and comes in size 20 cm with folding handles.",
+      "passed": true
+    },
+    {
+      "reference": "Size 28 cm: a ivory storage basket made from bamboo, with woven sides.",
+      "answer": " This storage basket is made of bamboo, is ivory, and comes in size 28 cm with woven sides.",
+      "passed": true
+    },
+    {
+      "reference": "Made from bamboo, the ivory storage basket is size 36 cm and includes folding handles.",
+      "answer": " This storage basket is made of bamboo, is ivory, and comes in size 36 cm.",
+      "passed": false
+    },
+    {
+      "reference": "In amber, this oak wood picture frame has standing support and is available in size 10 x 15 cm.",
+      "answer": " This amber oak wood picture frame comes in size 10 x 15 cm and features standing support.",
+      "passed": true
+    },
+    {
+      "reference": "Size 13 x 18 cm: a amber picture frame made from oak wood, with wall mount.",
+      "answer": " This amber oak wood picture frame comes in size 13 x 18 cm and features wall mount.",
+      "passed": false
+    },
+    {
+      "reference": "Made from oak wood, the amber picture frame is size 20 x 25 cm and includes standing support.",
+      "answer": " This amber oak wood picture frame comes in size 20 x 25 cm and features standing support.",
+      "passed": true
+    },
+    {
+      "reference": "In ivory, this oak wood picture frame has wall mount and is available in size 10 x 15 cm.",
+      "answer": " A high-quality oakwood picture frame in ivory, size 10 x 15 cm, featuring wall mount.",
+      "passed": true
+    },
+    {
+      "reference": "Size 13 x 18 cm: a ivory picture frame made from oak wood, with standing support.",
+      "answer": " This picture frame is made of oak wood, has an ivory finish, and comes in size 13 x 18 cm with standing support.",
+      "passed": true
+    },
+    {
+      "reference": "Made from oak wood, the ivory picture frame is size 20 x 25 cm and includes wall mount.",
+      "answer": " A high-quality oakwood picture frame in ivory, size 20 x 25 cm, featuring wall mount.",
+      "passed": true
+    },
+    {
+      "reference": "In amber, this borosilicate glass lunch box has locking lid and is available in size 600 ml.",
+      "answer": " This lunch box is made of borosilicate glass, is amber, and comes in size 600 ml with locking lid.",
+      "passed": false
+    },
+    {
+      "reference": "Size 900 ml: a amber lunch box made from borosilicate glass, with divided compartment.",
+      "answer": " This lunch box is made of borosilicate glass, is amber, and comes in size 900 ml with divided compartment.",
+      "passed": true
+    },
+    {
+      "reference": "Made from borosilicate glass, the amber lunch box is size 1200 ml and includes locking lid.",
+      "answer": " This lunch box is made of borosilicate glass, is amber, and comes in size 1200 ml with locking lid.",
+      "passed": true
+    },
+    {
+      "reference": "In ivory, this borosilicate glass lunch box has divided compartment and is available in size 600 ml.",
+      "answer": " This lunch box is made of borosilicate glass, is ivory, and comes in size 600 ml with divided compartment.",
+      "passed": false
+    },
+    {
+      "reference": "Size 900 ml: a ivory lunch box made from borosilicate glass, with locking lid.",
+      "answer": " This lunch box is made of borosilicate glass, is ivory, and comes in size 900 ml with locking lid.",
+      "passed": true
+    },
+    {
+      "reference": "Made from borosilicate glass, the ivory lunch box is size 1200 ml and includes divided compartment.",
+      "answer": " This lunch box is made of borosilicate glass, is ivory, and comes in size 1200 ml with divided compartment.",
+      "passed": true
+    },
+    {
+      "reference": "In amber, this terracotta plant pot has drainage hole and is available in size 12 cm.",
+      "answer": " This amber terracotta plant pot comes in size 12 cm and features drainage hole.",
+      "passed": true
+    },
+    {
+      "reference": "Size 18 cm: a amber plant pot made from terracotta, with matching saucer.",
+      "answer": " This amber terracotta plant pot comes in amber, size 18 cm and features matching saucer.",
+      "passed": false
+    },
+    {
+      "reference": "Made from terracotta, the amber plant pot is size 24 cm and includes drainage hole.",
+      "answer": " This amber terracotta plant pot comes in size 24 cm and features drainage hole.",
+      "passed": true
+    },
+    {
+      "reference": "In ivory, this terracotta plant pot has matching saucer and is available in size 12 cm.",
+      "answer": " This ivory terracotta plant pot comes in size 12 cm and features matching saucer.",
+      "passed": true
+    },
+    {
+      "reference": "Size 18 cm: a ivory plant pot made from terracotta, with drainage hole.",
+      "answer": " This plant pot has an ivory finish, terracotta construction, size 18 cm, and drainage hole.",
+      "passed": false
+    },
+    {
+      "reference": "Made from terracotta, the ivory plant pot is size 24 cm and includes matching saucer.",
+      "answer": " This ivory terracotta plant pot comes in size 24 cm and features matching saucer.",
+      "passed": true
+    },
+    {
+      "reference": "In amber, this coconut fibre door mat has non-slip backing and is available in size 40 x 60 cm.",
+      "answer": " This door mat is made of coconut fibre, comes in amber, and features non-slip backing.",
+      "passed": false
+    },
+    {
+      "reference": "Size 45 x 75 cm: a amber door mat made from coconut fibre, with brushed surface.",
+      "answer": " This door mat is made of coconut fibre, is amber, and comes in size 45 x 75 cm with brushed surface.",
+      "passed": true
+    },
+    {
+      "reference": "Made from coconut fibre, the amber door mat is size 60 x 90 cm and includes non-slip backing.",
+      "answer": " This door mat is made of coconut fibre, comes in amber, and features non-slip backing.",
+      "passed": false
+    },
+    {
+      "reference": "In ivory, this coconut fibre door mat has brushed surface and is available in size 40 x 60 cm.",
+      "answer": " This door mat is made of coconut fibre, is ivory, and comes in size 40 x 60 cm with brushed surface.",
+      "passed": true
+    },
+    {
+      "reference": "Size 45 x 75 cm: a ivory door mat made from coconut fibre, with non-slip backing.",
+      "answer": " This door mat is made of coconut fibre, is ivory, and comes in size 45 x 75 cm with non-slip backing.",
+      "passed": true
+    },
+    {
+      "reference": "Made from coconut fibre, the ivory door mat is size 60 x 90 cm and includes brushed surface.",
+      "answer": " This door mat is made of coconut fibre, is ivory, and comes in size 60 x 90 cm with brushed surface.",
+      "passed": true
+    },
+    {
+      "reference": "In amber, this linen bed sheet has elastic corners and is available in size single.",
+      "answer": " This bed sheet is made of linen, is amber, and comes in size single with elastic corners.",
+      "passed": false
+    },
+    {
+      "reference": "Size double: a amber bed sheet made from linen, with breathable weave.",
+      "answer": " A linen bed sheet in amber, size double, featuring breathable weave.",
+      "passed": true
+    },
+    {
+      "reference": "Made from linen, the amber bed sheet is size king and includes elastic corners.",
+      "answer": " This bed sheet is made of linen, is amber, and comes in size king with elastic corners.",
+      "passed": true
+    },
+    {
+      "reference": "In ivory, this linen bed sheet has breathable weave and is available in size single.",
+      "answer": " A linen bed sheet in ivory, size single, featuring breathable weave.",
+      "passed": false
+    },
+    {
+      "reference": "Size double: a ivory bed sheet made from linen, with elastic corners.",
+      "answer": " The bed sheet is made of linen, is ivory, and comes in size double with elastic corners.",
+      "passed": true
+    },
+    {
+      "reference": "Made from linen, the ivory bed sheet is size king and includes breathable weave.",
+      "answer": " The bed sheet is made of linen, is ivory, and comes in size king with breathable weave.",
+      "passed": true
+    },
+    {
+      "reference": "In amber, this recycled nylon travel umbrella has automatic opening and is available in size 80 cm.",
+      "answer": " This amber-coloured travel umbrella is made of recycled nylon and comes in size 80 cm with automatic opening.",
+      "passed": false
+    },
+    {
+      "reference": "Size 95 cm: a amber travel umbrella made from recycled nylon, with wind-resistant ribs.",
+      "answer": " This amber-coloured travel umbrella is made of recycled nylon and comes in size 95 cm with wind-resistant ribs.",
+      "passed": true
+    },
+    {
+      "reference": "Made from recycled nylon, the amber travel umbrella is size 110 cm and includes automatic opening.",
+      "answer": " This amber-coloured travel umbrella is made of recycled nylon and comes in size 110 cm with automatic opening.",
+      "passed": true
+    },
+    {
+      "reference": "In ivory, this recycled nylon travel umbrella has wind-resistant ribs and is available in size 80 cm.",
+      "answer": " This travel umbrella is made of recycled nylon, has an ivory finish, and comes in size 80 cm with wind-resistant ribs.",
+      "passed": true
+    },
+    {
+      "reference": "Size 95 cm: a ivory travel umbrella made from recycled nylon, with automatic opening.",
+      "answer": " The travel umbrella is made of recycled nylon, is ivory, and comes in size 95 cm with automatic opening.",
+      "passed": true
+    },
+    {
+      "reference": "Made from recycled nylon, the ivory travel umbrella is size 110 cm and includes wind-resistant ribs.",
+      "answer": " The travel umbrella is made of recycled nylon, is ivory, and comes in size 110 cm with wind-resistant ribs.",
+      "passed": true
+    },
+    {
+      "reference": "In amber, this acacia wood serving tray has raised edges and is available in size 25 cm.",
+      "answer": " This serving tray is made of acacia wood, is amber, and comes in size 25 cm with raised edges.",
+      "passed": false
+    },
+    {
+      "reference": "Size 35 cm: a amber serving tray made from acacia wood, with cutout handles.",
+      "answer": " This serving tray is made of acacia wood, is amber, and comes in size 35 cm with cutout handles.",
+      "passed": true
+    },
+    {
+      "reference": "Made from acacia wood, the amber serving tray is size 45 cm and includes raised edges.",
+      "answer": " This serving tray is made of acacia wood, is amber, and comes in size 45 cm with raised edges.",
+      "passed": true
+    },
+    {
+      "reference": "In ivory, this acacia wood serving tray has cutout handles and is available in size 25 cm.",
+      "answer": " This serving tray is made of acacia wood, is ivory, and comes in size 25 cm with cutout handles.",
+      "passed": false
+    },
+    {
+      "reference": "Size 35 cm: a ivory serving tray made from acacia wood, with raised edges.",
+      "answer": " This serving tray is made of acacia wood, is ivory, and comes in size 35 cm with raised edges.",
+      "passed": true
+    },
+    {
+      "reference": "Made from acacia wood, the ivory serving tray is size 45 cm and includes cutout handles.",
+      "answer": " This serving tray is made of acacia wood, is ivory, and comes in size 45 cm with cutout handles.",
+      "passed": true
+    }
+  ],
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "Tesla T4",
+  "seconds": 433.5,
+  "run_at": "2026-11-29T00:00:39+00:00",
+  "real_flow_job_id": "91331545-596a-4c4c-8d3f-77fe12cbad76",
+  "seed": 188,
+  "train_rows": 300,
+  "total_steps": 57,
+  "micro_batch": 4,
+  "accumulation_steps": 4,
+  "effective_batch": 16,
+  "train_csv_sha256": "1cf2cf1a9d42af641b98a51b74b3d1cf5b2b3af80891e4d546521b10356bf2ff",
+  "test_csv_sha256": "b2e5abe64b1730a2e6c60b03538fe22ae85f686e72f138990dda262335158afac",
+  "run_summary_as_reported": {
+    "pass_rate": 0.6333333333333333,
+    "score": 0.4349301324309086
+  },
+  "scoring_note": "pass_rate/score/samples.passed above are re-scored from these saved predictions with ekido-core main's scorer (the code this file is committed alongside). The run's own summary, computed in the Kaggle kit environment, reported 0.6333 / 0.4349; samples 13 and 16 (ROUGE-L 0.4516 each, at the recipe's pass mark) flip between the two environments. The colour/size check result is the same under both scorings: 0 gate-passing answers failed it."
+}
