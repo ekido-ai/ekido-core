@@ -10,7 +10,7 @@ Ekido is a prototype GPU network for model training with three guarantees:
 - **Refuses:** a statistical quality test, fixed by hash before training starts, refuses bad work before anyone is paid. Two of three verifiers must sign.
 - **Settles:** the client's USDC budget waits in an escrow contract on Base Sepolia. Each provider is paid per accepted step, an 8% protocol fee applies only to accepted work, and the rest is refunded. Anyone can recompute every payout from the chain in their own browser.
 
-Live on the Base Sepolia testnet: <https://gpuchain.duckdns.org> (test USDC only; unaudited contracts).
+Live on the Base Sepolia testnet: <https://ekido.xyz> (test USDC only; unaudited contracts).
 
 ## Repositories
 
