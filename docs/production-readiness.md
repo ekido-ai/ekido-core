@@ -24,9 +24,9 @@ What separates the current testnet prototype from a production service. Written 
 | Keys | Testnet keys live in root-only env files on one VM | A KMS or HSM, rotation, and separate cloud accounts per role |
 | Provider isolation | The kit runs jobs as normal processes | Docker or gVisor required by default, with process mode only for trusted machines; required before any custom code |
 | Data privacy | Providers can read job data; the evaluation set is public | Client-private holdouts, and TEE attestation on hardware that supports it |
-| Infrastructure | One VM, one coordinator, DuckDNS name | A real domain, managed Postgres with backups, at least two coordinator instances, and edge rate limits on every route |
-| Monitoring | A status page that runs in the browser | Server-side uptime checks, alerts on failed settlements, a low-gas alert on the coordinator wallet, central logs |
-| Delivery | No version control remote or CI | A private repo, CI that runs all suites on every change, and signed release builds of the provider kit |
+| Infrastructure | One VM, one coordinator, Postgres on the same server (`ekido.xyz` and `api.ekido.xyz`; systemd, not Kubernetes yet) | Managed Postgres with backups, at least two coordinator instances, and edge rate limits on every route |
+| Monitoring | `/readyz`, 5-minute server monitor (`ekido-monitor.timer`), and 15-minute GitHub Actions uptime check emailing admins (includes low-gas check via `/readyz`); no central logs or failed-settlement alerts yet | Alerts on failed settlements, automatic gas top-up, central logs |
+| Delivery | Public repos on GitHub with CI workflows; `deploy.live.json` promotes via reviewed PR | Signed release builds of the provider kit |
 | Legal | Testnet only | Legal review of terms, privacy and payments for each country before mainnet or real USDC |
 
 ## Known limits we state openly

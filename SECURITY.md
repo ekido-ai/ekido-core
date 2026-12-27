@@ -13,10 +13,10 @@ We'll acknowledge the report and agree a time to fix it before anything is publi
 
 ## In scope
 
-- `contracts/`: the escrow and registry contracts (payout rules, signature checks, refunds, disputes).
-- `apps/coordinator/`: the coordinator API, including rate limits, join rules and settlement.
-- `workers/`: the provider agent, training runtime and verifier, including checkpoint loading.
-- `apps/web-combined/`: the web app, including wallet sign-in and the in-browser verification of payouts.
+- `ekido-contracts/`: the escrow, registry and anchoring contracts (payout rules, signature checks, refunds, disputes).
+- `ekido-coordinator/`: the coordinator API, including rate limits, join rules and settlement.
+- `ekido-workers/`: the provider agent, training runtime and verifier, including checkpoint loading.
+- `ekido-web/`: the web app, including wallet sign-in and the in-browser verification of payouts.
 
 ## Known limitations (not vulnerabilities)
 

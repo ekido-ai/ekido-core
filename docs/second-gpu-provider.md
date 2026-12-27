@@ -4,7 +4,7 @@
 
 For a teammate's laptop with a different NVIDIA GPU. This is the only way to show recovery on a really different GPU live.
 
-**Status:** tested on 5 Nov on one Windows laptop only. A coordinator bound the way `--lan` binds it, and one CPU agent using the laptop's own network address: it connected, qualified, and uploaded checkpoints, while the operator API refused that address with 401. **It hasn't run across two machines, on a second GPU, or as the full `demo_stack.py --lan` stack.** The setup steps below haven't been followed on a fresh machine either, so expect to fix something.
+**Status:** tested on 5 Nov on one Windows laptop only. A coordinator bound the way `--lan` binds it, and one CPU agent using the laptop's own network address: it connected, qualified, and uploaded checkpoints, while the operator API refused that address with 401. **It hasn't run across two machines, on a second GPU, or as the full `ekido-infra/experiments/demo_stack.py --lan` stack.** The setup steps below haven't been followed on a fresh machine either, so expect to fix something.
 
 ## What crosses the network
 
@@ -42,7 +42,7 @@ Send the **address** to Piyush. Never send `provider.key`, and don't put it in a
 Set the path once in each new terminal. On Windows, use `;` instead of `:`, and `set` or `$env:` instead of `export`:
 
 ```bash
-export PYTHONPATH=packages/ekido_core:workers/agent:workers/runtime
+export PYTHONPATH=ekido-core/packages/ekido_core:ekido-workers/agent:ekido-workers/runtime
 export PROVIDER_WALLET_KEY=$(cat provider.key)
 ```
 
@@ -51,9 +51,9 @@ export PROVIDER_WALLET_KEY=$(cat provider.key)
 Join the same hotspot, then:
 
 ```powershell
-.\.venv\Scripts\python.exe experiments\demo_stack.py --lan
+.\.venv\Scripts\python.exe ekido-infra\experiments\demo_stack.py --lan
 ipconfig                       # Note the hotspot adapter's IPv4 address.
-.\.venv\Scripts\python.exe experiments\add_remote_provider.py --name "Vaibhav RTX 4060" --wallet 0xTHE_ADDRESS --lan-ip THE_IP
+.\.venv\Scripts\python.exe ekido-infra\experiments\add_remote_provider.py --name "Vaibhav RTX 4060" --wallet 0xTHE_ADDRESS --lan-ip THE_IP
 ```
 
 Windows may ask whether to let Python through the firewall. Allow it on **private** networks only, and only if the hotspot is marked private. Whoever owns the laptop should do this by hand.
@@ -104,7 +104,7 @@ ngrok http 8000                                   # prints https://<random>.ngro
 Then:
 
 1. **Check the lock first.** `https://<host>/healthz` should return 200, and `https://<host>/jobs` should return 401. If `/jobs` returns 200, stop: the tunnel is hiding the outside client.
-2. **Register the provider.** Run `experiments/add_remote_provider.py` as above, but use `--public-url wss://<host>` instead of `--lan-ip`. It prints the agent command with that address.
+2. **Register the provider.** Run `ekido-infra/experiments/add_remote_provider.py` as above, but use `--public-url wss://<host>` instead of `--lan-ip`. It prints the agent command with that address.
 3. **On the provider's machine**, run the agent with `--coordinator wss://<host>`. Traffic is encrypted end to end through the tunnel.
 
 **Limits:** a free quick tunnel can drop, or get a new address after a restart. Every checkpoint crosses the internet through your laptop. Anyone who has the address can reach `/healthz`, and attempt agent and verifier connections. Those still need valid signatures.

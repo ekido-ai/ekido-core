@@ -62,7 +62,7 @@ python experiments/cross_gpu_resume.py resume --checkpoint handover --out from_o
 python experiments/cross_gpu_resume.py resume --checkpoint from_other_gpu --out back_home --steps 50 --micro-batch 16
 ```
 
-`infra/cross_gpu_notebook.ipynb` runs one resume leg on a hosted T4. Upload a zip of this repository and the zipped checkpoint folder from the previous leg, set the two file names in its second cell, and run every cell. It pins `transformers==5.22.1` and `peft==0.21.2`. Never put a wallet key or `.env` in a notebook.
+`infra/cross_gpu_notebook.ipynb` (not present in the split repositories) runs one resume leg on a hosted T4. Upload a zip of this repository and the zipped checkpoint folder from the previous leg, set the two file names in its second cell, and run every cell. It pins `transformers==5.22.1` and `peft==0.21.2`. Never put a wallet key or `.env` in a notebook.
 
 ### Result
 
@@ -149,7 +149,7 @@ Per the contributing rules, ask the team lead before a long GPU run on a laptop.
 | `HEARTBEAT_LOSS` | `test_silent_worker_is_declared_dead_and_fenced_when_it_returns` | Did not run |
 | `THERMAL_WARNING` | `test_thermal_warning_saves_a_checkpoint_without_failing_over` | One earlier run, below. Its file doesn't record the device |
 
-The tests are in `tests/test_e2e_faults.py`. "Did not run" means no raw result file exists, not that the fault is untested: each has been exercised end to end on CPU.
+The tests are in `ekido-infra/e2e/test_e2e_faults.py`. "Did not run" means no raw result file exists, not that the fault is untested: each has been exercised end to end on CPU.
 
 ### Why the GPU runs did not happen
 
@@ -173,7 +173,7 @@ The file records no device, GPU name or driver, so it is not evidence of a GPU r
 | `quality_comparison.py` | The comparison above. Also provides the job spec and run helper the other experiments import |
 | `prepare_identity.py` | Resolves the model and dataset commits and hashes the full AG News splits, for new real runs |
 | `cross_gpu_resume.py` | One leg of the cross-GPU test: start or resume, then write the evidence |
-| `../infra/cross_gpu_notebook.ipynb` | Runs one resume leg on a hosted T4 |
+| `../infra/cross_gpu_notebook.ipynb` | Runs one resume leg on a hosted T4 (not present in the split repositories) |
 | `results/external_t4_leg1_20261105/`, `results/leg2_3060_20261107/`, `results/external_vaibhav_leg3_20261107/` | The three legs of the round trip, with provenance notes |
 | `fault_matrix.py` | Injects each fault into a running demo stack, one at a time, and checks the outcome |
 | `probation_noise.py` | The margin measurement above |
@@ -195,6 +195,8 @@ BASE=https://… SESSION=… ORG=… OUT=experiments/results/scale/k6-$(date +%F
 Sign-in is measured by `POST /v1/auth/email/verify` with a wrong token. That runs the sign-in lookup without sending an email, and a 4xx is the expected answer. The platform has no customer job list yet, so "the job list" is the coordinator's `GET /sepolia/jobs?limit=40`, the one the dashboard and admin pages read.
 
 ### Result (22 Nov 2026 01:00 IST, i.e. 21 Nov 19:30 UTC; staging; client on a home network in India)
+
+*The staging server was retired on 27 December 2026; these measurements are kept as dated history.*
 
 | Endpoint | Requests | p50 | p95 | p99 | Errors |
 |---|---:|---:|---:|---:|---:|

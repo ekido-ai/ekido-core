@@ -19,15 +19,15 @@ Thanks for your interest. Ekido is a small project, so a clear issue or a focuse
 1. Fork the repository and create a branch.
 2. Make the change with tests next to it.
 3. Run the tests for what you touched:
-   - Contracts: `forge test` in `contracts/`
-   - Python packages: `pytest` in `packages/ekido_core`, `apps/coordinator`, `workers/agent`, `workers/runtime` or `workers/verifier`
-   - Web app: `npx vitest run` and `npx tsc --noEmit` in `apps/web-combined/`
-4. Open a pull request that says what changed, why, and how you tested it. Say plainly what you didn't run.
+   - Contracts: `forge test` in `ekido-contracts/`
+   - Python packages: `pytest` in `packages/ekido_core`, `ekido-coordinator`, or `ekido-workers/{agent,runtime,verifier}`
+   - Web app: `npx vitest run` and `npx tsc --noEmit` in `ekido-web/`
+4. Open a pull request that fills in the report template (enforced by the shared Gate check) and says what changed, why, and how you tested it. Say plainly what you didn't run.
 
 ## Style
 
 - Python 3.12, type hints, small functions, clear names.
-- TypeScript strict mode; React components in `apps/web-combined/src/components`.
+- TypeScript strict mode; React components in `ekido-web/src/components`.
 - Solidity: checks-effects-interactions, custom errors, and a test for every revert path.
 - User-facing text: plain words, sentence case, active voice.
 
