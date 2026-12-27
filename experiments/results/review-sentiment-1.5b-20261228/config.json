@@ -1,0 +1,54 @@
+{
+  "spec": {
+    "schema_version": 1,
+    "template": "llm-lora/v1",
+    "recipe_id": "review-sentiment",
+    "model": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    "dataset": {
+      "sha256": "f5d38c9bfb9fe44b5bf9e0491350362248b87499721509ee8d1c872c069040b2",
+      "bytes": 63052,
+      "train_rows": 500,
+      "test_rows": 100
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "max_seq_length": 256,
+    "logical_batch_size": 16,
+    "total_logical_steps": 94,
+    "checkpoint_every_steps": 23,
+    "seed": 282011,
+    "optimizer": {
+      "name": "adamw",
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "max_grad_norm": 1.0
+    },
+    "lr_schedule": {
+      "name": "linear_warmup_linear_decay",
+      "warmup_steps": 9
+    }
+  },
+  "exec": {
+    "micro_batch": 2,
+    "accumulation": 8,
+    "amp": "bf16",
+    "grad_checkpointing": false,
+    "attention_impl": "sdpa",
+    "loader_workers": 0
+  }
+}
