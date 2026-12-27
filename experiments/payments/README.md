@@ -19,7 +19,7 @@ RAZORPAY_TEST_KEY_ID=rzp_test_...  RAZORPAY_TEST_KEY_SECRET=...        # environ
 python -I experiments/payments/run_matrix.py --driver sandbox --platform ../ekido-platform --out experiments/results/payments/sandbox-<date>.json
 ```
 
-Real Razorpay **test** API (orders, payments, refunds, the payment list), the Platform's payment code running in this process. It opens a page on `http://127.0.0.1:5599/` where **a person** pays each step in Razorpay Checkout (a captcha stops automation, and should). The webhook is delivered by the script itself, signed with a secret made for that run, so Razorpay's own webhook delivery is **not** tested. A live key is refused. This is not the staging server.
+Real Razorpay **test** API (orders, payments, refunds, the payment list), the Platform's payment code running in this process. It opens a page on `http://127.0.0.1:5599/` where **a person** pays each step in Razorpay Checkout (a captcha stops automation, and should). The webhook is delivered by the script itself, signed with a secret made for that run, so Razorpay's own webhook delivery is **not** tested. A live key is refused. This is not a deployed server.
 
 ### Result of 25 Nov (`sandbox-20261125.json`): 7 of 8 passed
 
@@ -28,16 +28,5 @@ Real Razorpay **test** API (orders, payments, refunds, the payment list), the Pl
 - `sandbox-20261125-gateway-crosscheck.json`: every order in the run's ledger table compared with Razorpay by order id, status and net amount: all match.
 - One step was completed by hand: the page lost the report of a payment that had succeeded (a retry inside the same popup), so the real captured payment id was read from Razorpay and given to the runner. The driver now asks Razorpay itself.
 - Not done: the comparison with the Razorpay **dashboard** by eye (needs a screenshot).
-
-## On staging: the staging driver
-
-Needs, first: the staging routes and wiring listed by `--list-blockers`, and the Razorpay test keys in AWS SSM (A1). Then, with the keys in the **environment** (never in a command line, a file or a message):
-
-```
-EKIDO_STAGING_API_KEY=...  RAZORPAY_TEST_KEY_ID=rzp_test_...  RAZORPAY_TEST_KEY_SECRET=...
-python -I experiments/payments/run_matrix.py --driver staging --out experiments/results/payments/<date>.json
-```
-
-Paying is done by a person in Razorpay Checkout (test mode): UPI `success@razorpay`, or Razorpay's test card. After the run, compare the `ledger_for_dashboard_comparison` table with the Razorpay test dashboard and attach a screenshot with every key and ID that is not an order or payment id hidden.
 
 The result file refuses to overwrite an earlier one.

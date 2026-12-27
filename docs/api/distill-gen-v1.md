@@ -88,7 +88,7 @@ All service routes are internal and need the internal token.
 
 ## Done means
 
-On staging, with a real device: upload 30 + 20 → pay → generate (kill and resume once) → check → review with removals → approve → train →
+On the hosted network, with a real device: upload 30 + 20 → pay → generate (kill and resume once) → check → review with removals → approve → train →
 quality gate passes or refunds. A rejected set refunds in full. Raw evidence under `experiments/results/`.
 
 ## Decided on 25 Nov

@@ -2,7 +2,6 @@
 
 import importlib.util
 import io
-import os
 import sys
 import tempfile
 import unittest
@@ -18,7 +17,7 @@ PLATFORM = Path(__file__).resolve().parents[3] / "ekido-platform"
 
 
 class Silent:
-    """A driver that cannot do anything: every call raises, as the staging driver does where staging is not ready."""
+    """A driver that cannot do anything: every call raises."""
 
     name, evidence_type = "stand-in", "stand-in"
 
@@ -64,45 +63,12 @@ class CommandLine(unittest.TestCase):
                 err.write(str(exc.code))
         return code, out.getvalue(), err.getvalue()
 
-    def test_it_lists_what_staging_still_needs(self):
-        code, out, _ = self.run_main("--list-blockers")
-        self.assertEqual(code, 0)
-        for needle in ("plan objects", "routes", "SSM", "Checkout"):
-            self.assertIn(needle, out)
-
     def test_an_existing_result_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             existing = Path(tmp) / "r.json"
             existing.write_text("earlier")
             self.assertEqual(self.run_main("--driver", "local", "--out", str(existing))[0], 2)
             self.assertEqual(existing.read_text(), "earlier")
-
-    def test_staging_refuses_without_keys_or_with_a_live_key_and_never_echoes_it(self):
-        names = ("EKIDO_STAGING_API_KEY", "RAZORPAY_TEST_KEY_ID", "RAZORPAY_TEST_KEY_SECRET")
-        for n in names:
-            os.environ.pop(n, None)
-        code, _, err = self.run_main("--driver", "staging")
-        self.assertNotEqual(code, 0)
-        self.assertIn("environment variables", err)
-        os.environ.update(EKIDO_STAGING_API_KEY="x", RAZORPAY_TEST_KEY_ID="rzp_live_abc", RAZORPAY_TEST_KEY_SECRET="y")
-        try:
-            code, _, err = self.run_main("--driver", "staging")
-            self.assertNotEqual(code, 0)
-            self.assertNotIn("rzp_live_abc", err)
-        finally:
-            for n in names:
-                os.environ.pop(n, None)
-
-    def test_the_staging_driver_fails_every_case_with_a_clear_reason(self):
-        os.environ.update(EKIDO_STAGING_API_KEY="x", RAZORPAY_TEST_KEY_ID="rzp_test_abc", RAZORPAY_TEST_KEY_SECRET="s3cret")
-        try:
-            result = matrix.run_matrix(matrix.StagingDriver("https://example.invalid"))
-        finally:
-            for n in ("EKIDO_STAGING_API_KEY", "RAZORPAY_TEST_KEY_ID", "RAZORPAY_TEST_KEY_SECRET"):
-                os.environ.pop(n, None)
-        self.assertFalse(result["passed"])
-        self.assertTrue(all("staging cannot do this yet" in (c["error"] or "") for c in result["cases"]))
-        self.assertNotIn("s3cret", str(result))
 
 
 @unittest.skipUnless((PLATFORM / "ekido_platform" / "plans.py").exists(), "needs the ekido-platform checkout (with plans) next to this repo, with its dependencies")

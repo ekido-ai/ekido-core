@@ -188,8 +188,8 @@ Ticket P9 (ekido-ai/ekido-internal#66). Script: [`k6/platform-stage1.js`](k6/pla
 **Rate.** Stage 1 is 1,000 teams. [14-scaling-design.md](https://github.com/ekido-ai/ekido-internal/blob/main/docs/ekido/14-scaling-design.md) §3.7 gives stage 2 (100,000 teams) "tens of requests per second on average, hundreds at peak". Scaled by 1/100 that's ~0.3 req/s average and ~3 req/s at peak for stage 1 *(estimate)*. The run used **6 req/s in total, twice that peak, for 5 minutes**: 1 req/s each to `/v1/me`, the team page, the key page, the job list and `/v1/recipes`, and 0.5 req/s each to sign-in and quotes.
 
 ```bash
-# A test account on staging: SESSION is its ekido_session cookie, ORG its team id. Never commit either.
-SESSION=… ORG=… OUT=experiments/results/scale/k6-$(date +%F).json k6 run experiments/k6/platform-stage1.js
+# BASE is the site to test. A test account there: SESSION is its ekido_session cookie, ORG its team id. Never commit either.
+BASE=https://… SESSION=… ORG=… OUT=experiments/results/scale/k6-$(date +%F).json k6 run experiments/k6/platform-stage1.js
 ```
 
 Sign-in is measured by `POST /v1/auth/email/verify` with a wrong token. That runs the sign-in lookup without sending an email, and a 4xx is the expected answer. The platform has no customer job list yet, so "the job list" is the coordinator's `GET /sepolia/jobs?limit=40`, the one the dashboard and admin pages read.

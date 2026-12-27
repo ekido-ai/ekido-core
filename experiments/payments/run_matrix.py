@@ -1,7 +1,7 @@
 """The payment test matrix (ticket A5): eight cases, one result file.
 
     python -I experiments/payments/run_matrix.py --driver local --out experiments/results/payments/<date>.json
-    python -I experiments/payments/run_matrix.py --driver staging --out experiments/results/payments/<date>.json
+    python -I experiments/payments/run_matrix.py --driver sandbox --platform ../ekido-platform --out experiments/results/payments/<date>.json
 
 The cases, in this order:
   1  pay with a UPI test ID                     5  a job that fails the quality check: automatic refund
@@ -13,10 +13,9 @@ Two drivers run the same cases:
 - `local` runs the real Ekido Platform code (`ekido_platform.payments`) in this process against a **fake** Razorpay. It proves
   the cases and the result file work. It says nothing about Razorpay itself. It needs `ekido-platform` on the Python path
   (`PYTHONPATH=<path to ekido-platform>`) and its dependencies; with `-I` Python ignores PYTHONPATH, so give `--platform <path>`.
-- `staging` drives the real staging server and Razorpay's **test mode**. Paying needs a person: the script prints the order and waits
-  while you pay in Razorpay Checkout with UPI `success@razorpay` or the test card, then it checks what our side recorded. Several of
-  its steps need staging routes that do not exist yet; `--list-blockers` prints exactly which. Keys are read from the environment
-  (`EKIDO_STAGING_API_KEY`, `RAZORPAY_TEST_KEY_ID`, `RAZORPAY_TEST_KEY_SECRET`) and are never written to the result file or printed.
+- `sandbox` runs the same Platform code against Razorpay's real **test mode**. Paying needs a person: it opens a local page and waits
+  while you pay in Razorpay Checkout, then checks what our side recorded. Keys are read from the environment and are never written to
+  the result file or printed. Neither driver tests a deployed server.
 
 The result file lists every check of every case with what was expected and what was found, plus a ledger table to compare with the
 Razorpay test dashboard by eye (the ticket also wants a screenshot with keys hidden). `passed` is true only if every check passed.
@@ -48,18 +47,6 @@ CASES = (
     (6, "a duplicate webhook"),
     (7, "a webhook with a bad signature"),
     (8, "reconciliation after all of them"),
-)
-
-STAGING_BLOCKERS = (
-    # Checked against the Platform and the Coordinator on 24 Nov: the quotes and orders routes, the Razorpay webhook, the settle and refund
-    # routes and the Coordinator's call to them (fiat settlement) now exist. What is still missing:
-    "the staging driver itself is not written: a payment has to be made in Razorpay Checkout (test mode) in a browser, so it needs a browser step",
-    "the staging settings are not in place: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET and INTERNAL_TOKEN on the Platform, "
-    "PLATFORM_URL and PLATFORM_INTERNAL_TOKEN on the Coordinator (ekido-infra sets none of them)",
-    "no route lists the ledger or reconciles (an admin route or a one-off script on the server is needed to compare the ledger with Razorpay)",
-    "Razorpay test keys and the webhook secret are not in AWS SSM yet (ticket A1)",
-    "a test job that passes and one that fails the quality check must be startable on staging on demand (POST /v1/orgs/{id}/jobs starts a job from a paid order; "
-    "a job that fails the quality check on purpose still needs a fault or a recipe for it)",
 )
 
 
@@ -443,10 +430,10 @@ class _Checkout:
 
 
 class SandboxDriver(LocalDriver):
-    """The Platform's payment code in this process against Razorpay's real TEST API; a person pays in Checkout. Not staging."""
+    """The Platform's payment code in this process against Razorpay's real TEST API; a person pays in Checkout. Not a deployed server."""
 
     name = "sandbox"
-    evidence_type = "Razorpay TEST mode with the Platform code run locally (not the staging server): payments made by a person in Checkout"
+    evidence_type = "Razorpay TEST mode with the Platform code run locally: payments made by a person in Checkout"
 
     def __init__(self, platform_path: str | None, port: int = 5599, wait_seconds: int = 900):
         missing = [v for v in ("RAZORPAY_TEST_KEY_ID", "RAZORPAY_TEST_KEY_SECRET") if not os.environ.get(v)]
@@ -507,64 +494,19 @@ class SandboxDriver(LocalDriver):
         return rows
 
 
-# ---------------------------------------------------------------------------------------------------- the staging driver
-
-
-class StagingDriver:
-    """Drives the real staging server and Razorpay's test mode. Built so that it fails loudly, not quietly, where staging cannot yet do a step."""
-
-    name = "staging"
-    evidence_type = "real staging server and Razorpay test mode"
-
-    def __init__(self, base_url: str):
-        missing = [v for v in ("EKIDO_STAGING_API_KEY", "RAZORPAY_TEST_KEY_ID", "RAZORPAY_TEST_KEY_SECRET") if not os.environ.get(v)]
-        if missing:
-            raise SystemExit("set these environment variables first (never paste them anywhere): " + ", ".join(missing))
-        if not os.environ["RAZORPAY_TEST_KEY_ID"].startswith("rzp_test_"):
-            raise SystemExit("RAZORPAY_TEST_KEY_ID must be a test key (rzp_test_...). Live keys are refused.")
-        self.base_url = base_url
-
-    def _blocked(self, step: str):
-        raise NotImplementedError(f"{step}: staging cannot do this yet. See --list-blockers.")
-
-    def create_order(self, label): self._blocked("creating an order (POST /v1/quotes/{id}/orders)")
-    def order_status(self, order): self._blocked("reading an order's status")
-    def order_amount(self, order): self._blocked("reading an order's amount")
-    def pay(self, order, method, fail=False): self._blocked("paying in Razorpay Checkout (a person pays with UPI success@razorpay or the test card)")
-    def deliver_capture_webhook(self, *a, **k): self._blocked("delivering a signed webhook")
-    def deliver_failed_webhook(self, *a, **k): self._blocked("delivering a failed-payment webhook")
-    def deliver_forged_capture_webhook(self, *a, **k): self._blocked("delivering a forged webhook")
-    def ledger(self, order): self._blocked("reading the ledger")
-    def split_for(self, order): self._blocked("a job's payout split")
-    def settle(self, order, split): self._blocked("settling a passed job")
-    def refund(self, order): self._blocked("refunding a failed job")
-    def refunded(self, order): self._blocked("reading refund state")
-    def refunded_amount(self, payment): self._blocked("reading Razorpay's refund")
-    def refund_count(self, payment): self._blocked("counting refunds")
-    def reconcile(self): self._blocked("reconciliation")
-    def ledger_table(self): return []
-
-
 # ---------------------------------------------------------------------------------------------------- command line
 
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--driver", choices=("local", "sandbox", "staging"), default="local")
+    parser.add_argument("--driver", choices=("local", "sandbox"), default="local")
     parser.add_argument("--out", type=Path, help="result file; refused if it already exists")
     parser.add_argument("--platform", help="path to the ekido-platform checkout (local driver)")
-    parser.add_argument("--url", default="https://ekido-staging-api.duckdns.org/sepolia", help="the staging API (staging driver)")
-    parser.add_argument("--list-blockers", action="store_true", help="print what staging still needs, then stop")
     args = parser.parse_args(argv)
-    if args.list_blockers:
-        print("The staging driver cannot run until:")
-        for blocker in STAGING_BLOCKERS:
-            print(" -", blocker)
-        return 0
     if args.out is not None and args.out.exists():
         print(f"{args.out} already exists; choose a new name so an earlier result is never overwritten", file=sys.stderr)
         return 2
-    driver = LocalDriver(args.platform) if args.driver == "local" else SandboxDriver(args.platform) if args.driver == "sandbox" else StagingDriver(args.url)
+    driver = LocalDriver(args.platform) if args.driver == "local" else SandboxDriver(args.platform)
     result = run_matrix(driver)
     text = json.dumps(result, indent=2, default=str) + "\n"
     if args.out is not None:
