@@ -7,6 +7,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from ekido_core import jobkeys
 from ekido_core.jobkeys import JobKeyError
@@ -37,6 +38,27 @@ class FakeKms:
         if kw["EncryptionContext"] != context or kw.get("KeyId") != key_id:
             raise RuntimeError("InvalidCiphertextException")
         return {"Plaintext": plaintext}
+
+
+class FakeGcpKms:
+    """Behaves like the two Google Cloud KMS calls we use: a blob opens only with the same key and the same job id."""
+
+    def __init__(self) -> None:
+        self.blobs: dict[bytes, tuple[bytes, bytes, str]] = {}
+        self.requests: list[dict] = []
+
+    def encrypt(self, *, request, timeout):
+        self.requests.append({k: v for k, v in request.items() if k != "plaintext"} | {"timeout": timeout})
+        blob = b"fake-gcp:" + os.urandom(16)
+        self.blobs[blob] = (request["plaintext"], request["additional_authenticated_data"], request["name"])
+        return SimpleNamespace(ciphertext=blob)
+
+    def decrypt(self, *, request, timeout):
+        self.requests.append(dict(request) | {"timeout": timeout})
+        plaintext, context, name = self.blobs[request["ciphertext"]]
+        if (request["additional_authenticated_data"], request["name"]) != (context, name):
+            raise RuntimeError("400 Decryption failed: the ciphertext is invalid.")
+        return SimpleNamespace(plaintext=plaintext)
 
 
 class RoundTripTests(unittest.TestCase):
@@ -221,6 +243,51 @@ class WrappingTests(unittest.TestCase):
             wrapped = jobkeys.wrap_job_key(self.key, "job-1", wrapper)
             jobkeys.unwrap_job_key(wrapped, "job-1", wrapper)
         self.assertNotIn(self.key.identity, "\n".join(captured.output))
+
+
+class GcpWrappingTests(unittest.TestCase):
+    KEY = "projects/p/locations/asia-south1/keyRings/ekido/cryptoKeys/ekido-data"
+
+    def setUp(self):
+        self.key, self.kms = jobkeys.create_job_key(), FakeGcpKms()
+        self.wrapper = jobkeys.GcpKmsWrapper(self.kms, self.KEY)
+
+    def test_wrap_and_unwrap_with_the_job_id_as_authenticated_data(self):
+        wrapped = jobkeys.wrap_job_key(self.key, "job-1", self.wrapper)
+        self.assertNotIn(self.key.identity.encode(), wrapped)
+        self.assertEqual(jobkeys.unwrap_job_key(wrapped, "job-1", self.wrapper).identity, self.key.identity)
+        for request in self.kms.requests:
+            self.assertEqual((request["name"], request["additional_authenticated_data"]), (self.KEY, b"job-1"))
+            self.assertGreater(request["timeout"], 0)
+
+    def test_another_job_another_key_or_garbage_is_refused(self):
+        wrapped = jobkeys.wrap_job_key(self.key, "job-1", self.wrapper)
+        other = jobkeys.GcpKmsWrapper(self.kms, self.KEY + "-2")
+        for blob, job, wrapper in ((wrapped, "job-2", self.wrapper), (wrapped, "job-1", other), (b"garbage", "job-1", self.wrapper)):
+            with self.subTest(job=job, blob=blob[:4]), self.assertRaises(JobKeyError):
+                jobkeys.unwrap_job_key(blob, job, wrapper)
+
+    def test_only_a_full_key_name_is_accepted(self):
+        for name in ("", None, jobkeys.KMS_KEY_ALIAS, "ekido-data", self.KEY + "/cryptoKeyVersions/1", self.KEY + "\n"):
+            with self.subTest(name=name), self.assertRaises(JobKeyError):
+                jobkeys.GcpKmsWrapper(self.kms, name)
+
+    def test_bad_input_never_reaches_google(self):
+        for identity, job in (("not an identity", "job-1"), (self.key.identity, "")):
+            with self.subTest(job=job), self.assertRaises(JobKeyError):
+                self.wrapper.wrap(identity, job)
+        with self.assertRaises(JobKeyError):
+            self.wrapper.unwrap(b"x", "")
+        self.assertEqual(self.kms.requests, [])
+
+    def test_an_outage_is_our_error_and_shows_no_secret(self):
+        def down(**_):
+            raise RuntimeError("503 unavailable")
+
+        self.kms.encrypt = down
+        with self.assertRaises(JobKeyError) as caught:
+            self.wrapper.wrap(self.key.identity, "job-1")
+        self.assertNotIn(self.key.identity, str(caught.exception))
 
 
 class SharedVectorTests(unittest.TestCase):
