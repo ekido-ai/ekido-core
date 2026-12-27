@@ -1,0 +1,440 @@
+{
+ "used_model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "untrained": {
+  "150 new reviews": {
+   "rows": 150,
+   "right": 95,
+   "accuracy": 0.633,
+   "lang": {
+    "english": "36/48",
+    "hindi": "32/48",
+    "hinglish": "27/54"
+   },
+   "label": {
+    "negative": "46/50",
+    "neutral": "14/50",
+    "positive": "35/50"
+   },
+   "wrong": [
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "Delivered Wednesday afternoon."
+    ],
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "I ordered the blue one for my son and the grey one for myself."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Inside the carton were two rolls of wallpaper and a plastic scraper."
+    ],
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "Changed my payment option to cash on delivery before placing the order."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Is there a separate listing for just the left earbud?"
+    ],
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "Added a photo of the curtain taken in daylight with the lights off."
+    ],
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "We use this jar for storing tea leaves."
+    ],
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "As of this morning my return request shows as approved."
+    ],
+    [
+     "neutral",
+     "Positive\nThis review",
+     "To switch from warm to white light you press the centre button twice."
+    ],
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "Both pillow covers came in the same packet as the sheet."
+    ],
+    [
+     "neutral",
+     "Negative\nThe sentiment",
+     "Can someone tell me how long to soak this rice before cooking it?"
+    ],
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "Mine is the version with a zip down the side, no buttons."
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "Is baar baarish mein scooty bahar hi thi, cover ne ek boond andar nahi jaane di. Paisa vasool."
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "Mummy ko ye chappal itni pasand aayi ki ab ghar pe bhi utarti nahi hain."
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "Bht kaam ki cheez nikli ye fridge wali tray, ab dhaniya dhoondhne mein time nahi jaata."
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "Battery se koi shikayat nahi, ek charge mein mera poora trek nikal gaya aaram se."
+    ],
+    [
+     "positive",
+     "Negative\nThis review",
+     "Kya mast rang chadha hai mehendi ka!"
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "Chalo ab chaabi toh nahi khoyegi, darwaze ke paas ye magnet lagake bada sukoon mila."
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "Photo mein is saree ki chamak samajh hi nahi aati, saamne se dekho toh ekdum shaandaar hai."
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "Apne purane specs ke upar bhi aaram se lag jaata hai ye clip on. Badhiya jugaad hai!"
+    ],
+    [
+     "positive",
+     "Negative\nThis review",
+     "Aam ka achar kha ke nani ke haath ka swaad yaad aa gaya, wah!"
+    ],
+    [
+     "positive",
+     "Neutral\n\nThis review",
+     "Sirf do din mein replacement ghar aa gaya, service ho toh aisi."
+    ],
+    [
+     "positive",
+     "Negative\nThis review",
+     "Aisi grip mile toh gym mein gloves ki zarurat hi kya hai? Badiya dumbbells hain."
+    ],
+    [
+     "negative",
+     "Positive\nThis review",
+     "Bht ajeeb fit hai jeans ki, baithna mushkil hai isme."
+    ],
+    [
+     "negative",
+     "Positive\nThe sentiment",
+     "Kaash ye white kurti order karne se pehle pata hota ki kapda itna transparent hai. Bekaar gayi shopping."
+    ],
+    [
+     "negative",
+     "Neutral\n\nThe sentiment",
+     "Kal hi lagaya tha hook, aaj towel samet neeche pada hai. Kya ghatiya glue hai."
+    ],
+    [
+     "neutral",
+     "Positive\nThis review",
+     "Abhi bas unbox kiya hai, chala ke weekend pe dekhunga."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Ye jo side mein pocket hai isme phone aa jayega kya?"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "Yahan photo mein jo bedsheet dikh rahi hai wo meri purani hai, online sirf cushion covers liye the."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Kitne litre paani mein ek cap liquid daalna hai?"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "Delivery ke time ghar pe papa the, unhone cash diya tha."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "Charger nahi lagaya abhi tak."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Agar main aaj ye rakhi book karu toh Friday tak mil sakti hai?"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "Kal se is bottle mein garam paani bhar ke office le ja rahi hoon."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Bhai kisi ne ye stand bina drill kiye lagaya hai kya?"
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Bill mail pe aaya tha aur warranty card mixer ke andar rakha tha."
+    ],
+    [
+     "neutral",
+     "Positive\nThis review",
+     "Is combo mein se kajal behen ne rakh liya, baaki dono cheezein mere paas hain."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Shikayat ka status app mein kidhar dikhta hai?"
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Jab cover hataoge tab neeche ek aur switch milega, usse light on hoti hai."
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "इस रजाई में घुसते ही पैर गरम हो जाते हैं, अब तो ठंड की कोई चिंता ही नहीं।"
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "सौ रुपये में इतनी बढ़िया कैंची मिल जाएगी, सोचा भी नहीं था।"
+    ],
+    [
+     "positive",
+     "Negative\n\nThis review",
+     "कितनी सफाई से किनारे सिले हैं, एक धागा तक बाहर नहीं निकला। जी खुश हो गया।"
+    ],
+    [
+     "positive",
+     "Negative\nThis review",
+     "न तेल तैरता है न मिर्च गला जलाती है। ऐसी ही चटनी की तलाश थी!"
+    ],
+    [
+     "negative",
+     "Positive\n\nThis review",
+     "जूते उतारे तो सफेद मोज़े तक काले हो गए। घटिया रंग लगाया है।"
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "दूध की थैली लेने के लिए रोज़ नीचे जाना होगा या दरवाज़े पर रख जाते हैं?"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "ढक्कन समेत वजन बताइएगा।"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "अभी शादी में दो हफ्ते हैं इसलिए लहंगा खोलकर नहीं देखा।"
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "क्या पीतल की इस मूर्ति को पानी से धो सकते हैं या सूखे कपड़े से पोंछना है?"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "कमरे में बिछाने पर दरी का एक सिरा पलंग के नीचे तक जाता है।"
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "लाल बत्ती बुझने का मतलब है कि बैटरी पूरी भर गई है क्या?"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "पैकेट पर बनाने की तारीख के ठीक नीचे दाम छपा है।"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "कल कारीगर आया था नाप लेने, शनिवार को जाली लगाने आएगा।"
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "इस किताब का दूसरा भाग कब आएगा?"
+    ],
+    [
+     "neutral",
+     "To determine the sentiment",
+     "किसी को गिनती जाननी हो तो एक लड़ी में बीस फूल हैं।"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "जिस दिन घी आया था उस दिन वो तरल था, रात भर फ्रिज में रखने पर जम गया।"
+    ]
+   ]
+  },
+  "recipe test.csv": {
+   "rows": 100,
+   "right": 81,
+   "accuracy": 0.81,
+   "label": {
+    "negative": "29/33",
+    "neutral": "18/33",
+    "positive": "34/34"
+   },
+   "wrong": [
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Parcel ke andar ek bedsheet tha."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "पार्सल के अंदर एक backpack था।"
+    ],
+    [
+     "negative",
+     "Positive\nThis review",
+     "desk lamp khareedkar mujhe kaafi niraasha hui."
+    ],
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "The parcel included one power bank."
+    ],
+    [
+     "negative",
+     "Positive\nThis review",
+     "backpack khareedkar mujhe kaafi niraasha hui."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "पार्सल के अंदर एक notebook था।"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "Shaam ko maine pillow unpack kiya."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "Parcel ke andar ek power bank tha."
+    ],
+    [
+     "neutral",
+     "Positive\n\nThis review",
+     "The parcel included one desk lamp."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Parcel ke andar ek t-shirt tha."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "पार्सल के अंदर एक bedsheet था।"
+    ],
+    [
+     "negative",
+     "Positive\nThis review",
+     "power bank khareedkar mujhe kaafi niraasha hui."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "पार्सल के अंदर एक water bottle था।"
+    ],
+    [
+     "negative",
+     "Positive\nThis review",
+     "scarf khareedkar mujhe kaafi niraasha hui."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "Parcel ke andar ek notebook tha."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Parcel ke andar ek scarf tha."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "Shaam ko maine frying pan unpack kiya."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "Parcel ke andar ek running shoe tha."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "पार्सल के अंदर एक t-shirt था।"
+    ]
+   ]
+  },
+  "mixed-challenge.csv": {
+   "rows": 24,
+   "right": 20,
+   "accuracy": 0.833,
+   "label": {
+    "negative": "8/8",
+    "neutral": "4/8",
+    "positive": "8/8"
+   },
+   "wrong": [
+    [
+     "neutral",
+     "Positive\nThis review",
+     "Bag mazboot hai par kaafi bhaari hai; kul milakar mera anubhav mila jula hai."
+    ],
+    [
+     "neutral",
+     "Negative\nThis review",
+     "Kapda naram hai lekin size chhota hai; main na khush hoon na naraaz."
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "बोतल हल्की है लेकिन ढक्कन खोलना कठिन है; कुल अनुभव मिला जुला है।"
+    ],
+    [
+     "neutral",
+     "Negative\n\nThis review",
+     "रोशनी अच्छी है पर तार छोटा है; मैं न संतुष्ट हूँ न असंतुष्ट।"
+    ]
+   ]
+  }
+ },
+ "seconds": 68.2,
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+ "gpu_peak_mb": 2962,
+ "torch": "2.14.1+cu130"
+}

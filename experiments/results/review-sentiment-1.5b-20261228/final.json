@@ -1,0 +1,217 @@
+{
+ "model": {
+  "id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+ },
+ "used_model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "train_rows": 1001,
+ "steps": 188,
+ "final_loss": 0.0026118724490515888,
+ "overlap_with_training": {
+  "150 new reviews": 0,
+  "recipe test.csv": 0,
+  "mixed-challenge.csv": 0
+ },
+ "trained": {
+  "150 new reviews": {
+   "rows": 150,
+   "right": 129,
+   "accuracy": 0.86,
+   "lang": {
+    "english": "48/48",
+    "hindi": "41/48",
+    "hinglish": "40/54"
+   },
+   "label": {
+    "negative": "41/50",
+    "neutral": "46/50",
+    "positive": "42/50"
+   },
+   "wrong": [
+    [
+     "positive",
+     "negative",
+     "Is baar baarish mein scooty bahar hi thi, cover ne ek boond andar nahi jaane di. Paisa vasool."
+    ],
+    [
+     "positive",
+     "negative",
+     "Battery se koi shikayat nahi, ek charge mein mera poora trek nikal gaya aaram se."
+    ],
+    [
+     "positive",
+     "negative",
+     "Kya mast rang chadha hai mehendi ka!"
+    ],
+    [
+     "positive",
+     "negative",
+     "Photo mein is saree ki chamak samajh hi nahi aati, saamne se dekho toh ekdum shaandaar hai."
+    ],
+    [
+     "positive",
+     "negative",
+     "Aam ka achar kha ke nani ke haath ka swaad yaad aa gaya, wah!"
+    ],
+    [
+     "positive",
+     "neutral",
+     "Sirf do din mein replacement ghar aa gaya, service ho toh aisi."
+    ],
+    [
+     "positive",
+     "neutral",
+     "Aisi grip mile toh gym mein gloves ki zarurat hi kya hai? Badiya dumbbells hain."
+    ],
+    [
+     "negative",
+     "neutral",
+     "Itna tight elastic kis kaam ka jab aadhe ghante mein hi kamar pe nishaan pad jaye?"
+    ],
+    [
+     "negative",
+     "positive",
+     "Bht ajeeb fit hai jeans ki, baithna mushkil hai isme."
+    ],
+    [
+     "negative",
+     "positive",
+     "Kaash ye white kurti order karne se pehle pata hota ki kapda itna transparent hai. Bekaar gayi shopping."
+    ],
+    [
+     "negative",
+     "neutral",
+     "Kal hi lagaya tha hook, aaj towel samet neeche pada hai. Kya ghatiya glue hai."
+    ],
+    [
+     "negative",
+     "positive",
+     "Return ka option hota toh ek minute bhi nahi rakhti ye sofa, bilkul aaram nahi hai."
+    ],
+    [
+     "neutral",
+     "negative",
+     "Kal se is bottle mein garam paani bhar ke office le ja rahi hoon."
+    ],
+    [
+     "neutral",
+     "positive",
+     "Is combo mein se kajal behen ne rakh liya, baaki dono cheezein mere paas hain."
+    ],
+    [
+     "positive",
+     "negative",
+     "न तेल तैरता है न मिर्च गला जलाती है। ऐसी ही चटनी की तलाश थी!"
+    ],
+    [
+     "negative",
+     "neutral",
+     "साड़ी पर जगह जगह ज़री उधड़ी हुई है, इसे भला किसी को तोहफ़े में कैसे दूँ?"
+    ],
+    [
+     "negative",
+     "neutral",
+     "जूते उतारे तो सफेद मोज़े तक काले हो गए। घटिया रंग लगाया है।"
+    ],
+    [
+     "negative",
+     "neutral",
+     "रोज़ सुबह इस ताले को खोलने में दस मिनट बर्बाद होते हैं।"
+    ],
+    [
+     "negative",
+     "positive",
+     "मुँह धोने के घंटे भर बाद भी इसकी गंध पीछा नहीं छोड़ती। मुझसे तो बर्दाश्त नहीं होती।"
+    ],
+    [
+     "neutral",
+     "positive",
+     "तौलिये वापस ले गए हैं और पैसे खाते में आ गए हैं।"
+    ],
+    [
+     "neutral",
+     "negative",
+     "जिस दिन घी आया था उस दिन वो तरल था, रात भर फ्रिज में रखने पर जम गया।"
+    ]
+   ]
+  },
+  "recipe test.csv": {
+   "rows": 100,
+   "right": 94,
+   "accuracy": 0.94,
+   "label": {
+    "negative": "27/33",
+    "neutral": "33/33",
+    "positive": "34/34"
+   },
+   "wrong": [
+    [
+     "negative",
+     "positive",
+     "pillow khareedkar mujhe kaafi niraasha hui."
+    ],
+    [
+     "negative",
+     "positive",
+     "desk lamp khareedkar mujhe kaafi niraasha hui."
+    ],
+    [
+     "negative",
+     "positive",
+     "backpack khareedkar mujhe kaafi niraasha hui."
+    ],
+    [
+     "negative",
+     "positive",
+     "power bank khareedkar mujhe kaafi niraasha hui."
+    ],
+    [
+     "negative",
+     "positive",
+     "scarf khareedkar mujhe kaafi niraasha hui."
+    ],
+    [
+     "negative",
+     "positive",
+     "water bottle khareedkar mujhe kaafi niraasha hui."
+    ]
+   ]
+  },
+  "mixed-challenge.csv": {
+   "rows": 24,
+   "right": 20,
+   "accuracy": 0.833,
+   "label": {
+    "negative": "8/8",
+    "neutral": "4/8",
+    "positive": "8/8"
+   },
+   "wrong": [
+    [
+     "neutral",
+     "positive",
+     "Bag mazboot hai par kaafi bhaari hai; kul milakar mera anubhav mila jula hai."
+    ],
+    [
+     "neutral",
+     "negative",
+     "Kapda naram hai lekin size chhota hai; main na khush hoon na naraaz."
+    ],
+    [
+     "neutral",
+     "negative",
+     "बोतल हल्की है लेकिन ढक्कन खोलना कठिन है; कुल अनुभव मिला जुला है।"
+    ],
+    [
+     "neutral",
+     "negative",
+     "रोशनी अच्छी है पर तार छोटा है; मैं न संतुष्ट हूँ न असंतुष्ट।"
+    ]
+   ]
+  }
+ },
+ "seconds": 303.9,
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+ "gpu_peak_mb": 5137,
+ "torch": "2.14.1+cu130"
+}
