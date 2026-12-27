@@ -1,0 +1,107 @@
+name: Build image
+
+on:
+  workflow_call:
+
+jobs:
+  image:
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build for linux/amd64
+        shell: bash
+        run: |
+          case "$GITHUB_REPOSITORY" in
+            ekido-ai/ekido-coordinator) service=coordinator ;;
+            ekido-ai/ekido-platform) service=platform ;;
+            ekido-ai/ekido-inference) service=inference ;;
+            ekido-ai/ekido-web) service=web ;;
+            ekido-ai/ekido-workers) service=verifier ;;
+            *) exit 1 ;;
+          esac
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          image="ghcr.io/ekido-ai/ekido-$service"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          echo "SERVICE=$service" >> "$GITHUB_ENV"
+          docker build --platform linux/amd64 --tag "$image:$GITHUB_SHA" .
+
+      - name: Smoke test
+        shell: bash
+        run: |
+          tag="$IMAGE:$GITHUB_SHA"
+          [[ "$(docker image inspect -f '{{.Config.User}}' "$tag")" == 10001:10001 ]]
+          flags=(--read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges
+                 --tmpfs /tmp:rw,nosuid,nodev,mode=1777
+                 --tmpfs /data:rw,nosuid,nodev,uid=10001,gid=10001,mode=0700,size=3g)
+          if [[ "$SERVICE" == coordinator || "$SERVICE" == platform ]]; then
+            docker run --rm "${flags[@]}" --network none "$tag" python -m alembic -c alembic/alembic.ini heads
+          fi
+          args=()
+          cmd=()
+          case "$SERVICE" in
+            coordinator)
+              port=8003 path=/readyz
+              args=(-v "$PWD/.github/smoke_rpc.py:/smoke_rpc.py:ro" -e PUBLIC_READ=true)
+              mapfile -t default_cmd < <(docker image inspect "$tag" | jq -r '.[0].Config.Cmd[]')
+              cmd=(python /smoke_rpc.py "${default_cmd[@]}")
+              ;;
+            platform)
+              port=8010 path=/readyz
+              args=(-e SITE_URL=http://site.invalid -e EMAIL_SENDER=log)
+              ;;
+            inference)
+              port=8020 path=/healthz
+              args=(-e RUST_LOG=warn)
+              ;;
+            web)
+              port=3101 path=/
+              args=(-e NODE_ENV=production)
+              ;;
+            verifier)
+              docker run --rm "${flags[@]}" --network none -e HF_HUB_OFFLINE=1 "$tag" python -c '
+          import torch, transformers, peft, ekido_runtime.train, ekido_verifier.worker
+          assert torch.version.cuda is None and torch.__version__.endswith("+cpu")'
+              docker run --rm "${flags[@]}" --network none "$tag" python -m ekido_verifier.worker --help
+              exit 0
+              ;;
+          esac
+          trap 'docker logs smoke || true; docker rm -f smoke || true' EXIT
+          docker run -d --name smoke "${flags[@]}" -p "127.0.0.1:$port:$port" "${args[@]}" "$tag" "${cmd[@]}"
+          for attempt in {1..60}; do
+            [[ "$(docker inspect -f '{{.State.Running}}' smoke)" == true ]] || exit 1
+            status=$(curl -s --max-time 3 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port$path") || status=000
+            if [[ "$status" == 200 ]]; then
+              echo "$path returned HTTP $status"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "$path failed, last HTTP status $status"
+          exit 1
+
+      - name: Push tested image
+        id: publish
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          docker push "$IMAGE:$GITHUB_SHA" | tee "$RUNNER_TEMP/push.log"
+          digest=$(awk '/digest: sha256:/ {print $3}' "$RUNNER_TEMP/push.log")
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "$IMAGE:$GITHUB_SHA@$digest" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Attest published image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@96278af6caaf10aea03fd8d33a09a777ca52d62f # v3.2.0
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.publish.outputs.digest }}
