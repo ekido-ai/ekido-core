@@ -39,7 +39,7 @@ flowchart LR
     Q[Quality service<br/>verifier work queue]
     SET[Settlement service<br/>verdicts, signatures, submit]
     BUS[Event bus<br/>in-memory pub/sub]
-    DB[(SQLite file)]
+    DB[(Postgres<br/>schemas: coordinator, platform)]
     ART[(Artifact store<br/>content-addressed disk)]
   end
   subgraph Workers
@@ -79,10 +79,10 @@ The single most important table. It explains every scaling and failure limit bel
 |---|---|---|---|---|
 | Budgets, payouts, refunds, withdrawable balances | Escrow contract | Base Sepolia | Yes, permanently | The source of truth for money |
 | Provider terms (name, price, memory) | Provider's wallet | ProviderRegistry | Yes | The coordinator's copy is checked against it |
-| Jobs, transitions, assignments, fencing tokens | Orchestrator | SQLite | Yes | Single writer |
-| Checkpoint manifests, recovery events, adaptations | Orchestrator | SQLite | Yes | |
+| Jobs, transitions, assignments, fencing tokens | Orchestrator | Postgres (schemas `coordinator`, `platform`; SQLite is only the local default) | Yes | Single writer |
+| Checkpoint manifests, recovery events, adaptations | Orchestrator | Postgres | Yes | |
 | Checkpoint tensors | Artifact store | Local disk, by SHA-256 | Yes, on that disk | Immutable; append-only backup since 9 Nov |
-| Quality decisions, attestations | Quality / Settlement | SQLite (`QualityDecision`, `VerificationAttestation`, `SettlementProposal`) | Yes | |
+| Quality decisions, attestations | Quality / Settlement | Postgres (`QualityDecision`, `VerificationAttestation`, `SettlementProposal`) | Yes | |
 | Verdicts waiting for signatures | Settlement | Memory + `SettlementProposal` | Rebuilt by `restore_pending` | Partial signatures are re-collected |
 | In-flight evaluation tasks | Quality service | Memory | No | Work is re-queued when the job resumes |
 | Live agent connections, probe futures | Agent gateway | Memory | No | Agents reconnect; the dead-man lease kills orphans |
@@ -161,12 +161,12 @@ This is safe to retry at every step:
 | Bottleneck | Why it binds | Phase B change |
 |---|---|---|
 | One coordinator holds sockets, queues and the event bus in memory | No second replica possible | Shard by job: each job is owned by one instance through a lease row in Postgres (`job_leases`, renewed every 10 s). Agents reconnect to any instance; a shared broker routes to the owner |
-| SQLite: one writer, one file | Concurrency and durability | Managed Postgres with point-in-time recovery; the models already use SQLAlchemy |
+| Single-host Postgres (schemas `coordinator`, `platform`) | Same server as the services; no point-in-time recovery | Managed Postgres with point-in-time recovery; the models already use SQLAlchemy |
 | Artifacts on local disk | Disk loss; one machine serves all downloads | Done: retention, per-job quotas, and direct uploads to S3 through presigned links signed with each blob's SHA-256, so the coordinator doesn't relay bytes |
 | In-memory event bus | Can't fan out across replicas | Redis pub/sub or NATS, keyed by job |
 | Browser scans 900k+ blocks on each `/chain` load (about 20 RPC calls) | Public RPC limits as traffic grows | Done: a small indexer caches raw logs (5 confirmations) and serves them in one request; the browser checks the result against the contracts' own totals and rescans the chain if anything disagrees |
 | Verifier capacity | Two team-run verifiers | Already pull-based with leases, so more verifiers just claim more tasks. Pay them from the fee (3% proposed) |
-| Rate limits in memory (240 reads, 40 writes per minute per client) | Reset on restart; not shared | Postgres or Redis token buckets; edge limits in Caddy |
+| Rate limits in memory (600 reads, 40 writes per minute per client by default) | Reset on restart; not shared | Postgres or Redis token buckets; edge limits in Caddy |
 
 **Capacity, estimated for Phase B (100 concurrent jobs, 1,000 providers):**
 - **Heartbeats:** about 500 messages/s at one every 2 s. A single async gateway handles that; sharding is for availability, not throughput.
@@ -192,17 +192,17 @@ This is safe to retry at every step:
 
 ## 9. Operations (live since 9 and 10 Nov, on AWS since 15 Nov)
 
-- **Server:** one EC2 instance in Mumbai (`ap-south-1`) with no SSH port. It is managed only through SSM, its secrets live in SSM Parameter Store, and `infra/server/bootstrap.sh` plus `restore.sh` rebuild it from scratch.
+- **Server:** one EC2 instance in Mumbai (`ap-south-1`) with no SSH port, serving `https://ekido.xyz` (site) and `https://api.ekido.xyz` (API). It is managed only through SSM, its secrets live in SSM Parameter Store, and `ekido-infra/server/bootstrap.sh` plus `restore.sh` (or `server/aws/fresh-start.sh` for an empty Postgres database) rebuild it from scratch. There is one environment, `live`; staging was retired on 27 December 2026. The live server runs systemd services, not Kubernetes yet (`ekido-infra/k8s` holds the Kubernetes files).
 
 - **Health:**
   - `/healthz` for liveness.
   - `/readyz` for readiness: DB, a disk write plus free space, RPC block age, coordinator gas, and settlement backlog. It returns 503 if any check fails.
 - **Monitor:** a systemd timer every 5 minutes checks `/readyz`, every service, the public URLs and disk use. Problems go to `journalctl -t ekido-monitor -p err` and `/var/lib/ekido-monitor/last.json`.
-- **Backups:** daily at 03:00 UTC, a consistent SQLite snapshot (integrity-checked, gzipped) plus an append-only artifact copy, under `/var/backups/ekido`, then copied to a private, encrypted S3 bucket. The server's role can add objects but not delete them; snapshots expire after 90 days.
+- **Backups:** daily at 03:00 UTC, a `pg_dump --format=custom ekido` snapshot (verified with `pg_restore --list`) plus an append-only artifact copy, under `/var/backups/ekido`, then copied to a private, encrypted S3 bucket. The server's role can add objects but not delete them; snapshots expire after 90 days. (SQLite `PRAGMA integrity_check` snapshots are the legacy backup format.)
 - **Retention:** a daily timer applies the checkpoint keep rules (recent and last two accepted checkpoints while a job runs, only the final model for 90 days after it ends) and moves anything else to a quarantine kept for 30 days. Per-job and per-upload storage caps stop one job from filling the disk.
 - **Alerts:** a GitHub Actions workflow checks `/readyz` and the site pages every 15 minutes, and a failure emails the admins. An AWS budget emails the team at 50, 80 and 100% of the monthly limit.
 - **Restart:** every service, including the network's own CPU provider, is a systemd unit enabled at boot. A full VM restart on 10 Nov came back ready in about 2 minutes.
-- **Deploys:** guarded scripts that refuse to restart with a job in flight, keep the previous build outside the app, and roll back if a build fails.
+- **Deploys:** merging into `main` does not reach live. The server runs the exact commits in `ekido-infra/deploy.live.json`; `python tools/promote.py` in `ekido-infra` prepares a promotion through a reviewed pull request, and reverting that pull request rolls back. Every 5 minutes `ekido-autodeploy.timer` installs those commits when CI is green, refuses to restart Python services with a job in flight, keeps the previous build outside the app, and rolls back if a build or `/readyz` fails.
 
 ## 10. Roadmap
 
@@ -211,7 +211,7 @@ This is safe to retry at every step:
 | A, done | Readiness, monitor, backups, hardened join, security headers | Know when it breaks; don't lose history |
 | A, done (10 Nov) | Off-site backup copy; email alerts from uptime checks | Disk-loss safety; a human hears about it |
 | A, done (15 Nov) | Move to AWS with no SSH; checkpoint retention, quarantine and storage caps; budget alerts | Simpler, safer operations; storage that stays bounded |
-| B | Postgres, object storage, job leases, shared event bus, a second coordinator | Remove the single point of failure |
+| B | Managed Postgres, object storage, job leases, shared event bus, a second coordinator (single-host Postgres is already in use on live) | Remove the single point of failure |
 | B, partly done | Indexer with browser checks (done); per-client rate limits (done); edge limits in Caddy | Read path scales without trusting us |
 | C | Multisig owner, independent paid verifiers, slashing | Decentralize the parts we run today |
 | C | Audit, then mainnet | Real money |

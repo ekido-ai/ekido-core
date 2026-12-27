@@ -28,24 +28,24 @@
 
 | Threat | Control | Tested in |
 |---|---|---|
-| Reentrancy on withdraw or finalize | Checks-effects-interactions, `ReentrancyGuard`, pull payments | `contracts/test/AttackerReview.t.sol` |
-| Signature replay across chains, contracts or jobs | EIP-712 domain, job-bound verdicts, one-shot state, expiry | `contracts/test/GPUChainEscrow.t.sol`, `SignatureVector.t.sol` |
+| Reentrancy on withdraw or finalize | Checks-effects-interactions, `ReentrancyGuard`, pull payments | `ekido-contracts/test/AttackerReview.t.sol` |
+| Signature replay across chains, contracts or jobs | EIP-712 domain, job-bound verdicts, one-shot state, expiry | `ekido-contracts/test/GPUChainEscrow.t.sol`, `SignatureVector.t.sol` |
 | Duplicate or malleable signatures | OpenZeppelin ECDSA, strictly ascending signers | Contract fuzz tests |
-| Payouts that don't add up | `sum(payouts) + fee + refund == budget`; invariant `balance == locked + withdrawable` | Invariant tests in `contracts/test/` |
+| Payouts that don't add up | `sum(payouts) + fee + refund == budget`; invariant `balance == locked + withdrawable` | Invariant tests in `ekido-contracts/test/` |
 | Coordinator moving funds | Role checks: it can only mark active and anchor events | Access-control tests |
 | Funds locked forever | Permissionless timeout refund after deadline plus grace | Time-warp tests, `TimestampEdge.t.sol` |
 | Zombie worker writing after being replaced | Fencing token per attempt (409 on stale writes), dead-man lease | Coordinator fencing tests, e2e fault tests |
 | Malicious checkpoint (pickle, wrong shapes, NaN, oversized) | safetensors and JSON only, validation order before any load | `packages/ekido_core/tests` (GPCK) |
 | Provider poisons weights or skips training | Paired bootstrap test against the last accepted checkpoint, weight-change check, rollback | Quality tests, recorded 4 Nov run |
-| Lying coordinator shown to the client | Browser recomputes payouts and lineage from the chain; tampering is flagged | `apps/web-combined/src/lib/verify`, `experiments/results/verify_tamper_20261105.json` |
-| Fake providers flooding the network | At most 5 providers per IP, unique printable names, rate limits | `apps/coordinator/tests/test_provider_join.py`, `test_rate_limit.py` |
-| XSS, clickjacking, mixed content | Strict CSP with `connect-src` allowlist, `X-Frame-Options: DENY`, HSTS, `nosniff` | `next.config.ts` headers, Caddy `(secure)` snippet |
+| Lying coordinator shown to the client | Browser recomputes payouts and lineage from the chain; tampering is flagged | `ekido-web/src/lib/verify`, `experiments/results/verify_tamper_20261105.json` |
+| Fake providers flooding the network | At most 5 providers per IP, unique printable names, rate limits | `ekido-coordinator/tests/test_provider_join.py`, `test_rate_limit.py` |
+| XSS, clickjacking, mixed content | Strict CSP with `connect-src` allowlist, `X-Frame-Options: DENY`, HSTS, `nosniff` | `ekido-web/next.config.ts` headers, `ekido-infra/server/Caddyfile` `(secure)` snippet |
 | Job escapes onto a provider's machine | Approved workloads only; Docker mode with no network, read-only root, dropped capabilities, memory and PID limits | Agent tests |
 | Disk loss on the server | Daily integrity-checked backups copied to a private bucket the server cannot delete from | Backup run of 10 Nov |
 
 ## Contract security pass (14 Nov 2026)
 
-Static analysis, fuzz and invariant results for `contracts/src/`. Not an audit. The full triage is in [`contracts/security/slither-report.md`](https://github.com/ekido-ai/ekido-contracts/blob/main/security/slither-report.md) and the raw output in `contracts/security/slither-output.txt`.
+Static analysis, fuzz and invariant results for `ekido-contracts/src/`. Not an audit. The full triage is in [`ekido-contracts/security/slither-report.md`](https://github.com/ekido-ai/ekido-contracts/blob/main/security/slither-report.md) and the raw output in `ekido-contracts/security/slither-output.txt`.
 
 | Check | Result |
 |---|---|
@@ -53,7 +53,7 @@ Static analysis, fuzz and invariant results for `contracts/src/`. Not an audit. 
 | Invariant `invariant_contractIsAlwaysSolvent` | Token balance equals `totalLocked + totalWithdrawable` across random call sequences (128 runs, depth 64) |
 | Fuzz `testFuzz_settlementConservesFunds`, `testFuzz_wrongTotalAlwaysRejected` | Payouts plus refund always equal the budget; a verdict whose amounts don't add up is always rejected (512 runs each) |
 
-Weaknesses found in the earlier attacker review, each reproduced by a test in `contracts/test/AttackerReview.t.sol`:
+Weaknesses found in the earlier attacker review, each reproduced by a test in `ekido-contracts/test/AttackerReview.t.sol`:
 
 | ID | Weakness | Status |
 |---|---|---|

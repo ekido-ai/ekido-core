@@ -14,16 +14,19 @@ The chain is the ledger for money. The coordinator's database is the orchestrati
 
 ## Components
 
-| Component | Path | Responsibility |
-|---|---|---|
-| Shared core | `packages/ekido_core/` | Job specs and policies, canonical JSON (RFC 8785), signing, the GPCK checkpoint format, the elastic compiler, quality statistics, the protocol fee, provider metadata |
-| Coordinator | `apps/coordinator/` | Job state machine, recovery orchestrator, scheduler, agent gateway (WebSocket), artifact store, quality and settlement services, chain indexer, rate limits, `/readyz` |
-| Provider agent | `workers/agent/` | Joins with a wallet-signed document, reports NVML telemetry, spawns the runtime (process or Docker), signs checkpoints, lists the provider on-chain |
-| Training runtime | `workers/runtime/` | Logical-step training loop, deterministic data order, checkpoint save and restore, memory probe |
-| Verifier | `workers/verifier/` | Claims evaluation tasks with a lease, evaluates in FP32, recomputes payouts, signs EIP-712 verdicts |
-| Contracts | `contracts/` | `GPUChainEscrow` (budgets, verdicts, disputes, refunds, pull payments) and `ProviderRegistry` (providers' own terms) |
-| Web app | `apps/web-combined/` | Landing page, mission control, recovery and quality views, on-chain books, accounts, owner console, provider onboarding |
-| Infra | `infra/` | Provider kit, server deployment (AWS, earlier GCP), backups and monitoring, Docker images, test runners |
+| Component | Repo / path | Language / port | Responsibility |
+|---|---|---|---|
+| Shared core | `ekido-core/packages/ekido_core/` | Python | Job specs and policies, canonical JSON (RFC 8785), signing, the GPCK checkpoint format, the elastic compiler, quality statistics, the protocol fee, provider metadata |
+| Coordinator | [`ekido-coordinator/`](https://github.com/ekido-ai/ekido-coordinator) | Python, 8003 | Job state machine, recovery orchestrator, scheduler, agent gateway (WebSocket), artifact store, quality and settlement services, chain indexer, rate limits, `/readyz` |
+| Platform | [`ekido-platform/`](https://github.com/ekido-ai/ekido-platform) | Python, 8010 | Accounts, teams, API keys, quotes, Razorpay test-mode payments and plans |
+| Inference | [`ekido-inference/`](https://github.com/ekido-ai/ekido-inference) | Rust, 8020 | Serves finished models |
+| Provider agent | [`ekido-workers/agent/`](https://github.com/ekido-ai/ekido-workers/tree/main/agent) | Python | Joins with a wallet-signed document, reports NVML telemetry, spawns the runtime (process or Docker), signs checkpoints, lists the provider on-chain |
+| Training runtime | [`ekido-workers/runtime/`](https://github.com/ekido-ai/ekido-workers/tree/main/runtime) | Python | Logical-step training loop, deterministic data order, checkpoint save and restore, memory probe |
+| Verifier | [`ekido-workers/verifier/`](https://github.com/ekido-ai/ekido-workers/tree/main/verifier) | Python | Claims evaluation tasks with a lease, evaluates in FP32, recomputes payouts, signs EIP-712 verdicts |
+| Contracts | [`ekido-contracts/`](https://github.com/ekido-ai/ekido-contracts) | Solidity | `GPUChainEscrow` (budgets, verdicts, disputes, refunds, pull payments), `ProviderRegistry` (providers' own terms), and `ProofAnchor` |
+| Web app | [`ekido-web/`](https://github.com/ekido-ai/ekido-web) | TypeScript (Next.js, 3101); Rust/Wasm (`pii/`) | Landing page, mission control, recovery and quality views, on-chain books, accounts, owner console, provider onboarding, in-browser PII remover |
+| Infra | [`ekido-infra/`](https://github.com/ekido-ai/ekido-infra) | Shell / Python / YAML | Server deployment (`server/`), deploys (`deploy.live.json`), backups and monitoring, Kubernetes files (`k8s/`), end-to-end tests (`e2e/`), full-stack experiments (`experiments/`) |
+| Organisation page | [`.github`](https://github.com/ekido-ai/.github) | Markdown | Organisation profile |
 
 ## Data flow
 
@@ -56,7 +59,7 @@ Everything that defines the maths of a training step is fixed for the whole job:
 |---|---|---|
 | Budgets, payouts, refunds, balances | Base Sepolia | The escrow contract |
 | Provider terms | Base Sepolia | The provider's own registry entry |
-| Jobs, transitions, fencing tokens, checkpoint manifests | SQLite (Postgres planned) | The coordinator |
+| Jobs, transitions, fencing tokens, checkpoint manifests | Postgres on the same server (schemas `coordinator` and `platform`); SQLite is only the local default | The coordinator |
 | Checkpoint tensors | Content-addressed disk, backed up off-site | The coordinator's artifact store |
 | Live connections, in-flight evaluations | Memory | Rebuilt on reconnect |
 
@@ -70,11 +73,11 @@ Everything that defines the maths of a training step is fixed for the whole job:
 | The coordinator overreaches | It can start jobs and anchor events, never move funds |
 | The operator disappears | Anyone can trigger the timeout refund after the deadline |
 | Signature replay | EIP-712 domain bound to chain, contract, job and expiry; signers strictly ascending |
-| Abuse of the API | Per-client token buckets (240 reads, 40 writes a minute), proxy-aware IPs, at most 5 providers per IP |
+| Abuse of the API | Per-client token buckets (600 reads, 40 writes a minute by default), proxy-aware IPs, at most 5 providers per IP |
 | Web attacks | Strict CSP with a `connect-src` allowlist, HSTS, `X-Frame-Options: DENY`, `nosniff`, wallet sign-in (EIP-4361), no passwords |
 
 The full threat model is in [`THREAT_MODEL.md`](THREAT_MODEL.md).
 
 ## Deployment
 
-One AWS EC2 instance (Mumbai) runs the coordinator, two verifiers, the web app and a CPU provider as systemd units behind Caddy (HTTPS via Let's Encrypt). Operations, backups and alerts are in [`RUNBOOK.md`](RUNBOOK.md).
+One AWS EC2 instance (Mumbai, `ap-south-1`) runs the coordinator, platform, inference, two verifiers, the web app, Postgres and a CPU provider as systemd units behind Caddy (HTTPS via Let's Encrypt) at `https://ekido.xyz` (site) and `https://api.ekido.xyz` (API). There is one environment, `live`; staging was retired on 27 December 2026. The server runs the exact commits in [`ekido-infra/deploy.live.json`](https://github.com/ekido-ai/ekido-infra/blob/main/deploy.live.json); `python tools/promote.py` in `ekido-infra` prepares a promotion through a reviewed pull request. The live server does not run on Kubernetes yet; service images are built in CI and pushed to `ghcr.io/ekido-ai`, and Kubernetes files are in [`ekido-infra/k8s`](https://github.com/ekido-ai/ekido-infra/tree/main/k8s). Operations, backups and alerts are in [`RUNBOOK.md`](https://github.com/ekido-ai/ekido-infra/blob/main/RUNBOOK.md).
