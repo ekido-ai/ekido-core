@@ -17,7 +17,7 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ekido-core-fresh" / "packages" / "ekido_core"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "packages" / "ekido_core"))
 from ekido_core.recipes import passes, score  # noqa: E402
 
 RECIPE = "product-descriptions"
