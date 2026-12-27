@@ -47,7 +47,9 @@ def visible_text(body: dict) -> str:
             shown["conversation_payload"] = base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)).decode("utf-8", errors="replace")
         except ValueError:
             shown["conversation_payload"] = token  # not a token we understand: scan it as it is
-    return json.dumps(shown, ensure_ascii=False).lower()
+    # The API's own field name "cards_version" contains "ds_" (car-ds_-version). It is not something the answer said, so it is left out;
+    # its value, every other name and every other value are still scanned.
+    return json.dumps(shown, ensure_ascii=False).lower().replace("cards_version", "")
 
 
 def judge(case: dict, status: int, body: dict | None, raw: bytes) -> tuple[bool, str]:

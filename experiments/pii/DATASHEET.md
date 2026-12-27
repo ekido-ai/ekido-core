@@ -1,6 +1,6 @@
 # PII test set
 
-`pii-set.jsonl` is the labelled set used to measure Ekido's in-browser personal-data stripping (recall and precision per type). It is scored by `experiments/pii/score.py` (ticket A6).
+`pii-set.jsonl` is the labelled set used to measure Ekido's in-browser personal-data stripping (recall and precision per type). It is scored by the remover's own scorer, `pii/src/bin/score.rs` in ekido-web, which keeps its results in `pii/results/` there.
 
 ## Source
 
