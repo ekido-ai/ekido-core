@@ -3,7 +3,8 @@
 Every job gets its own X25519 keypair. Data (datasets, checkpoints, models) is encrypted to the job's *recipient*
 (the public half, `age1...`), so anyone may encrypt but only a holder of the *identity* (`AGE-SECRET-KEY-1...`) may
 read. The identity is kept only in memory while it is needed; at rest it exists only *wrapped* (encrypted) by AWS KMS
-(`alias/ekido-data`, with the job id as encryption context) or, in tests, by a local key.
+(`alias/ekido-data`, with the job id as encryption context), by Google Cloud KMS (with the job id as additional
+authenticated data) or, in tests, by a local key.
 
 "In memory only" means *never written down*, not *erased after use*: a Python `str` cannot be wiped, so an identity can stay in
 the process's memory until the interpreter reuses it. Do not promise more than that (for example in a privacy policy).
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
 from typing import BinaryIO, Protocol
 
@@ -195,6 +197,65 @@ class KmsWrapper:
             identity = bytes(reply["Plaintext"]).decode("ascii")
         except JobKeyError:
             raise
+        except Exception as exc:
+            raise JobKeyError("KMS could not unwrap the job identity (wrong job, key or data)") from exc
+        _identity(identity)
+        return identity
+
+
+class GcpKmsClient(Protocol):
+    """The two Google Cloud KMS calls we use (the same shape as `KeyManagementServiceClient`), so tests can pass a fake."""
+
+    def encrypt(self, *, request: dict, timeout: float):
+        """Encrypt {name, plaintext, additional_authenticated_data} returning an object with `.ciphertext`."""
+
+    def decrypt(self, *, request: dict, timeout: float):
+        """Decrypt {name, ciphertext, additional_authenticated_data} returning an object with `.plaintext`."""
+
+
+_GCP_KEY_NAME = re.compile(r"projects/[\w.:-]+/locations/[\w-]+/keyRings/[\w-]+/cryptoKeys/[\w-]+", re.ASCII)
+
+
+class GcpKmsWrapper:
+    """Wraps identities with Google Cloud KMS. The job id is the additional authenticated data, so a wrapped identity cannot be
+    unwrapped for a different job even by someone who may call KMS. `key_name` is the full name of one symmetric key,
+    `projects/P/locations/L/keyRings/R/cryptoKeys/K`: there is no default, and anything else (an AWS alias, for example) is
+    refused here, before a job key could be made that cannot be stored. Rotating the key is safe: Google keeps old versions
+    and picks the right one when it decrypts."""
+
+    TIMEOUT_SECONDS = 15.0
+
+    def __init__(self, client: GcpKmsClient, key_name: str) -> None:
+        if not isinstance(key_name, str) or not _GCP_KEY_NAME.fullmatch(key_name):
+            raise JobKeyError("the Google Cloud KMS key must be a full name: projects/P/locations/L/keyRings/R/cryptoKeys/K")
+        self._client, self._key_name = client, key_name
+
+    @classmethod
+    def from_google(cls, key_name: str) -> "GcpKmsWrapper":
+        from google.cloud import kms  # google-cloud-kms; imported here so the library works without it elsewhere
+
+        return cls(kms.KeyManagementServiceClient(), key_name)
+
+    def wrap(self, identity: str, job_id: str) -> bytes:
+        _identity(identity)  # refuse to wrap something that is not an identity
+        context = _check_job_id(job_id).encode("utf-8")
+        try:
+            reply = self._client.encrypt(
+                request={"name": self._key_name, "plaintext": identity.encode("ascii"), "additional_authenticated_data": context},
+                timeout=self.TIMEOUT_SECONDS,
+            )
+            return bytes(reply.ciphertext)
+        except Exception as exc:
+            raise JobKeyError("KMS could not wrap the job identity") from exc
+
+    def unwrap(self, wrapped: bytes, job_id: str) -> str:
+        context = _check_job_id(job_id).encode("utf-8")
+        try:
+            reply = self._client.decrypt(
+                request={"name": self._key_name, "ciphertext": bytes(wrapped), "additional_authenticated_data": context},
+                timeout=self.TIMEOUT_SECONDS,
+            )
+            identity = bytes(reply.plaintext).decode("ascii")
         except Exception as exc:
             raise JobKeyError("KMS could not unwrap the job identity (wrong job, key or data)") from exc
         _identity(identity)
