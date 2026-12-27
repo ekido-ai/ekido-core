@@ -14,12 +14,13 @@
 //   jobs         GET  /sepolia/jobs?limit=40          (the job list the dashboard and admin read; the platform has no
 //                                                      customer job list yet)
 //
-// Env: BASE (default staging), SESSION (ekido_session cookie of a test account), ORG (that account's team id),
+// Env: BASE (required: the site to test; ask before pointing it at the live site), SESSION (ekido_session cookie of a test account), ORG (that account's team id),
 //      OUT (where to write the JSON summary), DURATION (default 5m).
 import http from "k6/http";
 import { check } from "k6";
 
-const BASE = __ENV.BASE || "https://ekido-staging.duckdns.org";
+if (!__ENV.BASE) throw new Error("Set BASE to the site to test.");
+const BASE = __ENV.BASE;
 const API = `${BASE}/sepolia/v1`;
 const ORG = __ENV.ORG;
 const DURATION = __ENV.DURATION || "5m";

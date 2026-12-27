@@ -142,12 +142,6 @@ class CommandLine(unittest.TestCase):
                 err.write(str(exc.code))
         return code, out.getvalue(), err.getvalue()
 
-    def test_it_lists_what_staging_still_needs(self):
-        code, out, _ = self.run_main("--list-blockers")
-        self.assertEqual(code, 0)
-        for needle in ("Checkout", "INTERNAL_TOKEN", "SSM", "reconcile"):
-            self.assertIn(needle, out)
-
     def test_an_existing_result_file_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             existing = Path(tmp) / "result.json"
@@ -155,34 +149,6 @@ class CommandLine(unittest.TestCase):
             code, _, err = self.run_main("--driver", "local", "--out", str(existing))
             self.assertEqual(code, 2)
             self.assertEqual(existing.read_text(), "earlier result")
-
-    def test_staging_refuses_to_start_without_keys_or_with_a_live_key(self):
-        for name in ("EKIDO_STAGING_API_KEY", "RAZORPAY_TEST_KEY_ID", "RAZORPAY_TEST_KEY_SECRET"):
-            os.environ.pop(name, None)
-        code, _, err = self.run_main("--driver", "staging")
-        self.assertNotEqual(code, 0)
-        self.assertIn("environment variables", err)
-        os.environ.update(EKIDO_STAGING_API_KEY="x", RAZORPAY_TEST_KEY_ID="rzp_live_abc", RAZORPAY_TEST_KEY_SECRET="y")
-        try:
-            code, _, err = self.run_main("--driver", "staging")
-            self.assertNotEqual(code, 0)
-            self.assertIn("test key", err)
-            self.assertNotIn("rzp_live_abc", err)
-        finally:
-            for name in ("EKIDO_STAGING_API_KEY", "RAZORPAY_TEST_KEY_ID", "RAZORPAY_TEST_KEY_SECRET"):
-                os.environ.pop(name, None)
-
-    def test_the_staging_driver_fails_every_case_loudly_until_staging_can_do_the_steps(self):
-        os.environ.update(EKIDO_STAGING_API_KEY="x", RAZORPAY_TEST_KEY_ID="rzp_test_abc", RAZORPAY_TEST_KEY_SECRET="y")
-        try:
-            result = run_matrix.run_matrix(run_matrix.StagingDriver("https://example.invalid"))
-        finally:
-            for name in ("EKIDO_STAGING_API_KEY", "RAZORPAY_TEST_KEY_ID", "RAZORPAY_TEST_KEY_SECRET"):
-                os.environ.pop(name, None)
-        self.assertFalse(result["passed"])
-        for case in result["cases"]:
-            self.assertTrue("staging cannot do this yet" in (case["error"] or "") or "depends on case" in (case["error"] or ""), case["error"])
-        self.assertIn("depends on case 1", result["cases"][3]["error"])  # a later case says why, instead of a bare KeyError
 
 
 @unittest.skipUnless((PLATFORM / "ekido_platform" / "payments.py").exists(), "needs the ekido-platform checkout next to this repo, with its dependencies")

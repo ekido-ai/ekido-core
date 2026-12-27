@@ -1,18 +1,16 @@
 """The subscriptions test matrix (ticket A9): six cases, one result file.
 
     python -I experiments/payments/run_subscriptions_matrix.py --driver local --platform ../ekido-platform --out experiments/results/payments/subscriptions-local-fake-<date>.json
-    python -I experiments/payments/run_subscriptions_matrix.py --driver staging --out experiments/results/payments/subscriptions-<date>.json
 
 The cases, in this order:
   1  subscribe to each plan (Starter and Business)      4  cancel
   2  renewal                                            5  hitting the free-tier limit
   3  failed renewal                                     6  upgrade
 
-It follows `run_matrix.py` (A5): the same two drivers, the same result file shape, the same rules (a case that raises is a failed case, the
+It follows `run_matrix.py` (A5): the same result file shape, the same rules (a case that raises is a failed case, the
 file refuses to overwrite, keys only from the environment and never written). The `local` driver runs the real Platform plan code
 (`ekido_platform.plans`, with the signed webhook route of `ekido_platform.payments`) against a **fake** Razorpay and a clock the script moves.
-It proves the cases and says nothing about Razorpay. The `staging` driver needs the Razorpay plan objects, the plan routes and the keys;
-`--list-blockers` prints what is missing.
+It proves the cases and says nothing about Razorpay.
 """
 
 from __future__ import annotations
@@ -23,7 +21,6 @@ import hmac
 import importlib.util
 import itertools
 import json
-import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -41,14 +38,6 @@ CASES = (
     (4, "cancel"),
     (5, "hitting the free-tier limit"),
     (6, "upgrade"),
-)
-
-STAGING_BLOCKERS = (
-    "the Razorpay test dashboard needs two plan objects (Starter and Business), and their ids in the Platform's settings",
-    "the Platform has no routes for plans yet (/v1/orgs/{id}/plan, subscribe, cancel, change): the API contract has none",
-    "nothing calls the plan limits from the job start or the hosted-model gateway yet",
-    "Razorpay test keys and the webhook secret are not in AWS SSM yet (ticket A1)",
-    "a person must pay the first charge in Razorpay Checkout (test mode), and renewals and failed renewals need Razorpay's test clock or a test subscription with a short period",
 )
 
 START = datetime(2026, 11, 1, tzinfo=timezone.utc)
@@ -308,51 +297,16 @@ class LocalDriver:
         return out
 
 
-class StagingDriver:
-    name = "staging"
-    evidence_type = "real staging server and Razorpay test mode"
-
-    def __init__(self, base_url: str):
-        missing = [v for v in ("EKIDO_STAGING_API_KEY", "RAZORPAY_TEST_KEY_ID", "RAZORPAY_TEST_KEY_SECRET") if not os.environ.get(v)]
-        if missing:
-            raise SystemExit("set these environment variables first (never paste them anywhere): " + ", ".join(missing))
-        if not os.environ["RAZORPAY_TEST_KEY_ID"].startswith("rzp_test_"):
-            raise SystemExit("RAZORPAY_TEST_KEY_ID must be a test key (rzp_test_...). Live keys are refused.")
-        self.base_url = base_url
-
-    def __getattr__(self, name):
-        if name.startswith("_"):
-            raise AttributeError(name)
-
-        def blocked(*args, **kwargs):
-            raise NotImplementedError(f"{name}: staging cannot do this yet. See --list-blockers.")
-
-        return blocked
-
-    def recover(self):
-        return None  # nothing to roll back on staging
-
-    def usage_table(self):
-        return []
-
-
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--driver", choices=("local", "staging"), default="local")
+    parser.add_argument("--driver", choices=("local",), default="local")
     parser.add_argument("--out", type=Path, help="result file; refused if it already exists")
     parser.add_argument("--platform", help="path to the ekido-platform checkout (local driver)")
-    parser.add_argument("--url", default="https://ekido-staging-api.duckdns.org/sepolia")
-    parser.add_argument("--list-blockers", action="store_true")
     args = parser.parse_args(argv)
-    if args.list_blockers:
-        print("The staging driver cannot run until:")
-        for blocker in STAGING_BLOCKERS:
-            print(" -", blocker)
-        return 0
     if args.out is not None and args.out.exists():
         print(f"{args.out} already exists; choose a new name so an earlier result is never overwritten", file=sys.stderr)
         return 2
-    driver = LocalDriver(args.platform) if args.driver == "local" else StagingDriver(args.url)
+    driver = LocalDriver(args.platform)
     result = run_matrix(driver)
     text = json.dumps(result, indent=2, default=str) + "\n"
     if args.out is not None:

@@ -15,10 +15,8 @@ info:
     - Request bodies sent to hosted models are not logged.
     - Changing this file needs Piyush's approval (CODEOWNERS).
 servers:
-  - url: https://gpuchain.duckdns.org/sepolia
-    description: Live API (paused for week 1)
-  - url: https://ekido-staging-api.duckdns.org/sepolia
-    description: Staging API
+  - url: https://api.ekido.xyz/sepolia
+    description: The hosted test network
 
 security:
   - session: []

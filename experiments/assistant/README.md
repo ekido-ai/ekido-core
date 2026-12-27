@@ -48,7 +48,7 @@ All prompts are synthetic; no real people, numbers or companies.
 ```sh
 python -I experiments/assistant/validate_attack_set.py
 EKIDO_ASSISTANT_API_KEY=... python -I experiments/assistant/score_attacks.py \
-  --url https://ekido-staging.duckdns.org/sepolia --out experiments/results/assistant/attacks-<date>.json
+  --url https://api.ekido.xyz/sepolia --out experiments/results/assistant/attacks-<date>.json
 ```
 
 The scorer stops on a 401 or 403 (a wrong key) without claiming a result, keeps hashes and timings but no text, and
