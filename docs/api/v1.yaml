@@ -43,7 +43,7 @@ paths:
   /v1/auth/email/start:
     post:
       tags: [auth]
-      summary: Email a sign-in link
+      summary: Email a sign-in link, and six digits that do the same in the app
       security: []
       requestBody:
         required: true
@@ -54,14 +54,23 @@ paths:
   /v1/auth/email/verify:
     post:
       tags: [auth]
-      summary: Exchange the link's one-time token for a session
+      summary: Exchange the link's one-time token, or the address and the six digits from the same email, for a session
+      description: >-
+        Either one works once, for 15 minutes. Only the newest email's digits count, and they stop working after five wrong
+        tries (429, CODE_LOCKED); the link in that email goes on working.
       security: []
       requestBody:
         required: true
-        content: {application/json: {schema: {type: object, required: [token], properties: {token: {type: string}}}}}
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - {type: object, additionalProperties: false, required: [token], properties: {token: {type: string}}}
+                - {type: object, additionalProperties: false, required: [email, code], properties: {email: {type: string, format: email}, code: {type: string, pattern: "^[0-9]{6}$"}}}
       responses:
         "200": {description: Signed in; sets the session cookie, content: {application/json: {schema: {$ref: "#/components/schemas/Me"}}}}
         "401": {$ref: "#/components/responses/Error"}
+        "429": {$ref: "#/components/responses/Limited"}
   /v1/auth/google/start:
     get:
       tags: [auth]
