@@ -19,6 +19,7 @@ REVIEWERS = {
     "ekido-web": ["PrateekSharma8800", "arvindkushwaha55"],
     "ekido-workers": ["vaibhavparmarog", "arvindkushwaha55"],
     "ekido-inference": ["vaibhavparmarog", "arvindkushwaha55"],
+    "ekido-devices": ["vaibhavparmarog", "arvindkushwaha55"],
     "ekido-platform": ["arvindkushwaha55", "vaibhavparmarog"],
     "ekido-contracts": ["arvindkushwaha55", "vaibhavparmarog"],
     "ekido-core": ["vaibhavparmarog", "arvindkushwaha55"],
