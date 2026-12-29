@@ -14,15 +14,15 @@ import sys
 
 FINAL = "piyushgargog"
 # Who reviews first, per repo: the team lead, then the backup. Nobody reviews their own work. The teams are in ekido-internal.
-# Arvind reviews Prateek's work in web, core, coordinator and infra, where the only other team member is Piyush.
+# Arvind also reviews web and infra, where the only other team member is Piyush.
 REVIEWERS = {
     "ekido-web": ["PrateekSharma8800", "arvindkushwaha55"],
     "ekido-workers": ["vaibhavparmarog", "arvindkushwaha55"],
     "ekido-inference": ["vaibhavparmarog", "arvindkushwaha55"],
     "ekido-platform": ["arvindkushwaha55", "vaibhavparmarog"],
     "ekido-contracts": ["arvindkushwaha55", "vaibhavparmarog"],
-    "ekido-core": ["PrateekSharma8800", "arvindkushwaha55"],
-    "ekido-coordinator": ["PrateekSharma8800", "arvindkushwaha55"],
+    "ekido-core": ["vaibhavparmarog", "arvindkushwaha55"],
+    "ekido-coordinator": ["arvindkushwaha55", "vaibhavparmarog"],
     "ekido-infra": ["PrateekSharma8800", "arvindkushwaha55"],
 }
 
