@@ -1,6 +1,6 @@
 # Security and privacy
 
-What's protected today, and what isn't. Updated 5 Nov 2026.
+What's protected today, and what isn't. Written 5 Nov 2026. The sections on keys, deleted data and customer datasets were reviewed on 29 Dec 2026; the rest was not checked again.
 
 **Settlement repair in progress:** the default verifier now refuses verdict signatures without independently configured chain facts and signed payout evidence. The secure producer and failure/refund paths are not fully integrated or validated (verifiers now also record signed verdicts in `VERIFIER_STATE_DIR` to avoid signing both a payout and a refund for the same job). The explicitly unsafe local demo mode still trusts coordinator payouts and can be misled into signing an unrelated payee. Browser Verify pins the transaction destination to configured escrow, but checkpoint detail and prices remain coordinator-supplied metadata. See `docs/repo-review-2026-11-05.md` (no longer in these repositories) for historical findings; do not claim the complete payout protocol is secured yet.
 
@@ -25,6 +25,8 @@ The code is `ekido-coordinator/ekido_coordinator/api_guard.py`, and its tests ar
 
 - Keys stay in the untracked `.env`, and the demo stack passes them through the environment. On 5 Nov, a live stack had no key-sized value on any of its process command lines.
 - Each job gets its own age keypair (`ekido-coordinator/ekido_coordinator/job_keys.py`). The secret half is stored only wrapped by KMS (`JOB_KEY_WRAP=kms`, `alias/ekido-data`); startup fails closed without a wrapper. Deleting a job's key removes it from the live database, not from older database backups (because every job key is wrapped by the same KMS key).
+- **Customer datasets** are locked in the database with a KMS key (`DATA_KEY_WRAP=kms`, on for live since December 2026). This protects copies of the database. The running Platform can still read them.
+- **Deleted data:** "delete my data" removes the live copies and destroys the job keys. Copies in backups go when the backup expires, after about 30 days.
 - Testnet wallets only, never real funds. Never share `.env`. Run the wallet-key scan before sending any zip.
 
 ## Money

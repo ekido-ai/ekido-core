@@ -3,7 +3,7 @@ info:
   title: Ekido API v1
   version: 1.0.0-week1
   description: |
-    The contract for the week-1 build: accounts, API keys, recipes, datasets, the assistant, quotes, payments,
+    The contract written for the week-1 build (November 2026): accounts, API keys, recipes, datasets, the assistant, quotes, payments,
     jobs, hosted models and the provider self-view. Existing routes (/jobs, /artifacts, /agent/ws, /verifier/*)
     stay as they are for workers and operators; customers use /v1.
 
@@ -14,6 +14,12 @@ info:
     - A customer never sees a provider's identity: no names, wallets, GPU models, lists or counts.
     - Request bodies sent to hosted models are not logged.
     - Changing this file needs Piyush's approval (CODEOWNERS).
+
+    Checked against the services on 29 December 2026:
+    - Described here, not built: Google sign-in (`/v1/auth/google/*`), `GET /v1/models/{model_id}`,
+      `/v1/jobs/{job_id}/events` (live progress is the WebSocket `/v1/jobs/{job_id}/live`) and `/v1/provider/*`.
+    - Built, not described here yet: plans, distillations, job cancel, recipe estimates and `/v1/jobs/{job_id}/live`.
+    - The hosted network has no assistant engine and no published model yet, so those routes can't give a real answer.
 servers:
   - url: https://api.ekido.xyz/sepolia
     description: The hosted test network
