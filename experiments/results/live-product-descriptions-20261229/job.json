@@ -1,0 +1,124 @@
+{
+  "job_id": "5703f650-a9cc-4631-b8de-2b74b8cb3f3d",
+  "device_that_trained": "NVIDIA GeForce RTX 3060 Laptop GPU, 6 GB",
+  "states": [
+    {
+      "event": "job.state_changed",
+      "at": "2026-12-29T09:39:19.233975+00:00",
+      "to": "ASSIGNED",
+      "from": "OPEN"
+    },
+    {
+      "event": "job.state_changed",
+      "at": "2026-12-29T09:39:30.070877+00:00",
+      "to": "RUNNING",
+      "from": "ASSIGNED"
+    },
+    {
+      "event": "job.state_changed",
+      "at": "2026-12-29T09:42:42.346581+00:00",
+      "to": "VALIDATING",
+      "from": "RUNNING"
+    },
+    {
+      "event": "job.state_changed",
+      "at": "2026-12-29T10:27:35.310009+00:00",
+      "to": "COMPLETED",
+      "from": "VALIDATING"
+    }
+  ],
+  "signed_reports": [
+    {
+      "schema_version": 1,
+      "job_id": "5703f650-a9cc-4631-b8de-2b74b8cb3f3d",
+      "checkpoint_hash": "82f25e5b804b12b8261f3b0fb65305dc6eb5f395ecc7a1dca26a786693aa3a06",
+      "reference_checkpoint_hash": null,
+      "policy_hash": "9c7e76b50c9fd6534371442e88b7833adad8dcee567dbc33e5ebbd182ac72604",
+      "eval_set_hash": "1d061a3abe53dc683d44906c6b7d633d839638d5bf2ae18552f27ea78a6f47a4",
+      "eval_version_hash": "6736dabe6aacc594d15ed51ed0ed1d4a37758175bb0e141bdd758e7357061192",
+      "is_final": true,
+      "n_examples": 60,
+      "metrics": {
+        "accuracy": 0.7833333333333333,
+        "score": 0.48885694447045513,
+        "metric": "rouge_l"
+      },
+      "comparison": {
+        "reference_accuracy": 0.0,
+        "difference": 0.7833333333333333,
+        "ci_lower": 0.6833333333333333,
+        "margin": 0.02,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "mcnemar_p": 1.421085471520197e-14
+      },
+      "base_comparison": {
+        "reference_accuracy": 0.0,
+        "difference": 0.7833333333333333,
+        "ci_lower": 0.6833333333333333,
+        "margin": 0.02,
+        "confidence": 0.95,
+        "resamples": 2000
+      },
+      "correctness_hash": "602739c56e110603b9ffbca3885fd87d34c012dc9f13ef7c63d145bb2d5ea3ea",
+      "checks": {
+        "signature_valid": true,
+        "lineage_valid": true,
+        "no_nan_inf": true,
+        "weights_changed": true
+      },
+      "verdict": "PASS",
+      "reasons": [],
+      "device": "cpu",
+      "created_at": "2026-12-29T10:27:23.243692+00:00",
+      "signer": "0x77865672e3c30C7600e2769a07E7305a7CD1D0F4",
+      "signature": "0x0759c1399274accc57116076174327e7e802e19838b8bf904cb50f96e6e8a0b24da3f1cb31a5ffaef8c0933a41096c4cf8692be22235d00f73154f74b51c83611b"
+    },
+    {
+      "schema_version": 1,
+      "job_id": "5703f650-a9cc-4631-b8de-2b74b8cb3f3d",
+      "checkpoint_hash": "82f25e5b804b12b8261f3b0fb65305dc6eb5f395ecc7a1dca26a786693aa3a06",
+      "reference_checkpoint_hash": null,
+      "policy_hash": "9c7e76b50c9fd6534371442e88b7833adad8dcee567dbc33e5ebbd182ac72604",
+      "eval_set_hash": "1d061a3abe53dc683d44906c6b7d633d839638d5bf2ae18552f27ea78a6f47a4",
+      "eval_version_hash": "6736dabe6aacc594d15ed51ed0ed1d4a37758175bb0e141bdd758e7357061192",
+      "is_final": true,
+      "n_examples": 60,
+      "metrics": {
+        "accuracy": 0.7833333333333333,
+        "score": 0.48885694447045513,
+        "metric": "rouge_l"
+      },
+      "comparison": {
+        "reference_accuracy": 0.0,
+        "difference": 0.7833333333333333,
+        "ci_lower": 0.6833333333333333,
+        "margin": 0.02,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "mcnemar_p": 1.421085471520197e-14
+      },
+      "base_comparison": {
+        "reference_accuracy": 0.0,
+        "difference": 0.7833333333333333,
+        "ci_lower": 0.6833333333333333,
+        "margin": 0.02,
+        "confidence": 0.95,
+        "resamples": 2000
+      },
+      "correctness_hash": "602739c56e110603b9ffbca3885fd87d34c012dc9f13ef7c63d145bb2d5ea3ea",
+      "checks": {
+        "signature_valid": true,
+        "lineage_valid": true,
+        "no_nan_inf": true,
+        "weights_changed": true
+      },
+      "verdict": "PASS",
+      "reasons": [],
+      "device": "cpu",
+      "created_at": "2026-12-29T10:27:32.912292+00:00",
+      "signer": "0x049D2C35A20BCB7ead2e9890a2607A2aD4637e87",
+      "signature": "0x36bbbb8ae74f810481ae5b25b2daf6150e0a7e7472d2a2de42635997c498c1125be5a119ac9178ce627ad94cf3e00ee6fa3603791488899769a9e875d361321b1b"
+    }
+  ]
+}
