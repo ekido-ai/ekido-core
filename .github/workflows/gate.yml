@@ -1,7 +1,7 @@
 name: Gate
 
 # The shared merge gate for every Ekido repo: the PR report ("no report, no merge") and a conventional PR title.
-# Other repos call it with:  uses: ekido-ai/ekido-core/.github/workflows/gate.yml@main
+# Other repos call it with:  uses: ekido-ai/ekido-core/.github/workflows/gate.yml@<full commit>
 on:
   workflow_call:
 

@@ -9,7 +9,7 @@ from pathlib import Path
 import torch
 from jsonschema import Draft202012Validator
 
-from ekido_core import gpck, jobkeys
+from ekido_core import checkpoint_crypto, gpck, jobkeys
 from ekido_core.checkpoint_files import checkpoint_files
 from ekido_core.gpck import CheckpointError
 
@@ -52,7 +52,7 @@ class WriteTests(Base):
         self.assertEqual(manifest["format"], "GPCK/2")
         folder = self.tmp / "ck"
         for name, entry in manifest["files"].items():
-            blob = folder / gpck.ciphertext_name(name)
+            blob = folder / checkpoint_crypto.ciphertext_name(name)
             plain = folder / name
             self.assertTrue(jobkeys.is_age_ciphertext(blob.read_bytes()))  # objects in S3 will begin "age-encryption.org/v1"
             self.assertEqual((entry["sha256"], entry["bytes"]), (gpck.sha256_file(blob), blob.stat().st_size))  # the blob's name is its own hash
@@ -149,7 +149,7 @@ class DecryptTests(Base):
 
     def test_the_key_holder_gets_back_exactly_the_tensors(self):
         manifest = self.write()
-        out = gpck.decrypt_checkpoint_files(self.only_blobs(), manifest, self.key.identity, self.tmp / "plain")
+        out = checkpoint_crypto.decrypt_checkpoint_files(self.only_blobs(), manifest, self.key.identity, self.tmp / "plain")
         self.assertEqual({p.name for p in out.values()}, {"trainable.safetensors", "optimizer.safetensors"})
         for name, path in out.items():
             self.assertEqual(path.read_bytes(), (self.tmp / "ck" / name).read_bytes())
@@ -161,7 +161,7 @@ class DecryptTests(Base):
     def test_a_wrong_key_is_refused_and_leaves_nothing_behind(self):
         manifest = self.write()
         with self.assertRaises(CheckpointError) as caught:
-            gpck.decrypt_checkpoint_files(self.only_blobs(), manifest, jobkeys.create_job_key().identity, self.tmp / "plain")
+            checkpoint_crypto.decrypt_checkpoint_files(self.only_blobs(), manifest, jobkeys.create_job_key().identity, self.tmp / "plain")
         self.assertEqual(caught.exception.code, "DECRYPT_FAILED")
         self.assertEqual(list((self.tmp / "plain").iterdir()), [])
 
@@ -173,13 +173,13 @@ class DecryptTests(Base):
         raw[len(raw) // 2] ^= 1
         blob.write_bytes(bytes(raw))
         with self.assertRaises(CheckpointError) as caught:
-            gpck.decrypt_checkpoint_files(src, manifest, self.key.identity, self.tmp / "plain")
+            checkpoint_crypto.decrypt_checkpoint_files(src, manifest, self.key.identity, self.tmp / "plain")
         self.assertEqual(caught.exception.code, "HASH_MISMATCH")
         other = self.write("other")  # a valid blob of another checkpoint, put in place of this one
         src2 = self.only_blobs("ck")
         shutil.copy(self.tmp / "other" / "trainable.safetensors.age", src2 / "trainable.safetensors.age")
         with self.assertRaises(CheckpointError):
-            gpck.decrypt_checkpoint_files(src2, manifest, self.key.identity, self.tmp / "plain2")
+            checkpoint_crypto.decrypt_checkpoint_files(src2, manifest, self.key.identity, self.tmp / "plain2")
         self.assertIsNotNone(other)
         self.assertEqual(list((self.tmp / "plain2").iterdir()), [])
 
@@ -188,7 +188,7 @@ class DecryptTests(Base):
         lying = json.loads(json.dumps(manifest))
         lying["files"]["optimizer.safetensors"]["plaintext_sha256"] = "0" * 64
         with self.assertRaises(CheckpointError) as caught:
-            gpck.decrypt_checkpoint_files(self.only_blobs(), lying, self.key.identity, self.tmp / "plain")
+            checkpoint_crypto.decrypt_checkpoint_files(self.only_blobs(), lying, self.key.identity, self.tmp / "plain")
         self.assertEqual(caught.exception.code, "HASH_MISMATCH")
         self.assertEqual(list((self.tmp / "plain").iterdir()), [])  # the first file that was fine is removed too
 
@@ -197,7 +197,7 @@ class DecryptTests(Base):
         unmarked = json.loads(json.dumps(manifest))
         unmarked["files"]["trainable.safetensors"]["encryption"] = "none"
         with self.assertRaises(CheckpointError) as caught:
-            gpck.decrypt_checkpoint_files(self.only_blobs(), unmarked, self.key.identity, self.tmp / "plain")
+            checkpoint_crypto.decrypt_checkpoint_files(self.only_blobs(), unmarked, self.key.identity, self.tmp / "plain")
         self.assertEqual(caught.exception.code, "MALFORMED_CHECKPOINT")
         self.assertEqual(list((self.tmp / "plain").iterdir()), [])
 
@@ -206,20 +206,20 @@ class DecryptTests(Base):
         src = self.only_blobs()
         (src / "optimizer.safetensors.age").unlink()
         with self.assertRaises(CheckpointError):
-            gpck.decrypt_checkpoint_files(src, manifest, self.key.identity, self.tmp / "p1")
+            checkpoint_crypto.decrypt_checkpoint_files(src, manifest, self.key.identity, self.tmp / "p1")
         v1 = self.write("v1", recipient=None)
         with self.assertRaises(CheckpointError):
-            gpck.decrypt_checkpoint_files(self.tmp / "v1", v1, self.key.identity, self.tmp / "p2")
+            checkpoint_crypto.decrypt_checkpoint_files(self.tmp / "v1", v1, self.key.identity, self.tmp / "p2")
         src2 = self.only_blobs()
         blob = src2 / "trainable.safetensors.age"
         blob.write_bytes(blob.read_bytes()[:-30])
         with self.assertRaises(CheckpointError):
-            gpck.decrypt_checkpoint_files(src2, manifest, self.key.identity, self.tmp / "p3")
+            checkpoint_crypto.decrypt_checkpoint_files(src2, manifest, self.key.identity, self.tmp / "p3")
 
     def test_the_identity_never_reaches_a_message_or_a_file(self):
         manifest = self.write()
         try:
-            gpck.decrypt_checkpoint_files(self.only_blobs(), manifest, jobkeys.create_job_key().identity, self.tmp / "plain")
+            checkpoint_crypto.decrypt_checkpoint_files(self.only_blobs(), manifest, jobkeys.create_job_key().identity, self.tmp / "plain")
         except CheckpointError as exc:
             self.assertNotIn("AGE-SECRET-KEY", str(exc))
         for path in self.tmp.rglob("*"):
