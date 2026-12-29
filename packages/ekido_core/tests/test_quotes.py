@@ -3,6 +3,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 
 from ekido_core.job_spec import LLM_BASES
+from ekido_core.distill_contract import MAX_PER_SEED, MAX_SEED_ROWS
 from ekido_core.quotes import DEFAULT_PRICES, QUOTE_VALID_FOR, QuoteError, gst, make_quote, rupees, training_plan, verify_quote
 
 NOW = datetime(2026, 11, 17, 10, 0, tzinfo=timezone.utc)
@@ -43,10 +44,19 @@ class Quotes(unittest.TestCase):
         self.assertEqual(q["ekido_fee_paise"] + q["provider_budget_paise"], q["training_paise"])
 
     def test_distillation_tops_up_to_the_target_and_is_priced_per_generated_row(self):
-        q = quote(train_rows=30, distill=True)
-        self.assertEqual((q["plan"]["train_rows"], q["plan"]["generated_rows"]), (1000, 970))
-        self.assertEqual(q["distillation_paise"], 970 * DEFAULT_PRICES.per_distilled_row)
+        q = quote(train_rows=60, distill=True)
+        self.assertEqual((q["plan"]["train_rows"], q["plan"]["generated_rows"]), (1000, 940))
+        self.assertEqual(q["distillation_paise"], 940 * DEFAULT_PRICES.per_distilled_row)
         self.assertEqual(training_plan("ticket-sorter-hinglish", 5000, distill=True)["generated_rows"], 0)
+
+    def test_a_quote_never_charges_for_more_rows_than_the_teacher_may_write(self):
+        q = quote(train_rows=30, distill=True)  # 30 examples x 20 rows each, not the 970 it would take to reach 1,000
+        self.assertEqual((q["plan"]["train_rows"], q["plan"]["generated_rows"]), (630, 600))
+        self.assertEqual(q["distillation_paise"], 600 * DEFAULT_PRICES.per_distilled_row)
+        for seeds in range(1, MAX_SEED_ROWS + 1):
+            plan = training_plan("review-sentiment", seeds, distill=True)
+            self.assertLessEqual(plan["generated_rows"], seeds * MAX_PER_SEED)
+            self.assertLessEqual(plan["train_rows"], 1000)
 
     def test_quality_terms_come_from_the_recipe_in_plain_words(self):
         terms = quote()["quality_terms"]
