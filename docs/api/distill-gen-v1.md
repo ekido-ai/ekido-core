@@ -86,6 +86,38 @@ All service routes are internal and need the internal token.
 - Placement: only a device whose memory probe can load the teacher in 4-bit (a T4-class GPU today).
 - The generation job is not linked to the payment order, so training settlement ignores it.
 
+## Coordinator and device
+
+The same signed WebSocket messages as a training run. Every message about the job carries its `job_id` and `fencing_token`.
+
+| Message | Payload | Meaning |
+|---|---|---|
+| device → `agent.hello` | `"workloads": ["distill-gen/v1"]` | this device offers generation. The agent sends it only when started with `--generate` |
+| Coordinator → `cmd.start_run` | `config`: `job_id`, `attempt`, `fencing_token`, `spec`, `seeds_jsonl`, and `gen_progress` when another device had started | the spec's `template` tells it from a training run. There is no job key and no file to fetch |
+| device → `gen.progress` | `step` (seeds done), `total_steps`, `progress` (the progress file as text) | after each seed. The Coordinator keeps the newest |
+| device → `gen.ready` | `rows_jsonl` (the exact bytes of `generated.jsonl`), `report` | the result |
+| device → `run.exited` | `reason` | `FINISHED`, or why it stopped: `OOM`, `ERROR`, `START_FAILED`, `PROCESS_EXIT`, `LEASE_LOST` |
+| Coordinator → `cmd.stop_run` | | this try is over, so the device clears its files |
+
+The rows, the progress and the seeds are at most 1.5 MB each.
+
+**Job states:** `QUEUED → RUNNING → CHECKING → DONE`, or `FAILED`.
+
+- One device at a time, and a device runs one thing: training or generation.
+- A lost device: the next one goes on from the last saved seed. After an unexplained error, or rows our check refused, it starts from the first seed. A
+  device that failed doesn't get the same job again; one that only lost its connection may.
+- Three tries at most. The job fails after 2 hours without a free device, and after 5 hours in all, so before the Platform's 6 hours.
+
+**Checking:** a verifier with a signed session asks `POST /verifier/generations/claim` and answers `POST /verifier/generations` with `job_id`,
+`fencing_token`, `rows_sha256`, `passed` and `reasons`. One verifier is enough, because the check gives the same answer on every machine.
+
+**Signed, checked, paid, proven:**
+
+- *Signed:* the rows arrive in a message signed by the device's enrolled key. The Coordinator keeps that key's address and the SHA-256 of the accepted rows.
+- *Checked:* by our own verifier, before anyone sees the rows.
+- *Paid:* not yet (see "Decided on 25 Nov").
+- *Proven:* nothing about generation goes on the chain by itself yet. The approved rows become part of the training job's dataset.
+
 ## Done means
 
 On the hosted network, with a real device: upload 30 + 20 → pay → generate (kill and resume once) → check → review with removals → approve → train →
@@ -94,11 +126,4 @@ quality gate passes or refunds. A rejected set refunds in full. Raw evidence und
 ## Decided on 25 Nov
 
 1. **The generation provider is not paid yet.** A rate per accepted GPU-second is set after measuring.
-2. **Resuming on another device may slip past 27 Nov.** If it does, a restart from zero is stated in the report.
-
-## Changes needed in work already written
-
-- Runtime (#133): take `test_input_sha256` instead of test rows; hash and write rows with `jsonl_bytes`; teacher from the spec; wrap
-  seed rows as data in the teacher prompt.
-- Platform (#154): build the spec exactly as above (`seeds` object, `per_seed`, `teacher`; drop `target_rows`), send `seeds_jsonl`.
-- Verifier (#141): none; it already accepts hashes.
+2. Resuming on another device was allowed to slip past 27 Nov. It is part of the messages above since 30 Dec.
