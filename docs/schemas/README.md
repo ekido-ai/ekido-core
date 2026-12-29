@@ -1,19 +1,18 @@
 # Shared Schemas (v1)
 
-These files are the contract between the four tracks, so everyone can build against them in parallel.
-
-**Status: draft until Piyush confirms the freeze on 4 Nov.** After that, changes go through Piyush, because they affect every track.
+These files are the contract between the services, shared via `ekido-core` so every repository builds against the same definitions.
 
 | File | Used by | What it defines |
 |---|---|---|
 | `job_spec.schema.json` | Web, coordinator, runtime | The workload: immutable for the whole job |
 | `quality_policy.schema.json` | Web, coordinator, verifier | Acceptance terms, fixed before execution |
 | `exec_config.schema.json` | Compiler, runtime | The part that may change per GPU |
-| `gpck_manifest.schema.json` | Runtime, coordinator, verifier | Checkpoint manifest (GPCK/1) |
+| `gpck_manifest.schema.json` | Runtime, coordinator, verifier | Checkpoint manifest (GPCK/1 and GPCK/2) |
 | `adaptation_manifest.schema.json` | Compiler, coordinator, web | Why a GPU was accepted or rejected, and what changed |
 | `agent_envelope.schema.json` | Agent, coordinator | Signed agent messages, plus the message type list |
 | `quality_report.schema.json` | Verifier, coordinator, web | One verifier's signed evaluation |
 | `events.schema.json` | Coordinator, web | Dashboard events over WebSocket, and replay files |
+| `distill_gen_spec.schema.json` | Platform, coordinator, workers | Example-generation job spec (`distill-gen/v1`) |
 | `verdict.eip712.json` | Verifier, coordinator, contract | The typed data that releases payment |
 
 ## Conventions
