@@ -20,6 +20,7 @@ The chain is the ledger for money. The coordinator's database is the orchestrati
 | Coordinator | [`ekido-coordinator/`](https://github.com/ekido-ai/ekido-coordinator) | Python, 8003 | Job state machine, recovery orchestrator, scheduler, agent gateway (WebSocket), artifact store, quality and settlement services, chain indexer, rate limits, `/readyz` |
 | Platform | [`ekido-platform/`](https://github.com/ekido-ai/ekido-platform) | Python, 8010 | Accounts, teams, API keys, quotes, Razorpay test-mode payments and plans |
 | Inference | [`ekido-inference/`](https://github.com/ekido-ai/ekido-inference) | Rust, 8020 | Serves finished models |
+| Devices | [`ekido-devices/`](https://github.com/ekido-ai/ekido-devices) | Rust, 8030 | Hands small pieces of work to phones, and holds the Android and Windows apps. Early stage: the API is written, the service is not deployed |
 | Provider agent | [`ekido-workers/agent/`](https://github.com/ekido-ai/ekido-workers/tree/main/agent) | Python | Joins with a wallet-signed document, reports NVML telemetry, spawns the runtime (process or Docker), signs checkpoints, lists the provider on-chain |
 | Training runtime | [`ekido-workers/runtime/`](https://github.com/ekido-ai/ekido-workers/tree/main/runtime) | Python | Logical-step training loop, deterministic data order, checkpoint save and restore, memory probe |
 | Verifier | [`ekido-workers/verifier/`](https://github.com/ekido-ai/ekido-workers/tree/main/verifier) | Python | Claims evaluation tasks with a lease, evaluates in FP32, recomputes payouts, signs EIP-712 verdicts |
