@@ -1,5 +1,7 @@
 # The market problem Ekido targets
 
+> **History, reviewed on 29 Dec 2026.** Written for the hackathon, when Ekido was about renting spare GPUs. The market figures are from 9 Nov 2026 and have not been refreshed. Check them again before quoting any.
+
 Research done on 9 Nov 2026. Most sources are vendor blogs, docs and preprints, so treat their numbers as indicative, not measured by us. Our own numbers stay in `experiments/results/`.
 
 ## Renting spare GPUs

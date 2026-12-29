@@ -1,6 +1,26 @@
 # Business model and pricing
 
-Draft, 9 Nov 2026. Market figures are third-party snapshots that move daily; our own measurements live in `experiments/results/`. Nothing here is charged yet: the test network takes no fee.
+> **History, reviewed on 29 Dec 2026.** This is the hackathon draft of 9 Nov 2026, when Ekido priced GPU time. Ekido now sells a finished, checked model at a price shown up front, so sections 1 to 6 are not the current plan.
+
+## What is true now
+
+- **Direction:** the price comes from what the work costs us, plus a margin. It is not a percentage of GPU time. No price list is published until those costs are measured.
+- **What the code still does, all with test money:**
+
+  | Where | Today |
+  |---|---|
+  | Rupee quotes (`ekido_core/quotes.py`) | Placeholder prices, marked provisional: a ₹99 minimum plus 18% GST, with 10% kept by Ekido |
+  | Test-network escrow (`ekido_core/protocol_fee.py`) | An 8% fee on accepted work, live on Base Sepolia with test USDC |
+
+  The two rates differ because they were written at different times. Both change when the measured prices are ready.
+- **A failed job costs the customer nothing:** the refund is automatic, after the retries.
+- **No token.**
+
+---
+
+# The draft of 9 Nov 2026
+
+Market figures are third-party snapshots that move daily; our own measurements live in `experiments/results/`.
 
 ## 1. Who pays whom
 

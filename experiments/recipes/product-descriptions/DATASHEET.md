@@ -25,7 +25,7 @@ A description now passes only if it states the same colour and the same size as 
 
 A size may be written spaced or hyphenated (`24-cm`), with spelled units (`centimetres`), or as `king size` as well as `size king`; a bare `in` is not read as inches. Colour is checked only when the reference states a colour, and size only when it states a size.
 
-What it does not cover: material, features, the product name, a colour that is not in the list, a size written another way, or a description that leaves the colour or size out (that fails, which is intended). It works from the reference answer, not from the input row, so it is only as right as the reference. It has **not** been measured on a trained model's outputs: the saved real predictions are untrained base-model answers that already failed, so the rate of wrongly rejected correct descriptions is unknown.
+What it does not cover: material, features, the product name, a colour that is not in the list, a size written another way, or a description that leaves the colour or size out (that fails, which is intended). It works from the reference answer, not from the input row, so it is only as right as the reference. **Measured on one trained model (29 Nov 2026):** a Qwen2.5-0.5B trained on a T4 passed 40 of 60 test rows, and the check rejected none of the answers that had passed the ROUGE-L mark (`experiments/results/product-descriptions-t4-20261129/`). That is one run on synthetic data, so the rate on other models is still unknown.
 
 ## Licence
 
