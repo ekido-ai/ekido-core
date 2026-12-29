@@ -21,6 +21,7 @@ TEACHER_REVISION = "a09a35458c702b33eeacc393d103063234e8bc28"
 TEACHER_QUANTIZATION = "4bit"
 FILTER_VERSION = 1
 MAX_SEED_ROWS = 100
+MAX_PER_SEED = 20  # rows the teacher may write from one seed; a quote never charges for more than this allows
 MAX_TEST_HASHES = 10_000
 MAX_REGENERATION_ATTEMPT = 1
 SPEC_FIELDS = ("template", "recipe_id", "teacher", "seeds", "test_input_sha256", "per_seed", "generation_seed", "max_new_tokens",
@@ -93,7 +94,7 @@ def spec_problems(spec: object) -> list[str]:
     if (not isinstance(hashes, list) or not 1 <= len(hashes) <= MAX_TEST_HASHES
             or not all(isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h) for h in hashes) or hashes != sorted(set(hashes))):
         problems.append("test_input_sha256 must be a sorted list of unique SHA-256 hashes of the test inputs")
-    _whole(spec, "per_seed", 1, 20, problems)
+    _whole(spec, "per_seed", 1, MAX_PER_SEED, problems)
     _whole(spec, "generation_seed", 0, 2**31 - 1, problems)
     _whole(spec, "max_new_tokens", 1, 512, problems)
     _whole(spec, "attempts", 1, 10, problems)

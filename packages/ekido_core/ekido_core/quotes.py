@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
 from .canonical import document_hash
+from .distill_contract import MAX_PER_SEED
 from .job_spec import LLM_BASES
 from .recipes import SCORING_FIRST, recipe, scoring_version
 
@@ -31,7 +32,7 @@ QUOTE_VALID_FOR = timedelta(minutes=30)
 EPOCHS = 3
 LOGICAL_BATCH_SIZE = 16
 MAX_SEQ_LENGTH = {"classification": 256, "extraction": 768, "generation": 512, "qa": 512}
-DISTILL_TARGET_ROWS = 1000  # Training examples the teacher model writes when the customer has only a few.
+DISTILL_TARGET_ROWS = 1000  # Few examples are topped up to this many training rows, as far as MAX_PER_SEED reaches.
 
 
 @dataclass(frozen=True)
@@ -62,11 +63,12 @@ def training_plan(recipe_id: str, train_rows: int, distill: bool = False) -> dic
     """The training run a quote pays for: how many examples, how long each is, and how many steps."""
     if type(train_rows) is not int or train_rows < 1:
         raise QuoteError("train_rows must be a whole number of at least 1")
-    rows = max(train_rows, DISTILL_TARGET_ROWS) if distill else train_rows
+    generated = min(max(0, DISTILL_TARGET_ROWS - train_rows), train_rows * MAX_PER_SEED) if distill else 0
+    rows = train_rows + generated
     steps = math.ceil(rows * EPOCHS / LOGICAL_BATCH_SIZE)
     return {
         "train_rows": rows,
-        "generated_rows": rows - train_rows,
+        "generated_rows": generated,
         "epochs": EPOCHS,
         "logical_batch_size": LOGICAL_BATCH_SIZE,
         "max_seq_length": MAX_SEQ_LENGTH[recipe(recipe_id).task],
