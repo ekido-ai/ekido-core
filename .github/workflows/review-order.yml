@@ -1,0 +1,35 @@
+name: Review order
+
+# Team review first, then Piyush (see .github/scripts/review_order.py). Other repos call this file with a full commit. It runs no code
+# from the pull request.
+on:
+  workflow_call:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  order:
+    name: Team first, then Piyush
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Dependabot's runs only get a read-only token, and its pull requests have no team review.
+    if: github.actor != 'dependabot[bot]'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: ekido-ai/ekido-core
+          ref: main
+          sparse-checkout: .github/scripts
+      - name: Ask the right reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: python3 .github/scripts/review_order.py
