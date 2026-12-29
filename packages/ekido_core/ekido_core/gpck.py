@@ -24,7 +24,7 @@ from safetensors.torch import save_file
 
 from .canonical import document_hash
 # The encrypted-file helpers live in checkpoint_crypto (no torch), so the agent and verifier can use them; re-exported here.
-from .checkpoint_crypto import (  # noqa: F401
+from .checkpoint_crypto import (
     DEFAULT_MAX_FILE_BYTES,
     ENCRYPTION,
     FORMAT_V2,
@@ -37,6 +37,31 @@ from .checkpoint_crypto import (  # noqa: F401
     encrypt_file,
     sha256_file,
 )
+
+# What this module offers, including the names it passes on from checkpoint_crypto.
+__all__ = [
+    "DEFAULT_MAX_FILE_BYTES",
+    "ENCRYPTION",
+    "FORMAT",
+    "FORMAT_V2",
+    "MANIFEST_FILE",
+    "OPTIMIZER_FIELDS",
+    "OPTIMIZER_FILE",
+    "TRAINABLE_FILE",
+    "CheckpointError",
+    "check_stored_blob",
+    "ciphertext_name",
+    "decrypt_checkpoint_files",
+    "encrypt_file",
+    "expected_optimizer_shapes",
+    "load_checkpoint",
+    "manifest_hash",
+    "optimizer_state_to_tensors",
+    "read_manifest",
+    "restore_optimizer_state",
+    "sha256_file",
+    "write_checkpoint",
+]
 
 FORMAT = "GPCK/1"
 MANIFEST_FILE = "manifest.json"

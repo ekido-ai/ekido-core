@@ -1,4 +1,6 @@
-# GPUChain: Engineering Plan
+# Ekido (formerly GPUChain): Historical Engineering Plan
+
+> Historical document from before the rename to Ekido and the split into one repository per service.
 
 **Team:** Piyush Garg (lead), Vaibhav Parmar, Arvind Kushwaha, Prateek Sharma
 **Window:** Tue 3 Nov to Fri 13 Nov 2026 (10 days, not the 2-3 weeks in the brief)

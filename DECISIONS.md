@@ -1,4 +1,4 @@
-# Decisions log — GPUChain
+# Decisions log — Ekido (formerly GPUChain)
 
 The choices that shaped the project, with the reason for each. The original planning document with the full research is [`plan.md`](plan.md).
 
