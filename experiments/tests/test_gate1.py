@@ -165,6 +165,9 @@ class Gate1(unittest.TestCase):
         self.assertEqual({(x["task"], x["rows"], x["passed"]) for x in table}, {("reviews", 150, 150), ("tickets", 100, 100), ("products", 60, 60)})
         self.assertEqual({x["verdict"] for x in table}, {"clearly worse"})
 
+    def test_the_order_leaves_no_task_out(self):
+        self.assertEqual(sorted(run_gate1.ORDER), sorted(ask_api.TASKS))
+
     def test_a_short_run_does_not_count(self):
         (self.folder / "x.json").write_text(json.dumps(self.ask(limit=5)), encoding="utf-8")
         with self.assertRaisesRegex(SystemExit, "not a full run"):
