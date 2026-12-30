@@ -1,8 +1,8 @@
 # First bulk runs on a phone, on the live service, 30 Dec 2026
 
 One phone (Nothing A001T, Android 17, on a USB charger and Wi-Fi) answered rows of our own sample set through the live phone service. Before that, the
-same app ran against a stand-in server on a laptop, to measure its top speed. Times are the app's own, for one round of rows answered together,
-model loading not included in the later rounds. The phone's NPU did the work.
+same app ran against a stand-in server on a laptop, to measure its top speed. Times are the app's own, for one round of rows answered together:
+reading the rows and writing the answers, without loading the model, the network or the short rests between rounds. The phone's NPU did the work.
 
 ## Live service, trained model
 
