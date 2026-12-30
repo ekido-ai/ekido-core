@@ -14,6 +14,7 @@ import argparse
 import getpass
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -75,18 +76,33 @@ def run_all(folder: Path, key: str, base_url: str, models: dict = MODELS, per_mi
     return skipped
 
 
+def clipboard() -> str:
+    return subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Clipboard"], capture_output=True, text=True, timeout=20).stdout
+
+
+def typed_key() -> str:
+    """The key, typed or pasted. In a hidden prompt on Windows, Ctrl+V arrives as an invisible character (0x16), not as the text."""
+    key = getpass.getpass("API key (it won't be shown): ")
+    if "\x16" in key and os.name == "nt":
+        key = clipboard()
+    key = key.strip()
+    if not key.isascii() or not key.isprintable() or " " in key:
+        raise SystemExit("That isn't a key: copy the key alone, run this again, and paste it once.")
+    return key
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", type=Path)
     parser.add_argument("--service", choices=SERVICES, default="gemini")
     parser.add_argument("--per-minute", type=float, help="questions a minute, if your plan allows more or fewer")
     args = parser.parse_args(argv)
-    key = os.environ.get("E1_API_KEY") or getpass.getpass("API key (it won't be shown): ").strip()
+    key = os.environ.get("E1_API_KEY") or typed_key()
     if not key:
         parser.error("no key")
     base_url, models, per_minute = SERVICES[args.service]
     skipped = run_all(args.folder, key, base_url, models, args.per_minute or per_minute)
-    if skipped:
+    if any(" 429" in why for why in skipped):
         print("Not finished. The same command goes on from here; a free plan gets new questions every day.\n")
     if any(args.folder.glob("*.json")):
         gate1.main([str(args.folder)])
