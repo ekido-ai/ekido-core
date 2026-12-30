@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "packages/ekido_core"))
 from ekido_core.recipes import passes, recipe  # noqa: E402
 
 DATA, RESULTS = ROOT / "experiments/recipes", ROOT / "experiments/results"
-TASKS = {"reviews": "review-sentiment", "tickets": "ticket-sorter-hinglish", "products": "product-descriptions"}
+TASKS = {"reviews": "review-sentiment", "reviews-sealed": "review-sentiment", "tickets": "ticket-sorter-hinglish", "products": "product-descriptions"}
 SEED = 20261230
 
 
@@ -46,6 +46,8 @@ def rows(task: str) -> tuple[list[dict], list[dict]]:
     if task == "reviews":
         new = RESULTS / "review-sentiment-1.5b-20261228/reviews"
         return table(DATA / "review-sentiment/train.csv") + lines(new / "train.jsonl"), lines(new / "test.jsonl")
+    if task == "reviews-sealed":  # the same training rows, a test no model has been scored on yet: recipes/review-sentiment-more-hinglish
+        return rows("reviews")[0], lines(DATA / "review-sentiment-more-hinglish/test2.jsonl")
     if task == "tickets":
         return table(DATA / "ticket-sorter-hinglish/train.csv"), table(DATA / "ticket-sorter-hinglish/test.csv")
     every = table(DATA / "product-descriptions/train.csv")  # the live job of 29 December held back every fifth row

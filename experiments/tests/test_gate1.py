@@ -166,7 +166,7 @@ class Gate1(unittest.TestCase):
         self.assertEqual({x["verdict"] for x in table}, {"clearly worse"})
 
     def test_the_order_leaves_no_task_out(self):
-        self.assertEqual(sorted(run_gate1.ORDER), sorted(ask_api.TASKS))
+        self.assertEqual(sorted(run_gate1.ORDER + run_gate1.ASKED_BY_HAND), sorted(ask_api.TASKS))
 
     def test_a_short_run_does_not_count(self):
         (self.folder / "x.json").write_text(json.dumps(self.ask(limit=5)), encoding="utf-8")

@@ -38,6 +38,7 @@ GEMINI = {
     "gemini-3.5-flash-lite": (0.30, 2.50, {"reasoning_effort": "minimal"}),
 }
 ORDER = ("products", "tickets", "reviews")  # a free plan may stop halfway through a day: first what matters most to our customers
+ASKED_BY_HAND = ("reviews-sealed",)  # only after the training run it belongs to: recipes/review-sentiment-more-hinglish
 SERVICES = {  # name -> address, models, questions a minute (None: as fast as it goes)
     "openrouter": ("https://openrouter.ai/api/v1", MODELS, None),
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", GEMINI, 12),
