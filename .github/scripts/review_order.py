@@ -25,7 +25,7 @@ REVIEWERS = {
     "ekido-core": ["vaibhavparmarog", "PrateekSharma8800"],
     "ekido-coordinator": ["vaibhavparmarog", "PrateekSharma8800"],
     "ekido-infra": ["PrateekSharma8800", "vaibhavparmarog"],
-    "ekido-models": ["vaibhavparmarog", "PrateekSharma8800"],
+    "tasuki": ["vaibhavparmarog", "PrateekSharma8800"],
 }
 
 
