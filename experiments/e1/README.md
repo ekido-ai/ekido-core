@@ -45,3 +45,22 @@ recipe scorer remains unchanged; these results alone do not establish statistica
 independence, factual correctness, production quality or customer savings.
 Test data and outputs may contain sensitive information: keep them private and
 do not commit customer content without explicit authorization.
+
+## Gate 1: our trained models against hosted ones
+
+`run_gate1.py` asks several cheap hosted models the same held-out rows our trained models were scored on, and prints one table.
+
+```sh
+python experiments/e1/run_gate1.py experiments/results/<new folder>
+```
+
+* **The key** is asked for without showing it, or comes from `E1_API_KEY`. It is never written to a file.
+* **What is sent:** our own made-up rows for three tasks: 150 reviews, 100 support tickets and 60 products. No customer's data.
+* **A fair chance for the hosted models:** each one answers twice, once from our plain prompt and once after seeing six of our training rows.
+  Products are scored by closeness to a reference text, so without examples a good description in another style can fail.
+* **Our side** is read from the saved results (`gate1.py`). For tickets, three full runs are saved, and the middle one counts.
+* **Money:** it stops at $2 in total. Prices are typed into `run_gate1.py` with their date.
+* **The rule** (29 December 2026): within 3 points of a cheap API, and cheaper to run or able to run on the customer's own device.
+
+With 60 to 150 rows a task, 3 points are 2 to 5 rows. The table therefore gives each difference with its 95% range, and says "not settled" when the
+range is too wide to decide. All rows are synthetic and most were written by AI, so this can't show how either side does on a real shop's data.
