@@ -14,17 +14,17 @@ import sys
 
 FINAL = "piyushgargog"
 # Who reviews first, per repo: the team lead, then the backup. Nobody reviews their own work. The teams are in ekido-internal.
-# Arvind also reviews web and infra, where the only other team member is Piyush.
+# For now (30 Dec 2026, until Piyush splits the work again): Vaibhav and Prateek review each other, and Piyush last.
 REVIEWERS = {
-    "ekido-web": ["PrateekSharma8800", "arvindkushwaha55"],
-    "ekido-workers": ["vaibhavparmarog", "arvindkushwaha55"],
-    "ekido-inference": ["vaibhavparmarog", "arvindkushwaha55"],
-    "ekido-devices": ["vaibhavparmarog", "arvindkushwaha55"],
-    "ekido-platform": ["arvindkushwaha55", "vaibhavparmarog"],
-    "ekido-contracts": ["arvindkushwaha55", "vaibhavparmarog"],
-    "ekido-core": ["vaibhavparmarog", "arvindkushwaha55"],
-    "ekido-coordinator": ["arvindkushwaha55", "vaibhavparmarog"],
-    "ekido-infra": ["PrateekSharma8800", "arvindkushwaha55"],
+    "ekido-web": ["PrateekSharma8800", "vaibhavparmarog"],
+    "ekido-workers": ["vaibhavparmarog", "PrateekSharma8800"],
+    "ekido-inference": ["vaibhavparmarog", "PrateekSharma8800"],
+    "ekido-devices": ["vaibhavparmarog", "PrateekSharma8800"],
+    "ekido-platform": ["vaibhavparmarog", "PrateekSharma8800"],
+    "ekido-contracts": ["vaibhavparmarog", "PrateekSharma8800"],
+    "ekido-core": ["vaibhavparmarog", "PrateekSharma8800"],
+    "ekido-coordinator": ["vaibhavparmarog", "PrateekSharma8800"],
+    "ekido-infra": ["PrateekSharma8800", "vaibhavparmarog"],
 }
 
 
