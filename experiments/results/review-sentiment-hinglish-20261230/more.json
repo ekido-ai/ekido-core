@@ -1,0 +1,3199 @@
+{
+ "arm": "more",
+ "train_rows": 1901,
+ "steps": 357,
+ "final_loss": 0.01738047687103972,
+ "rows_also_in_training": {
+  "300 sealed reviews": 0,
+  "150 reviews of 28 December": 0
+ },
+ "test_sha256": "d97710c131418baf4369b7ee4aeb14fe748db74d81c289918a533855dbf8d12b",
+ "scores": {
+  "300 sealed reviews": {
+   "rows": 300,
+   "right": 268,
+   "lang": {
+    "english": "89/90",
+    "hindi": "79/90",
+    "hinglish": "100/120"
+   },
+   "label": {
+    "negative": "83/100",
+    "neutral": "99/100",
+    "positive": "86/100"
+   },
+   "answers": [
+    {
+     "text": "Even the last roti was soft at lunchtime, very happy with this casserole.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Love the little pockets inside",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "My feet didn't hurt once during the whole wedding. Keeping these heels for all the functions now!",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Finally a hair oil I can wear to office without announcing it to the entire lift",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Superb print quality",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Tried grinding just two spoons of chutney and the small jar did it beautifully.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Was worried about buying a saree online but this shade of green is even prettier in person.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Worth every rupee for the back support alone",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "No more ants in my sugar dabba thanks to these lids!",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "The delivery boys carried it up four floors and fitted it in ten minutes. Really appreciate the service.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Got two left sandals, what am I supposed to do with these?",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Utter waste of money",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "This towel sheds blue fluff all over my face even after five washes",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Hate that sweet chemical smell. Had to wash my hair again to get rid of it.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "The handle came off with the very first whistle! Not using this cooker again.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Paid extra for gift packing and they stuck the price sticker right on top of the wrapping paper. So embarrassing",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Can't read a thing on this display outdoors. Regret buying it.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Too salty even for me",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "By evening there's a dent where I sit and this sofa is barely a week old.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Not worth the wait, half the plants were already dead on arrival",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Is the blouse piece attached to the saree?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Mine came by post",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "There are four screws in a paper pouch under the seat.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "I ordered the green one for my sister and the grey one for myself",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Does this oil have any added smell or is it plain coconut oil",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "I weighed the empty tin with its lid on and the scale showed 860 grams.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "The delivery person called around noon to ask which gate to come to.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Size 7 is printed on both sandals and on the box.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Can we use the small jar for dry masala also?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "I washed it once before putting it on the bed, as written on the tag.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Those tiny hooks dig into my neck, couldn't wear the chain for even an hour.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "I've had to explain the same fault to five different people this week and every one of them promised to call back. Still waiting and thoroughly fed up.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "My old broom picks up more dust than this expensive vacuum. Very disappointed.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "The dates were crawling with insects inside, threw the full packet away",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Colour ran badly",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "I followed the size chart exactly and still can't get the zip halfway up. Fed up with these sizing issues.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "There is no way this flimsy stand will hold a wet towel",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Third time they have sent vanilla instead of coffee and I'm done asking for replacements.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Awful stitching near the sleeves",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Every time the power goes off I have to pair the speakers all over again. Such a pain.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Do you sell refills separately",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "My daughter uses this bag for her Sunday drawing class.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "There is no zip on the back, it opens from the side.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "How long did you all soak these seeds before planting?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Ordered on Friday evening, received on Tuesday morning",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "The price on my bill includes installation and a metre of copper pipe.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Which side faces up?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "One sachet makes two cups according to the instructions on my pack",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "I exchanged the medium for a large after taking my measurements again.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Has anyone tried connecting two phones to this speaker at the same time?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "My daughter won't go to bed without her new elephant, best birthday buy ever",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Fits like a dream!",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "A whole glass of tea spilled on it and I just wiped it clean. So glad I got this cover.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "The coffee actually tastes like the one we used to get at our college canteen, love it",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Didn't need a carpenter at all. Even a first timer like me could put this shelf together easily.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Excellent for small balconies",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Was going to keep these bowls for guests but they're too pretty to leave in the cupboard.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "One charge got me through the entire train journey with battery to spare. Impressed!",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Just the right amount of chilli for our family",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "The exchange was so smooth, they brought my new size along when they came for pickup.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Does the wooden stand come with the mirror or do I add it separately?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Battery was at 62 percent when I switched it on",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "I have kept the spare filters in the fridge door.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Any washing instructions for the embroidered portion",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "This is my first time using a French press. How much coffee do I put for one mug?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "The outer carton had my name and the inner box had the product code on it.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Both curtains measure 7 feet from the top of the ring to the bottom hem.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Is it cotton throughout?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "We used three rolls for one wall behind the TV",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Refund came into my bank account today.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "I can finally see the road behind me without turning my whole body. Brilliant mirrors for my scooter.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "No itching whatsoever, my ears are usually so fussy about earrings. Delighted!",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Packing was first class",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "These pens glide over rough notebook paper too, will definitely buy again",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Dad has stopped asking me to read out his messages since we got him this phone. The big letters are a blessing.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Beautiful warm light for the puja room",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Not a drop leaked into my bag even with rasam in the bottom container, very pleased.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "The cotton gets softer with every wash and the colours are still lovely after a year",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Saved me a trip to the tailor, the length is perfect on me at five feet two.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Hands down the best mango pickle I've bought online!",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "The mirror makes everything look stretched, gives me a headache just looking at it.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Smells of stale oil",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "I bought this specifically for night duty and it won't keep tea hot even till my first break. Useless flask.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Not happy with the finish at all, dried glue showing at every joint",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "It keeps saying paper jam when there's no paper in it. Can't print a single page!",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Very scratchy material for a baby blanket",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "They folded the chart right across the middle and now the coating is peeling along that line. What a waste.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "The suction cups give up every few hours and everything lands on the bathroom floor",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Really annoyed that the free sample has a longer expiry than the actual cream I paid for.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Never buying these candles again, they leave black marks all over the wall",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Mummy ko itna pasand aaya ki ab mausi ke liye bhi mangwa rahi hain",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Paisa vasool hai bhai",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Pehle dosa palatne mein toot jata tha is tave pe ekdum mast ban raha hai",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Photo me jitna sundar lag rha tha asli me usse bhi zyada hai!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Mere curly baalon mein bhi bilkul nahi atakti ye kanghi, love it",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Kya khushboo hai yaar, poora hall mehek gaya ek hi agarbatti se.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Is mix se jalebiyan itni badhiya bani ki jab maine bola ghar pe banayi hain toh kisi ko yakeen hi nahi hua, sabko laga halwai se laayi hu",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Silai ki finishing dekh ke dil khush ho gaya",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Scooty ki dicky me araam se aa jata hai aur chhatri kholna bhi bada easy hai.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Ab light jaane pe padhai nahi rukti, bahut kaam ki cheez hai",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Ye chhatri band kaise hoti hai button daba ke ya kheench ke?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Kal shaam parcel mila",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Maine 2 litre wala liya hai isme kitna chawal daal sakte hain",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Dono kaan ki bali alag alag pouch mein aayi thi.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Kya iska cover nikalta hai dhone ke liye",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Mere ghar pe delivery ke time papa the unhone cash diya tha",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Packet pe likha hai kholne ke baad fridge me rakho.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Is kurte ke saath jo pant photo me hai uska kapda kya hai?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Abhi tak maine sirf balcony mein lagaya hai ek camera",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Bhai isme alarm bhi hai kya",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Office me file uthane ke liye jhuka toh nayi pant ki silai khul gayi, itni sharmindagi hui ki seedha ghar aa gaya",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Paise barbaad ho gaye",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Mere toh baal aur zyada ulajh rahe hain is shampoo se, bilkul suit nahi kiya",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Photo mein pura set dikha ke ek chamach bheji hai bas, aise kaun bechta hai?",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Ajeeb si badbu aa rhi thi aate me, roti khane ka mann hi nahi hua",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "Roz subah hawa bharni padti hai cycle me nayi tube ka kya fayda hua",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Delivery wale ne niche road pe hi rakh diya itna bhari carton, bahut bura laga.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Na awaaz clear hai na mic chalta hai dhang se",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "Itna mehenga leke bhi local se bekar nikla ye bag",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Return ke liye chaar din se ghar baitha hu koi lene hi nai aata. Hadd hai",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Iska dhakkan toh band hi nahi hota sara achar ka tel bahar aa gaya",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Screen guard lagate hi touch kaam karna band ho gaya, nikal ke fekna pada.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Bekaar hai mat lena",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Cake banaya tha birthday ke liye aur mould ka kala rang cake pe chipak gaya mood kharab ho gaya pura",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Chashme se sab dhundla dikh raha tha mujhe, koi kaam ka nahi hai ye.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Badi mushkil se 15 minute chalti hai full charging ke baad bhi, disappointed",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Yaar ye kaise badam hain aadhe toh kadwe nikal rahe",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Naya bolke used bheja hai, purse ke andar purani parchi tak padi thi!",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "Bahut chubhta hai gala iska pehen nahi paungi",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Maine khaas kar bass ke liye liya tha par bass ka naam nishan nahi hai. Galti kar di.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Aankh band karke le lo itna comfy hai ye lower",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Chhoti si kitchen me meri aadhi slab khali ho gayi is rack se, kya sahi cheez mili hai",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Mast bani kadhi isse",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Bacche ne khud se lace baandhna seekh liya is toy se, kaafi khush hu main.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Darr lag raha tha glass ka hai tootega par packing itni achhi ki ek scratch tak nahi aaya",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Garmi mein bhi pairon me pasina nahi aaya, mast socks hain",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Iss baar diwali ki safai half time me ho gayi, dil se thanks jisne bhi ye brush banaya!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Shaadi me sab pooch rhe the kahan se liya lehenga, mujhe toh bohot hi pyara laga",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Sound itna saaf hai ki ab nana ko volume full karne ki zarurat hi nahi padti. Badiya hai.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Rate ke hisab se bahot acchi deal mili mujhe",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Ye brush geela karke use karna hai ya dry?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Meri wali bottle ki cap black hai",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Size change ka request dala tha aaj pickup ho gya",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Kisi ne isme bajre ka atta gundha hai kya",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Charger ke upar chhoti si green light jalti hai plug lagane par.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Mai ise office le jati hu lunch ke liye",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "500 gram wale me kitne laddu hote h approx?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Parde ki lambai ring se naapni hai ya kapde ke start se",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Hamne table ko fold karke store room mein rakha hai.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Colour ka option kidhar milega",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Aaj pehli baar is kadhai mein poha banaya",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Is cycle ke liye kaun sa lock lena hoga?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Manual me dusre page pe diagram diya hai fitting ka",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Ek box mein chhe cup the aur plates doosre box mein thi.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Ye wali jeans stretch hoti h ya normal denim hai",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Refund ke liye maine wallet ka option chuna tha.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Kya is ghadi mein din aur date dono set kar sakte hain?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Papa ke phone se connect kiya tha ab apne wale se kaise karu",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Neeche rubber laga hua hai charo kono pe",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Maine bina sugar wala flavour select kia tha.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Poore kamre me motor ki itni awaaz aati hai ki call pe baat karna mushkil hai",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Meri white shirt pink kar di is dupatte ne, ab kaise pehnu use!",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Bilkul bhi tasty nai",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Shelf pe rakhe rakhe crack aa gaya dabbe me abhi tak use bhi nahi kiya tha, kya quality hai ye?",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Har do page baad ink ruk jaati hai exam mein toh bilkul bharosa nhi kar sakte is pen pe",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "Bohot hi tight elastic hai kamar pe laal nishan pad gaye",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Itni dhool thi andar ki lag hi nahi raha tha naya fan liya hai. Very bad packing.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Ek hafte me hi handle hilne laga mujhe nahi rakhna ye suitcase",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Aadha paisa toh delivery mein le liya fir bhi function ke baad bheja, ab kya karun iska",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Adhesive kisi kaam ka nhi hai khali hook bhi gir gaya raat bhar me",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Maine socha nahi tha itne kam daam me aisi solid body milegi. Khush kar diya!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Dhaniya ab hafte bhar fresh rehta hai meri toh tension hi khatam",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Bohot pyari payal hai",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Train mein upper berth pe lagaya tha ye fan, itni badhiya hawa mili ki neend hi aa gayi",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Roz ka jhadu pocha karne mein ab kamar nahi dukhti, mere liye toh best purchase hai.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Papa ko gift ki thi watch woh har kisi ko bade shauk se dikhate hain, dekh ke achha lagta hai",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Gulab jamun ekdum soft bane aur beech tak chashni gayi, maza aa gya",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Mere jaise beginners ke liye isse achi kitab nahi ho sakti, har step ki photo hai.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Sirf ek boond se meri poori thali chamak gayi, ab se yahi gel lungi",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Iski zip ek haath se bhi itni smoothly chalti hai na, loved it",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Finally mere size ki chappal mil gayi wo bhi itni comfortable",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Chai ka colour aur taste dono lajawab hain!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Silencer ke paas wala hissa bhi nahi pighla, cover ki quality se ekdum satisfied hu",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Ab video call pe meri awaaz ek baar me sunai deti hai mummy ko, mic ne problem solve kar di",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Gazab ki grip hai",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Jo naam likhne ko bola tha bilkul waise hi likha aur handwriting bhi kitni sundar hai",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Paani ki ek boond nahi gayi andar itni tez baarish me bhi. Raincoat ho toh aisa!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Dadi ke haath ke papad yaad aa gaye, itne yummy hain",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Delivery jaldi kar di inhone meri request pe, time se gift de payi thank u so much",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Apne aap band ho jati hai press, ab ghar se nikalte waqt wo darr nahi rehta. Bahut sukoon hai.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Jitna bhi kas lo screw ghoomta hi rehta hai, fit karte karte pareshan ho gaya",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Mujhe iska design bilkul pasand nahi aaya",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Biscuit ka ek bhi piece sabut nhi mila sara chura bhej diya hai",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Itni patli bedsheet hai ki gadde ke phool bhi dikhte hain, worth nahi hai",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Kaan dard karne lagte hain das minute me hi ye headphones laga ke",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Rakhi ke saath card pe kisi aur ka message print kar diya, sara surprise kharab kar diya.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Bakwaas hai ye glue",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Pata nahi kaisa plastic lagaya hai garam pani dalte hi tedhi ho gayi balti",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Roz logout ho jata hai tv pe account, baar baar password dal ke thak gaya hu",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Puri raat bhigoya fir bhi rajma gala nahi cooker me, bilkul bekar maal hai.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "Do pin ka plug hai isme",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Aap log ek balti paani mein kitna liquid daalte ho?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Bag mein laptop rakhne ki jagah peeche ki taraf hai.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Delivery ki date maine khud aage karwai thi kyunki us din ghar pe koi nahi tha",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Ye kaunsi daal se bana hai papad",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Mere packet me 12 nikle",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Installation ke liye alag se call karna hota hai kya?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Dono bedsheet ka print same hai bas ek blue hai aur ek brown",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Bina drill kiye bhi laga sakte hain ise kitchen ki tiles pe ya hole banana padega",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Andar wali pocket mein kitne card aate hain?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "दादी की उँगलियों में अब सुई पकड़ते वक़्त दर्द नहीं होता, बहुत काम की चीज़ दी है आपने।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "कमाल की खुशबू है",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "इतनी सफाई से कढ़ाई की है कि उल्टी तरफ से भी फूल सुंदर लगते हैं",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "डर था कि रास्ते में आम दब जाएँगे पर एक भी नहीं दबा। पैकिंग की दाद देनी पड़ेगी।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "मेरे दोनों बच्चे अब इसी झूले पर अपनी बारी का इंतजार करते रहते हैं, खरीदना सफल रहा",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "सच में मक्खन जैसी मुलायम है ये रजाई!",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "सर्दी की धूप में बैठ कर इस पर मूँगफली खाने का मजा ही अलग है, बड़ी आरामदेह कुर्सी है",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "पिछली बार एक डिब्बा लिया था इस बार चार मँगाए हैं, नमकीन सबको खूब पसंद आई।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "चूल्हे के पास की पुरानी चिकनाई भी बिना रगड़े निकल गई वाह",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "इस भाव में इतना बढ़िया कपड़ा मिलने की उम्मीद नहीं थी।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "ढक्कन खोलते ही अंदर फफूंदी दिखी, मन घिन से भर गया",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "बहुत घटिया रंग है",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "बेटी के स्कूल खुलने से पहले ही बस्ते की सिलाई उधड़ गई। पैसे पानी में गए।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "भेजने से पहले देख तो लेते सारी चूड़ियां टूटी पड़ी हैं",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "चाय छानते वक्त इसकी डंडी इतनी गरम हो जाती है कि पकड़ना मुश्किल है।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "पहले दिन से ही घड़ी पीछे चल रही है नई बैटरी डाल कर भी देख लिया कोई फायदा नहीं",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "दिखाया था गहरा नीला और भेज दिया आसमानी, मुझे ये रंग बिल्कुल नहीं चाहिए था",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "नमक के सिवा कोई स्वाद ही नहीं है इसमें",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "सारे पन्ने बीच से छूट रहे हैं ऐसी कॉपी में बच्चा लिखेगा कैसे?",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "दाम के हिसाब से जरा भी अच्छी नहीं लगी ये मूर्ति।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "क्या इसका बड़ा नाप भी आता है?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "डिब्बे में दो कटोरी और एक लंबी चम्मच थी",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "मैंने परसों ही इसके बीज गमले में डाले हैं।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "इस घड़ी में रात को समय देखने के लिए कौन सा बटन दबाना है",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "नीला रंग चुना था और रसीद पर भी नीला ही लिखा है।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "मेरे यहाँ सामान दोपहर में पहुँचा",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "एक बार में कितनी रोटी रख सकते हैं इस डिब्बे में?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "ये चादर मैंने पलंग पर बिछाने के लिए नहीं दीवान के लिए ली है",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "पहली धुलाई हाथ से करनी है क्या",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "किताब के आखिर में नक्शा भी छपा है।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "हमने दोनों गद्दों को जोड़ कर ऊपर से एक चादर डाल दी है",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "ये वाला अचार सरसों के तेल में बना है या तिल के?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "कल मिस्त्री आकर पंखा लगा गया।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "इसमें सिक्के कहाँ डालते हैं",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "मैंने साबुन समेत तौला तो वजन सवा सौ ग्राम आया",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "एक पैकेट खोल लिया है बाकी तीन अभी अलमारी में रखे हैं।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "क्या ये किताब हिंदी और अंग्रेजी दोनों में है?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "हमारे घर में इसे पानी की टंकी के पास लगाया गया है",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "कितने मीटर की तार मिलेगी साथ में",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "मेरी साड़ी का किनारा सुनहरा है और बीच में लाल बूटियाँ हैं।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "कपड़े सुखाने की जगह ही नहीं थी अब इस पर पूरा धुला हुआ ढेर आ जाता है बड़ी सहूलियत हुई",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "बिलकुल सही बैठा नाप",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "आज पहली बार घर में बाजार जैसे कुरकुरे समोसे बने, ये कड़ाही तो मन भा गई।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "छह महीने से रोज पहन रहा हूँ और जूते की चमक वैसी की वैसी है। शानदार!",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "दाने इतने मीठे निकले कि बच्चों ने छीलते छीलते ही आधी मटर खा ली, बहुत उम्दा",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "कमर के पीछे लगाते ही कितना आराम मिला बता नहीं सकती",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "माँ के पुराने रेडियो में भी चल गई ये बैटरी, अब वो रोज गाने सुनती हैं। दिल खुश हो गया।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "बिना झंझट के घर बैठे बदल दिया इन्होंने, बहुत अच्छी सेवा है",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "फोटो में इसकी खूबसूरती कहाँ पता चलती है असल में तो नज़र ही नहीं हटती",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "ऐसा बारीक पीसती है कि मसाला छानना ही नहीं पड़ता, बढ़िया मशीन है।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "लाख कोशिश कर ली कुंडी बंद ही नहीं होती",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "इतने छोटे अक्षर छापे हैं कि चश्मा लगाकर भी पढ़ने में आँखें दुखने लगीं।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "ये कैसा गुड़ है कंकड़ निकल रहे हैं इसमें!",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "बड़े शौक से मंगाया था दो दिन में ही मोती झड़ने लगे सारा शौक उतर गया",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "मेरे किसी काम का नहीं निकला ये औजार",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "खिड़की पर लगाई तो जाली जगह जगह से फटी दिखी। अब मच्छर कैसे रुकेंगे?",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "बाहर का डब्बा ही इतना पिचका हुआ था कि तोहफे में देने की हिम्मत नहीं हुई",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "बहुत बेस्वाद बिस्कुट हैं दोबारा नहीं लूंगी",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "नल से पानी कम निकलता है और जोड़ से ज्यादा, परेशान हो गया हूँ कसते कसते",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "लिखा था सूती है पर पसीना जरा भी नहीं सोखता। ठगा हुआ महसूस कर रही हूँ।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "रात भर में आधी हवा निकल गई तकिये की गर्दन अकड़ गई मेरी",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "कीमत एकदम ज्यादा रखी है इतनी मामूली सी चीज की",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "पैर की एड़ी बुरी तरह छिल गई इस जूती से।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "चार बार शिकायत लिख चुका हूं फिर भी कोई सुनवाई नहीं है",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "झाड़ू से कचरा हटने की जगह और फैलता है तिनके ही इतने गिरते हैं इसके",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "बिल्कुल पसंद नहीं आया",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "जिस दिन पूजा थी उस दिन तक आया ही नहीं अब लौटा रहा हूँ, बहुत निराशा हुई।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "कप में चाय डालते ही तली से रिसने लगी सारे कागज खराब हो गए",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "तेल इतना चिपचिपा है कि दो बार धोने पर भी बालों से निकला नहीं, बेकार है",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "आवाज बीच बीच में कट जाती है पूरा गाना तक नहीं सुन पाती हूँ इस पर",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "इस ताले की तीन चाबियाँ आई हैं मेरे पास",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "आटा गूँथने से पहले इसमें पानी डालें या बाद में?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "रविवार को सामान वापस ले गए थे।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "घर में सबके लिए अलग रंग का मग लिया है मैंने",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "क्या दाम में घर तक पहुँचाने का खर्च भी जुड़ा है",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "मेरे वाले में सामने की तरफ दो जेब हैं और पीछे कोई जेब नहीं है।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "इसे धूप में सुखाना है या छाँव में",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "अभी आधी बोतल बची है",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "मैंने पर्दे की फोटो दिन में खींची थी उस वक्त कमरे की बत्ती बंद थी।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "तार अलग से मिलती है क्या इसकी?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "इतना हल्का है कि अब पिताजी खुद ही सीढ़ियों पर उठा ले जाते हैं। बहुत सुविधा हो गई।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "गुलाबी वाला तो कमाल का निकला चेहरे पर खूब खिलता है",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "ढोलक की थाप सुनकर पड़ोस वाली चाची भी पूछने आ गईं कहाँ से ली, बहुत प्यारी आवाज़ है",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "ना ज्यादा खट्टा ना ज्यादा मीठा जैसा मुझे पसंद है हूबहू वैसा ही है",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "टूटने का नाम ही नहीं लेता मेरे बेटे के हाथों भी बच गया, जबरदस्त खिलौना है!",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "सिलाई के पूरे पैसे बच गए एकदम सही लंबाई की मिली मुझे ये पैंट",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "चमक देख के मज़ा आ गया",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "रात को उठकर बार बार पानी गरम करने से छुट्टी मिली इस बोतल की वजह से, बहुत खुश हूँ।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "फूल बनाने में पहली बार में ही कामयाब रही इतने आसान तरीके से समझाया है इस किताब में",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "कई जगह ढूँढा ऐसा महीन कपड़ा कहीं नहीं मिला था, यहाँ से लेकर तसल्ली हो गई।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": false
+    }
+   ]
+  },
+  "150 reviews of 28 December": {
+   "rows": 150,
+   "right": 132,
+   "lang": {
+    "english": "48/48",
+    "hindi": "42/48",
+    "hinglish": "42/54"
+   },
+   "label": {
+    "negative": "42/50",
+    "neutral": "47/50",
+    "positive": "43/50"
+   },
+   "answers": [
+    {
+     "text": "Not bad at all for a pair of earphones under five hundred!",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "My rotis are still soft when I open this box at lunch, just what I wanted.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Finally, a fitted sheet that stays put.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Wore these sandals all through a wedding without a single blister. Such a relief.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "That little light inside the sewing machine makes threading the needle so much easier for me.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Went back and bought two more of these cotton kurtas after the first wash. Love the fit.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "How did I manage train journeys without this neck pillow? Absolute bliss.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "The blue is even prettier in daylight than it looked on my phone.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Full marks for packing each clay diya separately, all twelve reached intact.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "We used to turn the ceiling fan down to watch films even in the middle of summer. With this speaker I can actually hear the dialogue over it. Money well spent.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "One swipe takes off my kajal and there's no stinging whatsoever. This one's a keeper.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Even Dad approves of the tea from this little kettle, and he's very particular about his chai.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Worth every rupee just for the extra legroom under this desk.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Six months of daily use and I have no complaints about the mixer.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "What a difference these curtains make to my afternoon nap! The room goes properly dark.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "I'd happily pay the delivery charge again to get mangoes this sweet.",
+     "label": "positive",
+     "lang": "english",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Three whistles in and the cooker was leaking steam from the handle. I don't feel safe using it.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "So much for a leakproof bottle. My entire bag is wet.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Couldn't get past the smell of this hair oil, had to wash it off straight away.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Why call it a double bedsheet when it barely covers a single mattress?",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "The print came off on my hands while I was putting the phone cover on. Very poor finish.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "No way am I paying this much again for six tiny biscuits.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Every time the power goes off I have to pair the bulb all over again, which is getting on my nerves.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Regret choosing the white shoes. The glue stains are visible from across the room.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "By the time the birthday banner got here the party was over. Really let down by the delivery.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "There goes my Sunday, picking bits of fluff from this new towel out of my hair.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Sent the chair back because the edge digs painfully into my thighs.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "All I get on calls is a loud crackle in the left ear. These buds are useless to me.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Wish I'd read the reviews before buying this mop. The handle snapped on day two.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Barely a week old and already rusting around the lid. Not impressed with this flask.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "My complaint about the missing shelf has been closed twice without anyone even calling me. Fed up.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Tastes like raw flour no matter how long I cook it. Never buying this dosa mix again.",
+     "label": "negative",
+     "lang": "english",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Delivered Wednesday afternoon.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Does the price shown include fitting the water purifier?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "I ordered the blue one for my son and the grey one for myself.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Haven't used the oven yet, waiting for the demo.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "For those asking about size, the base of the pan measures 18 cm across.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Inside the carton were two rolls of wallpaper and a plastic scraper.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Changed my payment option to cash on delivery before placing the order.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Is there a separate listing for just the left earbud?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "The wash instructions are printed on the back of the neck label.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Added a photo of the curtain taken in daylight with the lights off.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "We use this jar for storing tea leaves.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "As of this morning my return request shows as approved.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "To switch from warm to white light you press the centre button twice.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Both pillow covers came in the same packet as the sheet.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Can someone tell me how long to soak this rice before cooking it?",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Mine is the version with a zip down the side, no buttons.",
+     "label": "neutral",
+     "lang": "english",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Bohot sahi bass hai yaar, gaane sunne ka maza aa gaya!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Is baar baarish mein scooty bahar hi thi, cover ne ek boond andar nahi jaane di. Paisa vasool.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Mummy ko ye chappal itni pasand aayi ki ab ghar pe bhi utarti nahi hain.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Na chip chip na tez khushboo, mere liye toh perfect hai ye cream.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Pehli baar ghar pe market jaisi coffee bani, dil khush kar diya is frother ne.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Size ko leke doubt tha par pehen ke dekha toh laga mere liye hi sila hai!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Bht kaam ki cheez nikli ye fridge wali tray, ab dhaniya dhoondhne mein time nahi jaata.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Battery se koi shikayat nahi, ek charge mein mera poora trek nikal gaya aaram se.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Kya mast rang chadha hai mehendi ka!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Office ke liye roz dabba pack karna ab kitna easy ho gaya hai in alag alag compartments ki wajah se.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Jitni baar bhi chadar dhoyi hai aur soft hoti gayi, bahut achhi lagi mujhe.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Chalo ab chaabi toh nahi khoyegi, darwaze ke paas ye magnet lagake bada sukoon mila.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Photo mein is saree ki chamak samajh hi nahi aati, saamne se dekho toh ekdum shaandaar hai.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Apne purane specs ke upar bhi aaram se lag jaata hai ye clip on. Badhiya jugaad hai!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Aam ka achar kha ke nani ke haath ka swaad yaad aa gaya, wah!",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Raat ko baby so raha ho tab bhi ye fan full pe chala leti hu, itna silent hai. Loved it.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "Sirf do din mein replacement ghar aa gaya, service ho toh aisi.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Aisi grip mile toh gym mein gloves ki zarurat hi kya hai? Badiya dumbbells hain.",
+     "label": "positive",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Mat lena bhai, jeb mein rakhte hi pen leak ho gaya.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Itna tight elastic kis kaam ka jab aadhe ghante mein hi kamar pe nishaan pad jaye?",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Mera toh paisa hi doob gaya, ye memory card kisi bhi phone mein read nahi ho raha.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Dabba khola aur saara atta kitchen mein bikhar gaya. Packing pe thoda toh dhyaan do!",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Bht ajeeb fit hai jeans ki, baithna mushkil hai isme.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "Har teesre din cell badalna pad raha hai ghadi ka, tang aa chuki hun.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Shikayat karke bhi kya fayda, doosri baar bhi wahi toota hua frame bhej diya.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Iss shampoo ke baad baalon mein kanghi tak nahi jaati, dobara use karne ki himmat nahi hai.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Screen guard ke beech mein jo bubble hai na, poora video dekhne ka maza kharab kar deta hai.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Bahut hua wait, ab mujhe refund chahiye. Pankha abhi tak install nahi kiya.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Kaash ye white kurti order karne se pehle pata hota ki kapda itna transparent hai. Bekaar gayi shopping.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "Namak ke alawa kuch taste hi nahi aaya chips mein, bilkul pasand nahi aaye.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Kal hi lagaya tha hook, aaj towel samet neeche pada hai. Kya ghatiya glue hai.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "Awaaz sunke lagta hai jaise ghar mein drill chal rahi ho, is cooler se neend haraam ho gayi.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Photo wala dark green kahaan aur ye feeka sa rang kahaan... mood off ho gaya.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Do cup chai ke liye bhi teen baar on karo tab jaake garam hoti hai, bohot slow kettle hai.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Is price mein cardboard ka mandir dekh ke sach mein bura laga.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "Return ka option hota toh ek minute bhi nahi rakhti ye sofa, bilkul aaram nahi hai.",
+     "label": "negative",
+     "lang": "hinglish",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "Abhi bas unbox kiya hai, chala ke weekend pe dekhunga.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Ye jo side mein pocket hai isme phone aa jayega kya?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Ek hi order ke dono parcel alag alag din aaye hain.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Maine medium se large mein exchange ke liye daala hai.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Yahan photo mein jo bedsheet dikh rahi hai wo meri purani hai, online sirf cushion covers liye the.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Kitne litre paani mein ek cap liquid daalna hai?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Delivery ke time ghar pe papa the, unhone cash diya tha.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Charger nahi lagaya abhi tak.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Box pe shade ka naam coffee likha hua hai.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Agar main aaj ye rakhi book karu toh Friday tak mil sakti hai?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Kal se is bottle mein garam paani bhar ke office le ja rahi hoon.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "Remote ki battery ka size AAA hai, abhi check kiya.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Bhai kisi ne ye stand bina drill kiye lagaya hai kya?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Bill mail pe aaya tha aur warranty card mixer ke andar rakha tha.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Pehle wala review delete karke ab wash ke baad ki pics daali hain.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Is combo mein se kajal behen ne rakh liya, baaki dono cheezein mere paas hain.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Shikayat ka status app mein kidhar dikhta hai?",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "Jab cover hataoge tab neeche ek aur switch milega, usse light on hoti hai.",
+     "label": "neutral",
+     "lang": "hinglish",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "वाह, क्या करारी जलेबियाँ बनीं इस कड़ाही में!",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "इस रजाई में घुसते ही पैर गरम हो जाते हैं, अब तो ठंड की कोई चिंता ही नहीं।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "मुझे सबसे प्यारी लगी डिब्बी पर हाथ से बनी छोटी सी चिड़िया।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "सौ रुपये में इतनी बढ़िया कैंची मिल जाएगी, सोचा भी नहीं था।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "बेटी ने खुद से पूरी पहेली जोड़ ली और उसके चेहरे की खुशी देखकर लगा कि सही खिलौना चुना।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "अब चश्मा ढूँढे बिना घड़ी में वक्त पढ़ लेता हूँ। बड़े अंक रखने का बढ़िया खयाल है।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "कितनी सफाई से किनारे सिले हैं, एक धागा तक बाहर नहीं निकला। जी खुश हो गया।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "मेरी मानिए तो पीतल का यही वाला घंटा लीजिए, इसकी आवाज़ बड़ी मधुर है।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "झाड़ू लगाते हुए बार बार झुकने से छुट्टी मिली, इस लंबे डंडे के लिए तो पूरे पाँच तारे दूँगी।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "पहाड़ों पर भी इस छड़ी के भरोसे खूब घूमी। पकड़ की जितनी तारीफ करूँ कम है।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "अच्छा किया जो बड़ा वाला बस्ता लिया, टिफिन रखने के बाद भी ढेर सारी जगह बचती है।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "न तेल तैरता है न मिर्च गला जलाती है। ऐसी ही चटनी की तलाश थी!",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": false
+    },
+    {
+     "text": "गमले में हफ्ते भर में ही नन्हे नन्हे पत्ते दिखने लगे हैं, बीज तो कमाल के निकले।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "कपड़े सुखाने का ये स्टैंड मेरी छोटी सी बालकनी के लिए किसी वरदान से कम नहीं।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "इतनी दूर से भी मिठाई एकदम ताज़ा पहुँची, मज़ा आ गया खाकर।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "गद्दे की सख्ती मेरे हिसाब से बिल्कुल सही है। कई दिनों बाद चैन की नींद आई।",
+     "label": "positive",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": true
+    },
+    {
+     "text": "साड़ी पर जगह जगह ज़री उधड़ी हुई है, इसे भला किसी को तोहफ़े में कैसे दूँ?",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "जूते उतारे तो सफेद मोज़े तक काले हो गए। घटिया रंग लगाया है।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "इस चाकू से टमाटर कटता कम है पिचकता ज़्यादा है, बेकार की खरीदारी रही।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "एक पन्ना पलटो तो दो और हाथ में आ जाते हैं। किताब की ऐसी खराब जिल्द पहली बार देखी।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "अफसोस है कि पुरानी सिलाई मशीन बेचकर ये ले ली, बार बार धागा तोड़ती है।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "कहाँ तो छह कटोरियों के पैसे दिए थे और मिलीं सिर्फ चार। ये तो सरासर नाइंसाफी है।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "घुटनों में इस पट्टी से रत्ती भर भी आराम नहीं मिला, पैसे पानी में गए।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "बाहर की आवाज़ रोकना तो दूर, ये खिड़की खुद ही हवा में खड़खड़ाती रहती है। परेशान हो गया हूँ।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "चूल्हे पर रखते ही तवा एक तरफ झुक जाता है, रोटी बनाना दूभर हो गया।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "इतने महँगे खजूर और अंदर कीड़े! छी।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "रोज़ सुबह इस ताले को खोलने में दस मिनट बर्बाद होते हैं।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": false
+    },
+    {
+     "text": "बच्चे के हाथ में देने लायक नहीं है ये गाड़ी, पहियों के पास नुकीले तार निकले हैं।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "मुँह धोने के घंटे भर बाद भी इसकी गंध पीछा नहीं छोड़ती। मुझसे तो बर्दाश्त नहीं होती।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "कितनी बार बताऊँ कि पंखे का रेगुलेटर खराब है? कोई सुनने को तैयार ही नहीं।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "तस्वीरें धुँधली छपने लगी हैं और अभी तो आधा पैकेट कागज़ भी खत्म नहीं हुआ। बहुत निराश हूँ।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "ये परदा लगाकर गलती कर दी, कमरा अस्पताल जैसा लगने लगा है।",
+     "label": "negative",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": true
+    },
+    {
+     "text": "दूध की थैली लेने के लिए रोज़ नीचे जाना होगा या दरवाज़े पर रख जाते हैं?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "ढक्कन समेत वजन बताइएगा।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "पिछली बार आधा किलो मँगाया था, इस बार एक किलो लिया है।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "अभी शादी में दो हफ्ते हैं इसलिए लहंगा खोलकर नहीं देखा।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "क्या पीतल की इस मूर्ति को पानी से धो सकते हैं या सूखे कपड़े से पोंछना है?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "कमरे में बिछाने पर दरी का एक सिरा पलंग के नीचे तक जाता है।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "चश्मे का नंबर मैंने दुकान से जाँच करवाकर भरा था।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "लाल बत्ती बुझने का मतलब है कि बैटरी पूरी भर गई है क्या?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "हमने चारों कुर्सियाँ खाने की मेज़ के पास रख दी हैं।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "पैकेट पर बनाने की तारीख के ठीक नीचे दाम छपा है।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "कल कारीगर आया था नाप लेने, शनिवार को जाली लगाने आएगा।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "इस किताब का दूसरा भाग कब आएगा?",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "रंग चुनने का विकल्प मुझे भुगतान से पहले मिला था।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "किसी को गिनती जाननी हो तो एक लड़ी में बीस फूल हैं।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "neutral",
+     "passed": true
+    },
+    {
+     "text": "तौलिये वापस ले गए हैं और पैसे खाते में आ गए हैं।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "positive",
+     "passed": false
+    },
+    {
+     "text": "जिस दिन घी आया था उस दिन वो तरल था, रात भर फ्रिज में रखने पर जम गया।",
+     "label": "neutral",
+     "lang": "hindi",
+     "answer": "negative",
+     "passed": false
+    }
+   ]
+  }
+ },
+ "seconds": 543.8,
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+ "gpu_peak_mb": 5137,
+ "torch": "2.14.1+cu130"
+}
