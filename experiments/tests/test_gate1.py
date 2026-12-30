@@ -136,6 +136,18 @@ class Gate1(unittest.TestCase):
         self.assertEqual(ask_api.output_tokens({"prompt_tokens": 100, "completion_tokens": 5}), 5)
         self.assertIsNone(ask_api.output_tokens({}))
 
+    def test_a_key_pasted_with_ctrl_v_is_read_from_the_clipboard(self):
+        def typed(text, copied=""):
+            with unittest.mock.patch.object(run_gate1.getpass, "getpass", return_value=text), \
+                    unittest.mock.patch.object(run_gate1, "clipboard", return_value=copied), unittest.mock.patch.object(run_gate1.os, "name", "nt"):
+                return run_gate1.typed_key()
+
+        self.assertEqual(typed(f" {KEY} "), KEY)
+        self.assertEqual(typed("\x16", f"{KEY}\r\n"), KEY)
+        for wrong in ("two words", "a\nb", "\x01key"):
+            with self.subTest(wrong=wrong), self.assertRaisesRegex(SystemExit, "copy the key alone"):
+                typed("\x16", wrong)
+
     def test_it_stops_when_the_money_is_used_up(self):
         with self.assertRaisesRegex(SystemExit, "past --max-usd"):
             self.ask(budget=0.00001)
