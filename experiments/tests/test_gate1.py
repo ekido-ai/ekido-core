@@ -6,11 +6,10 @@ import json
 import sys
 import tempfile
 import threading
-import unittest
+import unittest.mock
 from contextlib import redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "e1"))
 import ask_api  # noqa: E402
@@ -91,7 +90,7 @@ class Gate1(unittest.TestCase):
 
     def test_a_busy_service_is_asked_again_and_a_refusal_stops(self):
         Service.once = [429, 503]
-        with mock.patch.object(ask_api.time, "sleep"):
+        with unittest.mock.patch.object(ask_api.time, "sleep"):
             self.assertEqual(self.ask(limit=2)["rows"], 2)
         Service.fail = {"qwen/qwen3.7-flash": 401}
         with self.assertRaisesRegex(SystemExit, "401"):
