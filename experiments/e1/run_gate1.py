@@ -31,10 +31,11 @@ MODELS = {
     "openai/gpt-6-luna": (0.10, 0.50, OFF),
     "google/gemini-3.1-flash-lite": (0.25, 1.50, OFF),
 }
-# Prices from https://aistudio.google.com/docs/pricing on 30 December 2026. The newer model can't switch thinking off, only turn it down.
+# Prices from https://aistudio.google.com/docs/pricing on 30 December 2026. They can't switch thinking off, only turn it down.
+# gemini-2.5-flash-lite is cheaper, but Google no longer gives it to new accounts.
 GEMINI = {
-    "gemini-2.5-flash-lite": (0.10, 0.40, {"reasoning_effort": "none"}),
     "gemini-3.1-flash-lite": (0.25, 1.50, {"reasoning_effort": "minimal"}),
+    "gemini-3.5-flash-lite": (0.30, 2.50, {"reasoning_effort": "minimal"}),
 }
 SERVICES = {  # name -> address, models, questions a minute (None: as fast as it goes)
     "openrouter": ("https://openrouter.ai/api/v1", MODELS, None),
