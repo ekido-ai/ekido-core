@@ -1,0 +1,4 @@
+unix_time,rows,answer_tokens,milliseconds,battery_percent,battery_temp_tenths_c,engine
+1798589716,16,294,8131,69,350,npu
+1798589966,256,4700,21049,71,340,npu
+1798589987,244,4355,19770,71,340,npu
