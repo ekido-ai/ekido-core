@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".github" / "script
 import pr_report  # noqa: E402
 import review_order  # noqa: E402
 
-PIYUSH, VAIBHAV, ARVIND, PRATEEK = "piyushgargog", "vaibhavparmarog", "arvindkushwaha55", "PrateekSharma8800"
+PIYUSH, VAIBHAV, PRATEEK = "piyushgargog", "vaibhavparmarog", "PrateekSharma8800"
 
 
 def review(login, state):
@@ -17,31 +17,31 @@ def review(login, state):
 
 class ReviewOrder(unittest.TestCase):
     def test_a_new_pull_request_goes_to_the_team_and_not_yet_to_piyush(self):
-        self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [], [PIYUSH]), ([ARVIND], [PIYUSH]))
+        self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [], [PIYUSH]), ([PRATEEK], [PIYUSH]))
 
     def test_piyush_is_asked_once_a_teammate_approves(self):
-        approved = [review(ARVIND, "APPROVED")]
+        approved = [review(PRATEEK, "APPROVED")]
         self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, approved, []), ([PIYUSH], []))
         self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, approved, [PIYUSH]), ([], []))
         self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [*approved, review(PIYUSH, "APPROVED")], []), ([], []))
 
     def test_a_comment_is_not_an_approval(self):
-        self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [review(ARVIND, "COMMENTED")], [ARVIND]), ([], []))
+        self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [review(PRATEEK, "COMMENTED")], [PRATEEK]), ([], []))
 
     def test_wanted_changes_keep_it_away_from_piyush(self):
-        self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [review(ARVIND, "CHANGES_REQUESTED")], [PIYUSH]), ([], [PIYUSH]))
-        # Someone from another team opened it: one approval doesn't outvote the teammate who asked for changes.
-        both = [review(ARVIND, "APPROVED"), review(VAIBHAV, "CHANGES_REQUESTED")]
+        self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [review(PRATEEK, "CHANGES_REQUESTED")], [PIYUSH]), ([], [PIYUSH]))
+        # An approval from someone else doesn't outvote the teammate who asked for changes.
+        both = [review(PIYUSH, "APPROVED"), review(VAIBHAV, "CHANGES_REQUESTED")]
         self.assertEqual(review_order.plan("ekido-workers", PRATEEK, both, []), ([], []))
 
     def test_the_last_decision_counts(self):
-        fixed = [review(ARVIND, "CHANGES_REQUESTED"), review(ARVIND, "APPROVED"), review(ARVIND, "COMMENTED")]
+        fixed = [review(PRATEEK, "CHANGES_REQUESTED"), review(PRATEEK, "APPROVED"), review(PRATEEK, "COMMENTED")]
         self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, fixed, []), ([PIYUSH], []))
-        self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [review(ARVIND, "DISMISSED")], []), ([ARVIND], []))
+        self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [review(PRATEEK, "DISMISSED")], []), ([PRATEEK], []))
 
     def test_every_repo_has_a_reviewer_whoever_wrote_it(self):
         for repo in review_order.REVIEWERS:
-            for author in (VAIBHAV, ARVIND, PRATEEK):
+            for author in (VAIBHAV, PRATEEK, PIYUSH):
                 add, _ = review_order.plan(repo, author, [], [])
                 self.assertTrue(add, (repo, author))
                 self.assertNotIn(author, add)
