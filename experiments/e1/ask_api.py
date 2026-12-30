@@ -71,8 +71,10 @@ def messages(task: str, value: str, shown: list[dict]) -> list[dict]:
     return [*talk, {"role": "user", "content": r.prompt(value)}]
 
 
-def ask(url: str, key: str, body: dict, tries: int = 4) -> dict:
+def ask(url: str, key: str, body: dict, tries: int = 4, busy_wait: float = 0) -> dict:
+    """`busy_wait`: the least seconds to wait after "too many requests". A free plan counts by the minute, so a short wait is wasted there."""
     for turn in range(tries):
+        wait = 2.0 ** turn
         request = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(request, timeout=60) as reply:
@@ -80,13 +82,22 @@ def ask(url: str, key: str, body: dict, tries: int = 4) -> dict:
         except urllib.error.HTTPError as error:
             with error:
                 said = error.read(400).decode("utf-8", "replace")
+                asked_for = error.headers.get("Retry-After") or ""
             if error.code not in (408, 429, 500, 502, 503, 504) or turn == tries - 1:
                 raise SystemExit(f"the service said {error.code}: {said}") from None
+            if error.code == 429:
+                wait = min(max(wait, busy_wait, float(asked_for) if asked_for.isdigit() else 0), 90)
         except (urllib.error.URLError, TimeoutError):
             if turn == tries - 1:
                 raise SystemExit("the service can't be reached") from None
-        time.sleep(2 ** turn)
+        time.sleep(wait)
     raise AssertionError
+
+
+def output_tokens(usage: dict) -> int | None:
+    """What is charged as output. Gemini leaves its thinking out of completion_tokens but charges for it: it shows only in the total."""
+    into, out, total = (usage.get(name) for name in ("prompt_tokens", "completion_tokens", "total_tokens"))
+    return out if None in (into, out, total) else max(out, total - into)
 
 
 def run(args: argparse.Namespace, key: str) -> dict:
@@ -96,21 +107,28 @@ def run(args: argparse.Namespace, key: str) -> dict:
     test, shown = test[: args.limit], examples(args.task, args.shots)
     seen = {row[source].strip() for row in train}
     overlap = sum(row[source].strip() in seen for row in test)
-    spent, records = 0.0, []
+    # A free plan can stop us halfway through a day: every answer is kept at once, and the next run asks only what is missing.
+    kept, per_minute = getattr(args, "kept", None), getattr(args, "per_minute", None)
+    records = lines(kept)[: len(test)] if kept and kept.exists() else []
+    if any(x["reference"] != row[target] or x["asked_for"] != args.model for x, row in zip(records, test)):
+        raise SystemExit(f"{kept} holds other answers")
+    spent = sum(x["input_tokens"] * args.usd_in + x["output_tokens"] * args.usd_out for x in records) / 1e6
 
     def one(row: dict) -> dict:
         body = {"model": args.model, "messages": messages(args.task, row[source], shown), "temperature": 0,
                 "max_tokens": max(16, r.max_answer_tokens), **json.loads(args.extra)}
         start = time.monotonic()
-        reply = ask(args.base_url.rstrip("/") + "/chat/completions", key, body)
+        patience = {"tries": 8, "busy_wait": 20} if per_minute else {}
+        reply = ask(args.base_url.rstrip("/") + "/chat/completions", key, body, **patience)
         choice, usage = reply["choices"][0], reply.get("usage") or {}
         answer = choice["message"].get("content") or ""
         return {"input_sha256": hashlib.sha256(row[source].encode()).hexdigest(), "answer": answer, "reference": row[target],
-                "passed": passes(r.recipe_id, answer, row[target]), "input_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens"),
-                "finish": choice.get("finish_reason"), "model": reply.get("model"), "milliseconds": round((time.monotonic() - start) * 1000)}
+                "passed": passes(r.recipe_id, answer, row[target]), "input_tokens": usage.get("prompt_tokens"), "output_tokens": output_tokens(usage),
+                "asked_for": args.model, "finish": choice.get("finish_reason"), "model": reply.get("model"), "milliseconds": round((time.monotonic() - start) * 1000)}
 
     with ThreadPoolExecutor(args.at_once) as pool:
-        for at in range(0, len(test), args.at_once):
+        for at in range(len(records), len(test), args.at_once):
+            began = time.monotonic()
             if spent > args.max_usd:
                 raise SystemExit(f"stopped at {len(records)} rows: ${spent:.4f} is past --max-usd")
             for record in pool.map(one, test[at: at + args.at_once]):
@@ -118,6 +136,11 @@ def run(args: argparse.Namespace, key: str) -> dict:
                     raise SystemExit("the service doesn't say how many tokens it used, so the cost can't be worked out")
                 spent += (record["input_tokens"] * args.usd_in + record["output_tokens"] * args.usd_out) / 1e6
                 records.append(record)
+                if kept:
+                    with kept.open("a", encoding="utf-8") as file:
+                        file.write(json.dumps(record, ensure_ascii=False) + "\n")
+            if per_minute and len(records) < len(test):
+                time.sleep(max(0.0, args.at_once * 60 / per_minute - (time.monotonic() - began)))
     return {"task": args.task, "recipe_id": r.recipe_id, "model": args.model, "service": args.base_url, "shots": args.shots, "extra": json.loads(args.extra),
             "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rows": len(records), "passed": sum(x["passed"] for x in records),
             "cut_off": sum(x["finish"] == "length" for x in records), "rows_also_in_training": overlap,

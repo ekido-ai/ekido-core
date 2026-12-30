@@ -96,6 +96,46 @@ class Gate1(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "401"):
             self.ask(limit=1)
 
+    def test_a_free_plan_stops_for_the_day_and_goes_on_with_what_is_missing(self):
+        model, path = "gemini-2.5-flash-lite", self.folder / "products-x-0.part.jsonl"
+
+        def day():
+            return ask_api.run(run_gate1.settings("products", model, 0, self.url, None, 1.0, 12, path), KEY)
+
+        with unittest.mock.patch.object(ask_api.time, "sleep") as slept:
+            with unittest.mock.patch.object(ask_api, "ask", side_effect=self.only(25)), self.assertRaisesRegex(SystemExit, "429"):
+                day()
+            self.assertEqual(len(ask_api.lines(path)), 25)
+            self.assertGreater(slept.call_args_list[0].args[0], 4)  # 12 a minute is one every 5 seconds
+            Service.seen.clear()
+            result = day()
+        self.assertEqual((len(Service.seen), result["rows"], result["passed"]), (35, 60, 60))
+        self.assertAlmostEqual(result["usd_total"], round(60 * (100 * 0.10 + 10 * 0.40) / 1e6, 6))
+        self.assertEqual((Service.seen[0][1]["reasoning_effort"], "reasoning" in Service.seen[0][1]), ("none", False))
+        with self.assertRaisesRegex(SystemExit, "other answers"):
+            ask_api.run(run_gate1.settings("tickets", model, 0, self.url, None, 1.0, 12, path), KEY)
+
+    @staticmethod
+    def only(count):
+        real, left = ask_api.ask, iter(range(count))
+
+        def ask(*args, **more):
+            if next(left, None) is None:
+                raise SystemExit("the service said 429: no more today")
+            return real(*args, **more)
+        return ask
+
+    def test_a_free_plan_waits_long_enough_after_too_many_questions(self):
+        Service.once = [429, 429]
+        with unittest.mock.patch.object(ask_api.time, "sleep") as slept:
+            ask_api.run(run_gate1.settings("products", "gemini-2.5-flash-lite", 0, self.url, 1, 1.0, 12), KEY)
+        self.assertEqual([c.args[0] for c in slept.call_args_list], [20, 20])
+
+    def test_thinking_that_shows_only_in_the_total_is_charged(self):
+        self.assertEqual(ask_api.output_tokens({"prompt_tokens": 100, "completion_tokens": 5, "total_tokens": 160}), 60)
+        self.assertEqual(ask_api.output_tokens({"prompt_tokens": 100, "completion_tokens": 5}), 5)
+        self.assertIsNone(ask_api.output_tokens({}))
+
     def test_it_stops_when_the_money_is_used_up(self):
         with self.assertRaisesRegex(SystemExit, "past --max-usd"):
             self.ask(budget=0.00001)
