@@ -37,6 +37,7 @@ GEMINI = {
     "gemini-3.1-flash-lite": (0.25, 1.50, {"reasoning_effort": "minimal"}),
     "gemini-3.5-flash-lite": (0.30, 2.50, {"reasoning_effort": "minimal"}),
 }
+ORDER = ("products", "tickets", "reviews")  # a free plan may stop halfway through a day: first what matters most to our customers
 SERVICES = {  # name -> address, models, questions a minute (None: as fast as it goes)
     "openrouter": ("https://openrouter.ai/api/v1", MODELS, None),
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", GEMINI, 12),
@@ -57,7 +58,7 @@ def run_all(folder: Path, key: str, base_url: str, models: dict = MODELS, per_mi
     for model in models:
         try:
             ask_api.run(settings("reviews", model, 0, base_url, 3, 0.05, per_minute), key)
-            for task in ask_api.TASKS:
+            for task in ORDER:
                 for shots in (0, 6):
                     path = folder / f"{task}-{model.replace('/', '-')}-{shots}.json"
                     if path.exists():
