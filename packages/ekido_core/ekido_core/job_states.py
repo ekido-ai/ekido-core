@@ -1,4 +1,4 @@
-"""Job lifecycle rules, shared by the coordinator and its tests. Matches plan.md section C."""
+"""Job lifecycle rules, shared by the coordinator and its tests."""
 
 from __future__ import annotations
 

@@ -5,7 +5,7 @@ Thanks for your interest. Ekido is a small project, so a clear issue or a focuse
 ## Before you start
 
 - For anything bigger than a small fix, open an issue first so we can agree on the approach.
-- Read [`docs/system-design.md`](docs/system-design.md) for how the pieces fit, and the README of the package you're changing.
+- Read the README of the package you're changing.
 
 ## Ground rules
 
