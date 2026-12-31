@@ -24,4 +24,3 @@ We'll acknowledge the report and agree a time to fix it before anything is publi
 - A provider can read training data in GPU memory; only public data should be used.
 - Provider telemetry is self-reported and never decides payment.
 
-The design behind these choices is in [`docs/security-and-privacy.md`](docs/security-and-privacy.md).
