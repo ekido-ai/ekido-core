@@ -14,11 +14,11 @@ import sys
 
 FINAL = "piyushgargog"
 # Who reviews first, per repo: the team lead, then the backup. Nobody reviews their own work. The teams are in ekido-internal
-# (since 31 Dec 2026). Where Piyush leads the team, the other two review first, and Piyush last as everywhere.
+# (since 31 Dec 2026). Piyush alone owns models and takumi (no team step there); network is Vaibhav's, apps and infra Prateek's.
 V, P = "vaibhavparmarog", "PrateekSharma8800"
 REVIEWERS = {
-    "tasuki": [V, P],             # models
-    "takumi": [P, V],             # takumi
+    "tasuki": [],                 # models: Piyush alone
+    "takumi": [],                 # takumi: Piyush alone
     "ekido-core": [V, P],         # network
     "ekido-workers": [V, P],
     "ekido-coordinator": [V, P],
@@ -34,6 +34,10 @@ REVIEWERS = {
 def plan(repo: str, author: str, reviews: list[dict], requested: list[str]) -> tuple[list[str], list[str]]:
     """Which review requests to add and which to remove. `reviews` is GitHub's list, oldest first."""
     team = [login for login in REVIEWERS[repo] if login != author]
+    if not REVIEWERS[repo]:  # no team step: ask Piyush at once, unless it's his own pull request
+        if author == FINAL or FINAL in requested or any(r["user"]["login"] == FINAL and r["state"] == "APPROVED" for r in reviews):
+            return [], []
+        return [FINAL], []
     latest = {}
     for review in reviews:
         if review["state"] in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):  # a comment doesn't change a decision

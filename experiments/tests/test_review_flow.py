@@ -39,8 +39,15 @@ class ReviewOrder(unittest.TestCase):
         self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, fixed, []), ([PIYUSH], []))
         self.assertEqual(review_order.plan("ekido-workers", VAIBHAV, [review(PRATEEK, "DISMISSED")], []), ([PRATEEK], []))
 
-    def test_every_repo_has_a_reviewer_whoever_wrote_it(self):
-        for repo in review_order.REVIEWERS:
+    def test_piyush_alone_reviews_models_and_takumi(self):
+        for repo in ("tasuki", "takumi"):
+            self.assertEqual(review_order.plan(repo, VAIBHAV, [], []), ([PIYUSH], []))
+            self.assertEqual(review_order.plan(repo, PRATEEK, [], [PIYUSH]), ([], []))
+            self.assertEqual(review_order.plan(repo, PRATEEK, [review(PIYUSH, "APPROVED")], []), ([], []))
+            self.assertEqual(review_order.plan(repo, PIYUSH, [], []), ([], []))
+
+    def test_every_team_repo_has_a_reviewer_whoever_wrote_it(self):
+        for repo in [r for r, team in review_order.REVIEWERS.items() if team]:
             for author in (VAIBHAV, PRATEEK, PIYUSH):
                 add, _ = review_order.plan(repo, author, [], [])
                 self.assertTrue(add, (repo, author))
