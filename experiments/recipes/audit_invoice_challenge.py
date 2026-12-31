@@ -4,10 +4,12 @@ from __future__ import annotations
 import csv
 import json
 import re
+import sys
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit_invoice_fields import GSTIN, valid_check_digit
 from generate_invoice_challenge import rows as generated_rows
 

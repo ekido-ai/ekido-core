@@ -1,9 +1,11 @@
 """Structural audit for the candidate mixed-sentiment challenge."""
 import csv
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_dataset import PII_PATTERNS
 
 ROOT = Path(__file__).resolve().parent / "review-sentiment"
