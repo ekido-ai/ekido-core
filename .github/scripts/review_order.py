@@ -13,19 +13,21 @@ import subprocess
 import sys
 
 FINAL = "piyushgargog"
-# Who reviews first, per repo: the team lead, then the backup. Nobody reviews their own work. The teams are in ekido-internal.
-# For now (30 Dec 2026, until Piyush splits the work again): Vaibhav and Prateek review each other, and Piyush last.
+# Who reviews first, per repo: the team lead, then the backup. Nobody reviews their own work. The teams are in ekido-internal
+# (since 31 Dec 2026). Where Piyush leads the team, the other two review first, and Piyush last as everywhere.
+V, P = "vaibhavparmarog", "PrateekSharma8800"
 REVIEWERS = {
-    "ekido-web": ["PrateekSharma8800", "vaibhavparmarog"],
-    "ekido-workers": ["vaibhavparmarog", "PrateekSharma8800"],
-    "ekido-inference": ["vaibhavparmarog", "PrateekSharma8800"],
-    "ekido-devices": ["vaibhavparmarog", "PrateekSharma8800"],
-    "ekido-platform": ["vaibhavparmarog", "PrateekSharma8800"],
-    "ekido-contracts": ["vaibhavparmarog", "PrateekSharma8800"],
-    "ekido-core": ["vaibhavparmarog", "PrateekSharma8800"],
-    "ekido-coordinator": ["vaibhavparmarog", "PrateekSharma8800"],
-    "ekido-infra": ["PrateekSharma8800", "vaibhavparmarog"],
-    "tasuki": ["vaibhavparmarog", "PrateekSharma8800"],
+    "tasuki": [V, P],             # models
+    "takumi": [P, V],             # takumi
+    "ekido-core": [V, P],         # network
+    "ekido-workers": [V, P],
+    "ekido-coordinator": [V, P],
+    "ekido-platform": [V, P],
+    "ekido-contracts": [V, P],
+    "ekido-inference": [V, P],
+    "ekido-web": [P, V],          # apps
+    "ekido-devices": [P, V],
+    "ekido-infra": [P, V],        # infra
 }
 
 
