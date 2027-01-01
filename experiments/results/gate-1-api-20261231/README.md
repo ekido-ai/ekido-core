@@ -1,6 +1,6 @@
-# Gate 1 Hosted API Comparison — Issue #136 (1 Jan 2027, 11 of 12 complete)
+# Gate 1 Hosted API Comparison — Issue #136 (1 Jan 2027, 12 of 12 complete)
 
-**Interim status: `11/12` Gemini runs complete; only 1 file remains (`reviews-gemini-3.5-flash-lite-6`: `58/150` saved, `92` rows left after the next daily free-tier reset at `13:30 IST`, 2 Jan 2027).**
+**Status: ALL `12/12` Gemini runs complete (`cut_off: 0` across every file; total estimated API cost `$0.090823`).**
 
 These files were produced with `python experiments/e1/run_gate1.py experiments/results/gate-1-api-20261231 --service gemini` on the repository's synthetic held-out rows (`150` reviews, `100` support tickets, `60` products). No customer data and no API keys are included.
 
@@ -19,6 +19,7 @@ These files were produced with `python experiments/e1/run_gate1.py experiments/r
 | products | gemini-3.5-flash-lite | 0 | 0 of 60 | +76.7 (+63.2 to +85.6) | within 3 points or better | $0.1717 |
 | products | gemini-3.5-flash-lite | 6 | 0 of 60 | +76.7 (+63.2 to +85.6) | within 3 points or better | $0.2385 |
 | reviews | gemini-3.1-flash-lite | 6 | 150 of 150 | -14.0 (-20.5 to -8.7) | clearly worse | $0.0733 |
+| reviews | gemini-3.5-flash-lite | 6 | 150 of 150 | -14.0 (-20.5 to -8.7) | clearly worse | $0.0887 |
 | reviews | gemini-3.5-flash-lite | 0 | 149 of 150 | -13.3 (-19.8 to -7.8) | clearly worse | $0.0143 |
 | reviews | gemini-3.1-flash-lite | 0 | 145 of 150 | -10.7 (-17.4 to -4.4) | clearly worse | $0.0113 |
 | tickets | gemini-3.1-flash-lite | 6 | 97 of 100 | -16.0 (-25.0 to -7.5) | clearly worse | $0.0866 |
@@ -50,19 +51,14 @@ Under ROUGE-L word overlap, the hosted models score `0/60`–`3/60` because they
   - `gemini-3.5-flash-lite` (`149/150`): the 1 error was `neutral` → `positive`.
 - **`reviews` (6 examples):**
   - `gemini-3.1-flash-lite`: **`150/150`** (`0` errors, `$0.0733/1k`).
-- **`cut_off`:** `0` across all 11 completed files.
-
-## Remaining 1 File (Paused at Free-Tier Quota)
-
-The local `.part.jsonl` checkpoint is kept out of this PR and will resume automatically on the next run of `run_gate1.py` after the daily free-tier reset:
-
-- `reviews-gemini-3.5-flash-lite-6`: `58/150` saved (`58/58` passed so far; `92` rows remaining)
+  - `gemini-3.5-flash-lite`: **`150/150`** (`0` errors, `$0.0887/1k`).
+- **`cut_off`:** `0` across all 12 completed files.
 
 ## Limits
 
 - All rows are synthetic and mostly AI-generated; this does not measure real shop data.
 - Prices are the hardcoded estimates in `run_gate1.py`, not verified bills.
-- Nothing in this interim PR decides Gate 1; 1 run remains (`reviews-gemini-3.5-flash-lite-6`) and `ekido-internal#136` stays open until the final `12/12` set is reviewed.
+- Nothing in this PR decides Gate 1; it supplies the full `12/12` measurement set for `ekido-internal#136` review.
 
 ## Files and SHA-256
 
@@ -73,6 +69,7 @@ The local `.part.jsonl` checkpoint is kept out of this PR and will resume automa
 - `reviews-gemini-3.1-flash-lite-0.json` — `85af86685d484f8cbe4f524a712ecaf70b3057129e1acbaa26d2f4707d9c41a0`
 - `reviews-gemini-3.1-flash-lite-6.json` — `48cb6dc573b40436dc9f2429e4230cd1102d50e8406350aeaa887101643562dd`
 - `reviews-gemini-3.5-flash-lite-0.json` — `47ba1ee2c591de042cfcee33f8c1a38becf02b279ae54a0f30815f781a11c376`
+- `reviews-gemini-3.5-flash-lite-6.json` — `63135c234930937034c84404b30f5dc54ae91b0079a101dc6de31562eb090aa0`
 - `tickets-gemini-3.1-flash-lite-0.json` — `c65ec85ce83e4ab352394e002f975e588592da01cfcc73a5bf220e122fb15beb`
 - `tickets-gemini-3.1-flash-lite-6.json` — `0bc2de680329c3804074fcbfca7f17cc428a9d15ae068859f147cb38609e0b22`
 - `tickets-gemini-3.5-flash-lite-0.json` — `4e11ea49ef817f028cb28dae7913ae425c6b26263682c93b9f7db841feb8d08d`
