@@ -1,6 +1,6 @@
-# Gate 1 Hosted API Comparison — Issue #136 (31 Dec 2026, 10 of 12 complete)
+# Gate 1 Hosted API Comparison — Issue #136 (1 Jan 2027, 11 of 12 complete)
 
-**Interim status: `10/12` Gemini runs complete; the remaining 2 (`reviews` with 6 examples for both models) hit the free-tier daily `429` limit and will resume after the daily reset (`13:30 IST`, 1 Jan 2027).**
+**Interim status: `11/12` Gemini runs complete; only 1 file remains (`reviews-gemini-3.5-flash-lite-6`: `58/150` saved, `92` rows left after the next daily free-tier reset at `13:30 IST`, 2 Jan 2027).**
 
 These files were produced with `python experiments/e1/run_gate1.py experiments/results/gate-1-api-20261231 --service gemini` on the repository's synthetic held-out rows (`150` reviews, `100` support tickets, `60` products). No customer data and no API keys are included.
 
@@ -18,6 +18,7 @@ These files were produced with `python experiments/e1/run_gate1.py experiments/r
 | products | gemini-3.1-flash-lite | 0 | 0 of 60 | +76.7 (+63.2 to +85.6) | within 3 points or better | $0.1078 |
 | products | gemini-3.5-flash-lite | 0 | 0 of 60 | +76.7 (+63.2 to +85.6) | within 3 points or better | $0.1717 |
 | products | gemini-3.5-flash-lite | 6 | 0 of 60 | +76.7 (+63.2 to +85.6) | within 3 points or better | $0.2385 |
+| reviews | gemini-3.1-flash-lite | 6 | 150 of 150 | -14.0 (-20.5 to -8.7) | clearly worse | $0.0733 |
 | reviews | gemini-3.5-flash-lite | 0 | 149 of 150 | -13.3 (-19.8 to -7.8) | clearly worse | $0.0143 |
 | reviews | gemini-3.1-flash-lite | 0 | 145 of 150 | -10.7 (-17.4 to -4.4) | clearly worse | $0.0113 |
 | tickets | gemini-3.1-flash-lite | 6 | 97 of 100 | -16.0 (-25.0 to -7.5) | clearly worse | $0.0866 |
@@ -47,20 +48,21 @@ Under ROUGE-L word overlap, the hosted models score `0/60`–`3/60` because they
 - **`reviews` (0 examples):**
   - `gemini-3.1-flash-lite` (`145/150`): all 5 errors were `neutral` (`2` → `negative`, `3` → `positive`).
   - `gemini-3.5-flash-lite` (`149/150`): the 1 error was `neutral` → `positive`.
-- **`cut_off`:** `0` across all 10 completed files.
+- **`reviews` (6 examples):**
+  - `gemini-3.1-flash-lite`: **`150/150`** (`0` errors, `$0.0733/1k`).
+- **`cut_off`:** `0` across all 11 completed files.
 
-## Remaining 2 Files (Paused at Free-Tier Quota)
+## Remaining 1 File (Paused at Free-Tier Quota)
 
-Local `.part.jsonl` checkpoints were kept out of this PR and will resume automatically on the next run of `run_gate1.py` after the daily free-tier reset:
+The local `.part.jsonl` checkpoint is kept out of this PR and will resume automatically on the next run of `run_gate1.py` after the daily free-tier reset:
 
-- `reviews-gemini-3.1-flash-lite-6`: `30/150` saved (`30/30` passed so far; `120` rows remaining)
-- `reviews-gemini-3.5-flash-lite-6`: `21/150` saved (`21/21` passed so far; `129` rows remaining)
+- `reviews-gemini-3.5-flash-lite-6`: `58/150` saved (`58/58` passed so far; `92` rows remaining)
 
 ## Limits
 
 - All rows are synthetic and mostly AI-generated; this does not measure real shop data.
 - Prices are the hardcoded estimates in `run_gate1.py`, not verified bills.
-- Nothing in this interim PR decides Gate 1; 2 runs remain and `ekido-internal#136` stays open until the final `12/12` set is reviewed.
+- Nothing in this interim PR decides Gate 1; 1 run remains (`reviews-gemini-3.5-flash-lite-6`) and `ekido-internal#136` stays open until the final `12/12` set is reviewed.
 
 ## Files and SHA-256
 
@@ -69,6 +71,7 @@ Local `.part.jsonl` checkpoints were kept out of this PR and will resume automat
 - `products-gemini-3.5-flash-lite-0.json` — `eececbdd5984c1ff97ad1799d9ae16c27a7cfb9098141038c3b3acba7b07be3f`
 - `products-gemini-3.5-flash-lite-6.json` — `a9337470977d38c9171bd782a34fd0d18cec69a296c524583a377d5002d60642`
 - `reviews-gemini-3.1-flash-lite-0.json` — `85af86685d484f8cbe4f524a712ecaf70b3057129e1acbaa26d2f4707d9c41a0`
+- `reviews-gemini-3.1-flash-lite-6.json` — `48cb6dc573b40436dc9f2429e4230cd1102d50e8406350aeaa887101643562dd`
 - `reviews-gemini-3.5-flash-lite-0.json` — `47ba1ee2c591de042cfcee33f8c1a38becf02b279ae54a0f30815f781a11c376`
 - `tickets-gemini-3.1-flash-lite-0.json` — `c65ec85ce83e4ab352394e002f975e588592da01cfcc73a5bf220e122fb15beb`
 - `tickets-gemini-3.1-flash-lite-6.json` — `0bc2de680329c3804074fcbfca7f17cc428a9d15ae068859f147cb38609e0b22`
